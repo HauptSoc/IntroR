@@ -11,7 +11,7 @@ format:
     fig-align: center
 editor: source
 execute:
-  echo: false
+  echo: true
   message: false
   warning: false
 ---

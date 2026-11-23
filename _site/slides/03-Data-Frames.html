@@ -228,31 +228,41 @@ Andreas Haupt
 </section>
 <section id="some-vectors" class="slide level2">
 <h2>Some vectors</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a><span class="co"># Now create a couple of vectors, similar to</span></span>
-<span id="cb1-2"><a></a><span class="co"># the variables in the ALLBUS gender data.</span></span>
-<span id="cb1-3"><a></a>(age <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">52</span>, <span class="dv">51</span>, <span class="dv">32</span>, <span class="dv">60</span>, <span class="dv">76</span>))</span>
-<span id="cb1-4"><a></a>(sex <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="st">"Mann"</span>, <span class="st">"Frau"</span>, <span class="st">"Frau"</span>, <span class="st">"Frau"</span>, <span class="st">"Frau"</span>),</span>
-<span id="cb1-5"><a></a>               <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Mann"</span>, <span class="st">"Frau"</span>, <span class="st">"Divers"</span>)))</span>
-<span id="cb1-6"><a></a>(eastwest <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="st">"West"</span>, <span class="st">"West"</span>, <span class="st">"Ost"</span>, <span class="st">"West"</span>, <span class="st">"West"</span>),</span>
-<span id="cb1-7"><a></a>                    <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"West"</span>, <span class="st">"Ost"</span>)))</span>
-<span id="cb1-8"><a></a>(incc <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2000</span>, <span class="dv">1800</span>, <span class="dv">950</span>, <span class="dv">1300</span>, <span class="dv">1300</span>))</span>
-<span id="cb1-9"><a></a>(id03 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">8</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a><span class="co"># Import the ALLBUS 2025 data on gender attitudes,</span></span>
+<span id="cb1-2"><a></a><span class="co"># which you have downloaded into your data folder.</span></span>
+<span id="cb1-3"><a></a>genderdata <span class="ot">&lt;-</span> <span class="fu">read_rds</span>(<span class="st">"../data/genderdata.rds"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a></a><span class="co"># Now create a couple of vectors, similar to</span></span>
+<span id="cb2-2"><a></a><span class="co"># the variables in the ALLBUS gender data.</span></span>
+<span id="cb2-3"><a></a>(age <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">52</span>, <span class="dv">51</span>, <span class="dv">32</span>, <span class="dv">60</span>, <span class="dv">76</span>))</span>
+<span id="cb2-4"><a></a>(sex <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="st">"Mann"</span>, <span class="st">"Frau"</span>, <span class="st">"Frau"</span>, <span class="st">"Frau"</span>, <span class="st">"Frau"</span>),</span>
+<span id="cb2-5"><a></a>               <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Mann"</span>, <span class="st">"Frau"</span>, <span class="st">"Divers"</span>)))</span>
+<span id="cb2-6"><a></a>(eastwest <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="st">"West"</span>, <span class="st">"West"</span>, <span class="st">"Ost"</span>, <span class="st">"West"</span>, <span class="st">"West"</span>),</span>
+<span id="cb2-7"><a></a>                    <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"West"</span>, <span class="st">"Ost"</span>)))</span>
+<span id="cb2-8"><a></a>(incc <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2000</span>, <span class="dv">1800</span>, <span class="dv">950</span>, <span class="dv">1300</span>, <span class="dv">1300</span>))</span>
+<span id="cb2-9"><a></a>(id03 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">8</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a></a>age</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 52 51 32 60 76</code></pre>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a></a>sex</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] Mann Frau Frau Frau Frau
 Levels: Mann Frau Divers</code></pre>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a></a>eastwest</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] West West Ost  West West
 Levels: West Ost</code></pre>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a></a>incc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2000 1800  950 1300 1300</code></pre>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a></a>id03</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 6 6 6 5 8</code></pre>
 </div>
@@ -262,11 +272,12 @@ Levels: West Ost</code></pre>
 <section id="data-frames" class="slide level2">
 <h2>Data frames</h2>
 <p><strong>Data frames</strong> organize vectors of <em>equal length</em> along their indices.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a></a><span class="co"># Bind our 5 vectors along their index into a data frame.</span></span>
-<span id="cb7-2"><a></a><span class="co"># Assign that data frame to object "Dat".</span></span>
-<span id="cb7-3"><a></a>(Dat <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(sex, age, eastwest, incc, id03))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a></a><span class="co"># Bind our 5 vectors along their index into a data frame.</span></span>
+<span id="cb13-2"><a></a><span class="co"># Assign that data frame to object "Dat".</span></span>
+<span id="cb13-3"><a></a>(Dat <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(sex, age, eastwest, incc, id03))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a></a>Dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   sex age eastwest incc id03
 1 Mann  52     West 2000    6
@@ -283,11 +294,12 @@ Levels: West Ost</code></pre>
 <p><strong>Tibbles</strong> are data frames. But they have some improved features, so we will work with them.</p>
 <div class="columns">
 <div class="column" style="width:50%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a></a><span class="co"># As a comparison, print the former(!)</span></span>
-<span id="cb9-2"><a></a><span class="co"># data frame Dat.</span></span>
-<span id="cb9-3"><a></a>Dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a></a><span class="co"># As a comparison, print the former(!)</span></span>
+<span id="cb16-2"><a></a><span class="co"># data frame Dat.</span></span>
+<span id="cb16-3"><a></a>Dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a></a>Dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   sex age eastwest incc id03
 1 Mann  52     West 2000    6
@@ -299,11 +311,12 @@ Levels: West Ost</code></pre>
 </div>
 </div>
 </div><div class="column" style="width:50%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a></a><span class="co"># Make Dat a tibble and assign it to object "Dat",</span></span>
-<span id="cb11-2"><a></a><span class="co"># (effectively overwriting Dat as a tibble).</span></span>
-<span id="cb11-3"><a></a>(Dat <span class="ot">&lt;-</span> <span class="fu">as_tibble</span>(Dat))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a></a><span class="co"># Make Dat a tibble and assign it to object "Dat",</span></span>
+<span id="cb19-2"><a></a><span class="co"># (effectively overwriting Dat as a tibble).</span></span>
+<span id="cb19-3"><a></a>(Dat <span class="ot">&lt;-</span> <span class="fu">as_tibble</span>(Dat))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a></a>Dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 5
   sex     age eastwest  incc  id03
@@ -320,31 +333,34 @@ Levels: West Ost</code></pre>
 </section>
 <section id="address-single-variables-the-operator" class="slide level2">
 <h2>Address single variables (The <code>$</code> operator)</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a></a><span class="co"># Return variable "eastwest" contained in tibble Dat.</span></span>
-<span id="cb13-2"><a></a><span class="co"># (R for Data Science mentions two further commands.)</span></span>
-<span id="cb13-3"><a></a>Dat<span class="sc">$</span>eastwest</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a></a><span class="co"># Return variable "eastwest" contained in tibble Dat.</span></span>
+<span id="cb22-2"><a></a><span class="co"># (R for Data Science mentions two further commands.)</span></span>
+<span id="cb22-3"><a></a>Dat<span class="sc">$</span>eastwest</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a></a>Dat<span class="sc">$</span>eastwest</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] West West Ost  West West
 Levels: West Ost</code></pre>
 </div>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a></a><span class="co"># Give a summary of numeric vector age contained in Dat.</span></span>
-<span id="cb15-2"><a></a><span class="fu">summary</span>(Dat<span class="sc">$</span>age)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a></a><span class="co"># Give a summary of numeric vector age contained in Dat.</span></span>
+<span id="cb25-2"><a></a><span class="fu">summary</span>(Dat<span class="sc">$</span>age)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a></a><span class="fu">summary</span>(Dat<span class="sc">$</span>age)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
    32.0    51.0    52.0    54.2    60.0    76.0 </code></pre>
 </div>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a></a><span class="co"># Give a summary of factor vector sex contained in Dat.</span></span>
-<span id="cb17-2"><a></a><span class="fu">summary</span>(Dat<span class="sc">$</span>sex)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a></a><span class="co"># Give a summary of factor vector sex contained in Dat.</span></span>
+<span id="cb28-2"><a></a><span class="fu">summary</span>(Dat<span class="sc">$</span>sex)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a></a><span class="fu">summary</span>(Dat<span class="sc">$</span>sex)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Mann   Frau Divers 
      1      4      0 </code></pre>
@@ -354,11 +370,12 @@ Levels: West Ost</code></pre>
 </section>
 <section id="select-several-variables" class="slide level2">
 <h2><code>select()</code> several variables</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a></a><span class="co"># Select from tibble Dat the variables sex and id03,</span></span>
-<span id="cb19-2"><a></a><span class="co"># and assign them to the new object Dat_small.</span></span>
-<span id="cb19-3"><a></a>(Dat_small <span class="ot">&lt;-</span> <span class="fu">select</span>(Dat, sex, id03))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a></a><span class="co"># Select from tibble Dat the variables sex and id03,</span></span>
+<span id="cb31-2"><a></a><span class="co"># and assign them to the new object Dat_small.</span></span>
+<span id="cb31-3"><a></a>(Dat_small <span class="ot">&lt;-</span> <span class="fu">select</span>(Dat, sex, id03))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a></a>Dat_small</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 2
   sex    id03
@@ -375,11 +392,12 @@ Levels: West Ost</code></pre>
 <section id="select-several-variables-1" class="slide level2">
 <h2><code>select()</code> several variables</h2>
 <p><code>select()</code> has a couple of nice <strong>helper functions</strong>, see <code>?select</code> for details.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a></a><span class="co"># Select from object Dat all variables that start with i,</span></span>
-<span id="cb21-2"><a></a><span class="co"># and assign the result to a new object Dat_small.</span></span>
-<span id="cb21-3"><a></a>(Dat_small <span class="ot">&lt;-</span> <span class="fu">select</span>(Dat, <span class="fu">starts_with</span>(<span class="st">"i"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a></a><span class="co"># Select from object Dat all variables that start with i,</span></span>
+<span id="cb34-2"><a></a><span class="co"># and assign the result to a new object Dat_small.</span></span>
+<span id="cb34-3"><a></a>(Dat_small <span class="ot">&lt;-</span> <span class="fu">select</span>(Dat, <span class="fu">starts_with</span>(<span class="st">"i"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a></a>Dat_small</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 2
    incc  id03
@@ -395,11 +413,12 @@ Levels: West Ost</code></pre>
 </section>
 <section id="filter-cases-based-on-values-in-certain-variables" class="slide level2">
 <h2><code>filter()</code> cases (Based on values in certain variables)</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a></a><span class="co"># Either, use dplyr's (part of tidyverse) filter() function,</span></span>
-<span id="cb23-2"><a></a><span class="co"># to return all cases contained in Dat living in Ost.</span></span>
-<span id="cb23-3"><a></a>(Dat_small <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(Dat, eastwest <span class="sc">==</span> <span class="st">"Ost"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a></a><span class="co"># Either, use dplyr's (part of tidyverse) filter() function,</span></span>
+<span id="cb37-2"><a></a><span class="co"># to return all cases contained in Dat living in Ost.</span></span>
+<span id="cb37-3"><a></a>(Dat_small <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(Dat, eastwest <span class="sc">==</span> <span class="st">"Ost"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a></a>Dat_small</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 5
   sex     age eastwest  incc  id03
@@ -409,10 +428,11 @@ Levels: West Ost</code></pre>
 </div>
 </div>
 <div class="fragment">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a></a><span class="co"># Or use the index, to achieve the same.</span></span>
-<span id="cb25-2"><a></a>(Dat_small <span class="ot">&lt;-</span> Dat[Dat<span class="sc">$</span>eastwest <span class="sc">==</span> <span class="st">"Ost"</span>, ])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a></a><span class="co"># Or use the index, to achieve the same.</span></span>
+<span id="cb40-2"><a></a>(Dat_small <span class="ot">&lt;-</span> Dat[Dat<span class="sc">$</span>eastwest <span class="sc">==</span> <span class="st">"Ost"</span>, ])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a></a>Dat_small</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 5
   sex     age eastwest  incc  id03
@@ -431,25 +451,28 @@ Levels: West Ost</code></pre>
 <p>In contrast to vectors, data frames and tibbles have rows and columns. As in matrix algebra, R’s index thus distinguishes <code>[rows, columns]</code>. The <code>,</code> after <code>"Ost"</code> tells R that we talk about rows. To understand how the index method works, remember logical vectors:</p>
 <div class="columns">
 <div class="column" style="width:50%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a></a><span class="co"># Print factor eastwest contained in tibble Dat.</span></span>
-<span id="cb27-2"><a></a>Dat<span class="sc">$</span>eastwest</span>
-<span id="cb27-3"><a></a></span>
-<span id="cb27-4"><a></a><span class="co"># Return a logical vector of whether the different</span></span>
-<span id="cb27-5"><a></a><span class="co"># elements in Dat$eastwest equal "Ost".</span></span>
-<span id="cb27-6"><a></a>Dat<span class="sc">$</span>eastwest <span class="sc">==</span> <span class="st">"Ost"</span></span>
-<span id="cb27-7"><a></a></span>
-<span id="cb27-8"><a></a><span class="co"># Feed the logical vector to the index of Dat</span></span>
-<span id="cb27-9"><a></a><span class="co"># to select TRUE cases living in Ost.</span></span>
-<span id="cb27-10"><a></a>(Dat_small <span class="ot">&lt;-</span> Dat[Dat<span class="sc">$</span>eastwest <span class="sc">==</span> <span class="st">"Ost"</span>, ])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a></a><span class="co"># Print factor eastwest contained in tibble Dat.</span></span>
+<span id="cb43-2"><a></a>Dat<span class="sc">$</span>eastwest</span>
+<span id="cb43-3"><a></a></span>
+<span id="cb43-4"><a></a><span class="co"># Return a logical vector of whether the different</span></span>
+<span id="cb43-5"><a></a><span class="co"># elements in Dat$eastwest equal "Ost".</span></span>
+<span id="cb43-6"><a></a>Dat<span class="sc">$</span>eastwest <span class="sc">==</span> <span class="st">"Ost"</span></span>
+<span id="cb43-7"><a></a></span>
+<span id="cb43-8"><a></a><span class="co"># Feed the logical vector to the index of Dat</span></span>
+<span id="cb43-9"><a></a><span class="co"># to select TRUE cases living in Ost.</span></span>
+<span id="cb43-10"><a></a>(Dat_small <span class="ot">&lt;-</span> Dat[Dat<span class="sc">$</span>eastwest <span class="sc">==</span> <span class="st">"Ost"</span>, ])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a></a>Dat<span class="sc">$</span>eastwest</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] West West Ost  West West
 Levels: West Ost</code></pre>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a></a>Dat<span class="sc">$</span>eastwest <span class="sc">==</span> <span class="st">"Ost"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] FALSE FALSE  TRUE FALSE FALSE</code></pre>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a></a>Dat_small</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 5
   sex     age eastwest  incc  id03
@@ -460,14 +483,15 @@ Levels: West Ost</code></pre>
 </div>
 </div><div class="column" style="width:50%;">
 <p>. . .</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a></a><span class="co"># Create a new logical variable called "selector",</span></span>
-<span id="cb31-2"><a></a><span class="co"># which identifies cases living in Ost in Dat$eastwest.</span></span>
-<span id="cb31-3"><a></a>Dat<span class="sc">$</span>selector <span class="ot">&lt;-</span> Dat<span class="sc">$</span>eastwest <span class="sc">==</span> <span class="st">"Ost"</span></span>
-<span id="cb31-4"><a></a></span>
-<span id="cb31-5"><a></a><span class="co"># Print Dat.</span></span>
-<span id="cb31-6"><a></a>Dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a></a><span class="co"># Create a new logical variable called "selector",</span></span>
+<span id="cb50-2"><a></a><span class="co"># which identifies cases living in Ost in Dat$eastwest.</span></span>
+<span id="cb50-3"><a></a>Dat<span class="sc">$</span>selector <span class="ot">&lt;-</span> Dat<span class="sc">$</span>eastwest <span class="sc">==</span> <span class="st">"Ost"</span></span>
+<span id="cb50-4"><a></a></span>
+<span id="cb50-5"><a></a><span class="co"># Print Dat.</span></span>
+<span id="cb50-6"><a></a>Dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a></a>Dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 6
   sex     age eastwest  incc  id03 selector
@@ -485,19 +509,21 @@ Levels: West Ost</code></pre>
 <section id="transform-recode-generate-variables-of-tibbles" class="slide level2">
 <h2>Transform, recode &amp; generate (Variables of tibbles)</h2>
 <p>To transform and recode simply use <code>$</code> to clarify which tibble you are referring to.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a></a><span class="co"># Center age around the average age.</span></span>
-<span id="cb33-2"><a></a>(Dat<span class="sc">$</span>age <span class="ot">&lt;-</span> Dat<span class="sc">$</span>age <span class="sc">-</span> <span class="fu">mean</span>(Dat<span class="sc">$</span>age))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a></a><span class="co"># Center age around the average age.</span></span>
+<span id="cb53-2"><a></a>(Dat<span class="sc">$</span>age <span class="ot">&lt;-</span> Dat<span class="sc">$</span>age <span class="sc">-</span> <span class="fu">mean</span>(Dat<span class="sc">$</span>age))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a></a>Dat<span class="sc">$</span>age</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1]  -2.2  -3.2 -22.2   5.8  21.8</code></pre>
 </div>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a></a><span class="co"># Recode "Ost" to "Neue Bundeslaender".</span></span>
-<span id="cb35-2"><a></a>(Dat<span class="sc">$</span>eastwest <span class="ot">&lt;-</span> <span class="fu">fct_recode</span>(Dat<span class="sc">$</span>eastwest, <span class="st">"Neue Bundeslaender"</span> <span class="ot">=</span> <span class="st">"Ost"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a></a><span class="co"># Recode "Ost" to "Neue Bundeslaender".</span></span>
+<span id="cb56-2"><a></a>(Dat<span class="sc">$</span>eastwest <span class="ot">&lt;-</span> <span class="fu">fct_recode</span>(Dat<span class="sc">$</span>eastwest, <span class="st">"Neue Bundeslaender"</span> <span class="ot">=</span> <span class="st">"Ost"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a></a>Dat<span class="sc">$</span>eastwest</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] West               West               Neue Bundeslaender West              
 [5] West              
@@ -506,11 +532,12 @@ Levels: West Neue Bundeslaender</code></pre>
 </div>
 </div>
 <p>If you rather want to generate a new variable, just give it a name.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a></a><span class="co"># Devide age by its standard deviation;</span></span>
-<span id="cb37-2"><a></a><span class="co"># now it is z-standardized (mean = 0, sd = 1).</span></span>
-<span id="cb37-3"><a></a>(Dat<span class="sc">$</span>z_age <span class="ot">&lt;-</span> Dat<span class="sc">$</span>age <span class="sc">/</span> <span class="fu">sd</span>(Dat<span class="sc">$</span>age))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a></a><span class="co"># Devide age by its standard deviation;</span></span>
+<span id="cb59-2"><a></a><span class="co"># now it is z-standardized (mean = 0, sd = 1).</span></span>
+<span id="cb59-3"><a></a>(Dat<span class="sc">$</span>z_age <span class="ot">&lt;-</span> Dat<span class="sc">$</span>age <span class="sc">/</span> <span class="fu">sd</span>(Dat<span class="sc">$</span>age))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a></a>Dat<span class="sc">$</span>z_age</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] -0.1379860 -0.2007069 -1.3924038  0.3637812  1.3673154</code></pre>
 </div>
@@ -520,16 +547,17 @@ Levels: West Neue Bundeslaender</code></pre>
 <section id="transform-recode-generate-several-variables-of-a-tibble" class="slide level2">
 <h2>Transform, recode &amp; generate (Several variables of a tibble)</h2>
 <p>If you want to transform and recode several variables from the same tibble, get used to use <code>mutate()</code>. ::: {.note} You will better understand why in Session 6 on piping! :::</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a></a>(Dat <span class="ot">&lt;-</span> <span class="fu">mutate</span>(Dat,                                    <span class="co"># Use the Dat tibble.</span></span>
-<span id="cb39-2"><a></a>              <span class="at">incc =</span> incc <span class="sc">-</span> <span class="fu">mean</span>(incc),                <span class="co"># Transform to deviation from average.</span></span>
-<span id="cb39-3"><a></a>              <span class="at">z_incc =</span> incc <span class="sc">/</span> <span class="fu">sd</span>(incc),                <span class="co"># z-standardize incc.</span></span>
-<span id="cb39-4"><a></a>              <span class="at">eastwest =</span> <span class="fu">fct_recode</span>(eastwest,          <span class="co"># Recode eastwest.</span></span>
-<span id="cb39-5"><a></a>                                 <span class="st">"Alte Bundeslaender"</span> <span class="ot">=</span> <span class="st">"West"</span>, <span class="co"># "West" to "Alte Bundeslaender".</span></span>
-<span id="cb39-6"><a></a>                                 <span class="st">"Neue Bundeslaender"</span> <span class="ot">=</span> <span class="st">"Ost"</span>)  <span class="co"># "Ost" to "Neue Bundeslaender".</span></span>
-<span id="cb39-7"><a></a>              ) <span class="co"># Don't forget to close mutate's bracket ")"</span></span>
-<span id="cb39-8"><a></a> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb62"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a></a>(Dat <span class="ot">&lt;-</span> <span class="fu">mutate</span>(Dat,                                    <span class="co"># Use the Dat tibble.</span></span>
+<span id="cb62-2"><a></a>              <span class="at">incc =</span> incc <span class="sc">-</span> <span class="fu">mean</span>(incc),                <span class="co"># Transform to deviation from average.</span></span>
+<span id="cb62-3"><a></a>              <span class="at">z_incc =</span> incc <span class="sc">/</span> <span class="fu">sd</span>(incc),                <span class="co"># z-standardize incc.</span></span>
+<span id="cb62-4"><a></a>              <span class="at">eastwest =</span> <span class="fu">fct_recode</span>(eastwest,          <span class="co"># Recode eastwest.</span></span>
+<span id="cb62-5"><a></a>                                 <span class="st">"Alte Bundeslaender"</span> <span class="ot">=</span> <span class="st">"West"</span>, <span class="co"># "West" to "Alte Bundeslaender".</span></span>
+<span id="cb62-6"><a></a>                                 <span class="st">"Neue Bundeslaender"</span> <span class="ot">=</span> <span class="st">"Ost"</span>)  <span class="co"># "Ost" to "Neue Bundeslaender".</span></span>
+<span id="cb62-7"><a></a>              ) <span class="co"># Don't forget to close mutate's bracket ")"</span></span>
+<span id="cb62-8"><a></a> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a></a>Dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 8
   sex      age eastwest            incc  id03 selector  z_age z_incc
@@ -549,16 +577,17 @@ Levels: West Neue Bundeslaender</code></pre>
 <section id="conditional-transform-recode-i.e.-for-filtered-cases" class="slide level2">
 <h2>Conditional transform &amp; recode ((i.e., for filtered cases))</h2>
 <p>To transform/recode only among certain cases, use <code>case_when()</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a></a>(Dat <span class="ot">&lt;-</span> <span class="fu">mutate</span>(</span>
-<span id="cb41-2"><a></a>  Dat, <span class="co"># Mutate variables contained in Dat.</span></span>
-<span id="cb41-3"><a></a>  <span class="at">sex =</span> <span class="fu">case_when</span>( <span class="co"># Start conditional recode of sex,</span></span>
-<span id="cb41-4"><a></a>    eastwest <span class="sc">==</span> <span class="st">"Neue Bundeslaender"</span> <span class="sc">&amp;</span> incc <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">~</span> <span class="st">"Divers"</span>, <span class="co"># 1. complex condition ~ new value "Divers",</span></span>
-<span id="cb41-5"><a></a>    age <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> id03 <span class="sc">&lt;</span> <span class="dv">1</span>          <span class="sc">~</span> <span class="st">"Keine Angabe"</span>,           <span class="co"># 2. complex condition ~ new value "Keine Angabe",</span></span>
-<span id="cb41-6"><a></a>    <span class="cn">TRUE</span> <span class="sc">~</span> <span class="fu">as.character</span>(sex)                                <span class="co"># 3. and all others ~ leave as is;</span></span>
-<span id="cb41-7"><a></a>  ) <span class="co"># close case_when's bracket.</span></span>
-<span id="cb41-8"><a></a>)) <span class="co"># close mutate's (and the print) bracket</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb65"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a></a>(Dat <span class="ot">&lt;-</span> <span class="fu">mutate</span>(</span>
+<span id="cb65-2"><a></a>  Dat, <span class="co"># Mutate variables contained in Dat.</span></span>
+<span id="cb65-3"><a></a>  <span class="at">sex =</span> <span class="fu">case_when</span>( <span class="co"># Start conditional recode of sex,</span></span>
+<span id="cb65-4"><a></a>    eastwest <span class="sc">==</span> <span class="st">"Neue Bundeslaender"</span> <span class="sc">&amp;</span> incc <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">~</span> <span class="st">"Divers"</span>, <span class="co"># 1. complex condition ~ new value "Divers",</span></span>
+<span id="cb65-5"><a></a>    age <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> id03 <span class="sc">&lt;</span> <span class="dv">1</span>          <span class="sc">~</span> <span class="st">"Keine Angabe"</span>,           <span class="co"># 2. complex condition ~ new value "Keine Angabe",</span></span>
+<span id="cb65-6"><a></a>    <span class="cn">TRUE</span> <span class="sc">~</span> <span class="fu">as.character</span>(sex)                                <span class="co"># 3. and all others ~ leave as is;</span></span>
+<span id="cb65-7"><a></a>  ) <span class="co"># close case_when's bracket.</span></span>
+<span id="cb65-8"><a></a>)) <span class="co"># close mutate's (and the print) bracket</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a></a>Dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 8
   sex       age eastwest            incc  id03 selector  z_age z_incc
@@ -574,6 +603,16 @@ Levels: West Neue Bundeslaender</code></pre>
 </section>
 <section id="conditional-transform-recode-i.e.-for-filtered-cases-1" class="slide level2">
 <h2>Conditional transform &amp; recode ((i.e., for filtered cases))</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a></a>(Dat <span class="ot">&lt;-</span> <span class="fu">mutate</span>(</span>
+<span id="cb68-2"><a></a>  Dat, <span class="co"># Mutate variables contained in Dat.</span></span>
+<span id="cb68-3"><a></a>  <span class="at">sex =</span> <span class="fu">case_when</span>( <span class="co"># Start conditional recode of sex,</span></span>
+<span id="cb68-4"><a></a>    eastwest <span class="sc">==</span> <span class="st">"Neue Bundeslaender"</span> <span class="sc">&amp;</span> incc <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">~</span> <span class="st">"Divers"</span>, <span class="co"># 1. complex condition ~ new value "Divers",</span></span>
+<span id="cb68-5"><a></a>    age <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> id03 <span class="sc">&lt;</span> <span class="dv">1</span>          <span class="sc">~</span> <span class="st">"Keine Angabe"</span>,           <span class="co"># 2. complex condition ~ new value "Keine Angabe",</span></span>
+<span id="cb68-6"><a></a>    <span class="cn">TRUE</span> <span class="sc">~</span> <span class="fu">as.character</span>(sex)                                <span class="co"># 3. and all others ~ leave as is;</span></span>
+<span id="cb68-7"><a></a>  ) <span class="co"># close case_when's bracket.</span></span>
+<span id="cb68-8"><a></a>)) <span class="co"># close mutate's (and the print) bracket .</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>The three lines of this <code>case_when()</code> application do the following thing:</p>
 <ol type="1">
 <li>For all cases from the Neue Bundeslaender with a below-average income ~ recode sex to “Divers”.</li>
@@ -586,16 +625,24 @@ Levels: West Neue Bundeslaender</code></pre>
 </section>
 <section id="case_when-and-na" class="slide level2">
 <h2><code>case_when()</code> and <code>NA</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a></a>(Dat <span class="ot">&lt;-</span> <span class="fu">mutate</span>(</span>
-<span id="cb43-2"><a></a>  Dat,</span>
-<span id="cb43-3"><a></a>  <span class="at">sex =</span> <span class="fu">case_when</span>( <span class="co"># Start conditional recode of sex,</span></span>
-<span id="cb43-4"><a></a>    eastwest <span class="sc">==</span> <span class="st">"Neue Bundeslaender"</span> <span class="sc">&amp;</span> incc <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">~</span> <span class="st">"Divers"</span>, <span class="co"># 1. complex condition ~ new value "Divers",</span></span>
-<span id="cb43-5"><a></a>    age <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> id03 <span class="sc">&lt;</span> <span class="dv">1</span>          <span class="sc">~</span> <span class="st">"Keine Angabe"</span>,           <span class="co"># 2. complex condition ~ new value "Keine Angabe",</span></span>
-<span id="cb43-6"><a></a>    <span class="cn">TRUE</span> <span class="sc">~</span> <span class="cn">NA_real_</span>                     <span class="co"># 3. and all others ~ NA</span></span>
-<span id="cb43-7"><a></a>  ) <span class="co"># close case_when's bracket.</span></span>
-<span id="cb43-8"><a></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb69"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a></a>(Dat <span class="ot">&lt;-</span> <span class="fu">mutate</span>(</span>
+<span id="cb69-2"><a></a>  Dat,</span>
+<span id="cb69-3"><a></a>  <span class="at">sex =</span> <span class="fu">case_when</span>( <span class="co"># Start conditional recode of sex,</span></span>
+<span id="cb69-4"><a></a>    eastwest <span class="sc">==</span> <span class="st">"Neue Bundeslaender"</span> <span class="sc">&amp;</span> incc <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">~</span> <span class="st">"Divers"</span>, <span class="co"># 1. complex condition ~ new value "Divers",</span></span>
+<span id="cb69-5"><a></a>    age <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> id03 <span class="sc">&lt;</span> <span class="dv">1</span>          <span class="sc">~</span> <span class="st">"Keine Angabe"</span>,           <span class="co"># 2. complex condition ~ new value "Keine Angabe",</span></span>
+<span id="cb69-6"><a></a>    <span class="cn">TRUE</span> <span class="sc">~</span> <span class="cn">NA_real_</span>                     <span class="co"># 3. and all others ~ NA</span></span>
+<span id="cb69-7"><a></a>  ) <span class="co"># close case_when's bracket.</span></span>
+<span id="cb69-8"><a></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a></a>(Dat <span class="ot">&lt;-</span> <span class="fu">mutate</span>(</span>
+<span id="cb70-2"><a></a>  Dat,</span>
+<span id="cb70-3"><a></a>  <span class="at">sex =</span> <span class="fu">case_when</span>( <span class="co"># Start conditional recode of sex,</span></span>
+<span id="cb70-4"><a></a>    eastwest <span class="sc">==</span> <span class="st">"Neue Bundeslaender"</span> <span class="sc">&amp;</span> incc <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">~</span> <span class="st">"Divers"</span>, <span class="co"># 1. complex condition ~ new value "Divers",</span></span>
+<span id="cb70-5"><a></a>    age <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> id03 <span class="sc">&lt;</span> <span class="dv">1</span>          <span class="sc">~</span> <span class="st">"Keine Angabe"</span>,           <span class="co"># 2. complex condition ~ new value "Keine Angabe",</span></span>
+<span id="cb70-6"><a></a>    <span class="cn">TRUE</span> <span class="sc">~</span> <span class="cn">NA_real_</span>                     <span class="co"># 3. and all others ~ NA</span></span>
+<span id="cb70-7"><a></a>  ) <span class="co"># close case_when's bracket.</span></span>
+<span id="cb70-8"><a></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <pre><code>Error in `mutate()`:
 ℹ In argument: `sex = case_when(...)`.
@@ -612,16 +659,17 @@ Caused by error in `case_when()`:
 <section id="case_when-and-na-1" class="slide level2">
 <h2><code>case_when()</code> and <code>NA</code></h2>
 <p><code>NA</code> are type sensitive, too! Therefore, coerce NA to character/numeric with <code>as.character()</code>/<code>as.numeric()</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a></a>(Dat <span class="ot">&lt;-</span> <span class="fu">mutate</span>(</span>
-<span id="cb45-2"><a></a>  Dat,</span>
-<span id="cb45-3"><a></a>  <span class="at">sex =</span> <span class="fu">case_when</span>( <span class="co"># Start conditional recode of sex,</span></span>
-<span id="cb45-4"><a></a>    eastwest <span class="sc">==</span> <span class="st">"Neue Bundeslaender"</span> <span class="sc">&amp;</span> incc <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">~</span> <span class="st">"Divers"</span>, <span class="co"># 1. complex condition ~ new value "Divers",</span></span>
-<span id="cb45-5"><a></a>    age <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> id03 <span class="sc">&lt;</span> <span class="dv">1</span>          <span class="sc">~</span> <span class="st">"Keine Angabe"</span>,           <span class="co"># 2. complex condition ~ new value "Keine Angabe",</span></span>
-<span id="cb45-6"><a></a>    <span class="cn">TRUE</span> <span class="sc">~</span> <span class="fu">as.character</span>(<span class="cn">NA</span>)                              <span class="co"># 3. and all others ~ NA</span></span>
-<span id="cb45-7"><a></a>  ) <span class="co"># close case_when's bracket.</span></span>
-<span id="cb45-8"><a></a>)) <span class="co"># close mutate's (and the print) bracket.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb72"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a></a>(Dat <span class="ot">&lt;-</span> <span class="fu">mutate</span>(</span>
+<span id="cb72-2"><a></a>  Dat,</span>
+<span id="cb72-3"><a></a>  <span class="at">sex =</span> <span class="fu">case_when</span>( <span class="co"># Start conditional recode of sex,</span></span>
+<span id="cb72-4"><a></a>    eastwest <span class="sc">==</span> <span class="st">"Neue Bundeslaender"</span> <span class="sc">&amp;</span> incc <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">~</span> <span class="st">"Divers"</span>, <span class="co"># 1. complex condition ~ new value "Divers",</span></span>
+<span id="cb72-5"><a></a>    age <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> id03 <span class="sc">&lt;</span> <span class="dv">1</span>          <span class="sc">~</span> <span class="st">"Keine Angabe"</span>,           <span class="co"># 2. complex condition ~ new value "Keine Angabe",</span></span>
+<span id="cb72-6"><a></a>    <span class="cn">TRUE</span> <span class="sc">~</span> <span class="fu">as.character</span>(<span class="cn">NA</span>)                              <span class="co"># 3. and all others ~ NA</span></span>
+<span id="cb72-7"><a></a>  ) <span class="co"># close case_when's bracket.</span></span>
+<span id="cb72-8"><a></a>)) <span class="co"># close mutate's (and the print) bracket.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a></a>Dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 8
   sex       age eastwest            incc  id03 selector  z_age z_incc
@@ -647,7 +695,13 @@ Caused by error in `case_when()`:
 <ul>
 <li>The “haven” package allows you to import Stata, SPSS, and SAS files. ::: {.note} See the respective <a href="https://haven.tidyverse.org/">Haven Website</a>.</li>
 </ul>
-</div></div>
+</div><div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a></a><span class="co"># Create an object genderdata and assign the</span></span>
+<span id="cb75-2"><a></a><span class="co"># imported ALLBUS.dta to it, if you have</span></span>
+<span id="cb75-3"><a></a><span class="co"># downloaded it into your data folder</span></span>
+<span id="cb75-4"><a></a>genderdata <span class="ot">&lt;-</span> <span class="fu">read_dta</span>(<span class="st">"genderdata.dta"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
 <div class="column" style="width:50%;">
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -666,7 +720,10 @@ Caused by error in `case_when()`:
 <h2>First steps with the genderdata</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a></a><span class="co"># A frequency table to get a first impression of the variables values and frequencies.</span></span>
+<span id="cb76-2"><a></a><span class="fu">table</span>(genderdata<span class="sc">$</span>sex)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </div><div class="column" style="width:50%;">
 <p>. . .</p>
 <div class="centered">
@@ -684,11 +741,25 @@ Caused by error in `case_when()`:
 <h2>Importing labelled data!</h2>
 <div class="column" style="width:50%;">
 <p>If you want to use a variable as categorical, use <code>as_factor()</code> to make the labels the new factor levels:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a></a><span class="co"># Make the labelled sex variable a factor.</span></span>
+<span id="cb77-2"><a></a>genderdata<span class="sc">$</span>sex <span class="ot">&lt;-</span> <span class="fu">as_factor</span>(genderdata<span class="sc">$</span>sex)</span>
+<span id="cb77-3"><a></a></span>
+<span id="cb77-4"><a></a><span class="co"># A frequency table to get a first impression of the variables values and frequencies.</span></span>
+<span id="cb77-5"><a></a><span class="fu">table</span>(genderdata<span class="sc">$</span>sex)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </div></section>
 <section id="importing-labelled-data-2" class="slide level2">
 <h2>Importing labelled data!</h2>
 <div class="column" style="width:50%;">
 <p>If you want to use a variable as numeric, use <code>zap_labels()</code> to prohibit problems with the imported labels:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a></a><span class="co"># Strip/zap the labels from the numeric variable age.</span></span>
+<span id="cb78-2"><a></a>genderdata<span class="sc">$</span>age <span class="ot">&lt;-</span> <span class="fu">zap_labels</span>(genderdata<span class="sc">$</span>age)</span>
+<span id="cb78-3"><a></a></span>
+<span id="cb78-4"><a></a><span class="co"># A summary of descriptive statistics to get a first impression of the variable.</span></span>
+<span id="cb78-5"><a></a><span class="fu">summary</span>(genderdata<span class="sc">$</span>age)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </div></section>
 <section id="todays-general-lessons" class="slide level2">
 <h2>Today’s general lessons</h2>
@@ -943,82 +1014,6 @@ Caused by error in `case_when()`:
         ]
       });
     </script>
-    
-
-    <script>
-
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-
-      // slide changes (different for each slide format).
-
-      (function () {
-
-        // dispatch for htmlwidgets
-
-        function fireSlideEnter() {
-
-          const event = window.document.createEvent("Event");
-
-          event.initEvent("slideenter", true, true);
-
-          window.document.dispatchEvent(event);
-
-        }
-
-    
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-
-          fireSlideEnter();
-
-    
-
-          // dispatch for shiny
-
-          if (window.jQuery) {
-
-            if (previousSlide) {
-
-              window.jQuery(previousSlide).trigger("hidden");
-
-            }
-
-            if (currentSlide) {
-
-              window.jQuery(currentSlide).trigger("shown");
-
-            }
-
-          }
-
-        }
-
-    
-
-        // hookup for slidy
-
-        if (window.w3c_slidy) {
-
-          window.w3c_slidy.add_observer(function (slide_num) {
-
-            // slide_num starts at position 1
-
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-
-          });
-
-        }
-
-    
-
-      })();
-
-    </script>
-
-    
-
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

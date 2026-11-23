@@ -1,0 +1,138 @@
+---
+title: "Mein Notizbuch"         # Titel; bei Bedarf "subtitle: " ergänzen
+author: Maxi Musterperson       # Autor
+from: markdown+emoji            # Emoji Integration (besonders wichtig für den Boomer-Daumen)
+bibliography: introR.bib        # Literaturverwaltung (Name der Bibliothek frei wählbar)
+execute:                        # Was soll bei den R-Blocks passieren
+  echo: true                    # Der Code wird bei *false* nicht im Dokument ausgegeben, wir wollen das aber aus Übungsgründen noch.         
+  output: true                  # Der Output wird bei *true* im Dokument gezeigt
+  cache: true                   # Die Berechnung/Operation wird nur dann wiederholt, wenn der Code verändert wurde. 
+  warning: false                # Warnungen werden im Dokument nicht angezeigt. 
+resources:                      # Das ist für den Anhang.
+  - 00-example-document.qmd
+---
+
+# Das ist unser Beispieldokument
+
+<!-- 
+Kommentare außerhalb des Kopfes und von Codeumgebungen sind leider etwas umständlicher. 
+
+Dafür lassen Sie sich aber über mehrere Zeilen schreiben. Alles, was zwischen den "Pfeilsymbolen" geschrieben wird, wird bei der Erstellung des Dokuments ignoriert. 
+-->
+
+Das ist ein [Quarto HTML](https://quarto.org/docs/output-formats/all-formats.html) Dokument ([herunterladen](00-example-document.qmd){download="00-example-document.qmd"}).  Es lässt sich nach Ihren Wünschen sehr flexibel verändern und erweitern ([u.a. mit Stil Themen](https://quarto.org/docs/output-formats/html-themes.html)). 
+
+Nutzen Sie das Dokument gern als Vorlage und erweitern Sie es nach Ihren Bedürfnissen. Das geht auch mit Glamour der [R-Ladies](https://rladies.r-universe.dev/packages): 
+
+<!-- 
+Das ist ein Link zu einem Bild. Bilder werden mit ![Bildbeschreibung]("Pfad zum Bild") importiert. Der Pfad kann eine Internetaddresse oder ein Ordner auf Ihrem Rechner sein.
+
+Bilder haben auch Optionen, die in geschweiften Klammer gesetzt werden. Hier: die Breite des Bildes auf 50% herunterskalieren. 
+-->
+
+![](https://rladies.org/spellbind/logo.svg){width="50%"}
+
+## Libraries first!
+
+Jedes Dokument sollte am Anfang einen "Setup"-Block haben. Dort werden alle Bibliotheken eingetragen, die wir zur Ausführung des Dokuments benötigen. 
+
+Wir können Label für Code Zellen vergeben - hier: "#| label: setup". Das erleichtert es uns, Fehlermeldungen zu einer Zelle zuzuordnen. Die Zellen selbst können Optionen haben, die die Optionen im Kopf der Datei ausschalten. Mit "#| echo: false" schalten Sie z.Bsp. die Ausgabe der Bibliotheken im Dokument aus. 
+
+```{r}
+#| label: setup
+#| echo: true
+
+library(tidyverse) 
+library(haven)
+```
+
+
+
+
+## Ein paar (ausgedachte) Daten
+
+```{r}
+#| label: daten input
+#| 
+age <- c(52, 51, 32, 60, 76)
+sex <- factor(x = c("Mann", "Frau", "Frau", "Frau", "Frau"),
+               levels = c("Mann", "Frau", "Divers"))
+eastwest <- factor(x = c("West", "West", "Ost", "West", "West"),
+                    levels = c("West", "Ost"))
+incc <- c(2000, 1800, 950, 1300, 1300)
+id03 <- c(6, 6, 6, 5, 8)
+```
+
+## Data Frames
+
+*Data frames* sind "zusammengebundene" Vektoren **gleicher Länge**.
+
+```{r}
+# Bind our 5 vectors along their index into a data frame.
+# Assign that data frame to object "Dat".
+Dat <- data.frame(sex, age, eastwest, incc, id03)
+Dat
+```
+
+## Tibbles 
+
+*Tibbles* sind ein informativere Data frames, die uns u.a. auch die Label von Werten zeigen können. 
+
+```{r}
+# Make Dat a tibble and assign it to object "Dat",
+# (effectively overwriting Dat as a tibble).
+Dat <- as_tibble(Dat)
+Dat
+```
+
+
+## Arbeit mit einer Variable über den `$` Operator
+
+```{r}
+# Return variable "eastwest" contained in tibble Dat.
+# (R for Data Science mentions two further commands.)
+Dat$eastwest
+```
+
+## Die erste Datenanalyse
+
+```{r}
+# Return variable "eastwest" contained in tibble Dat.
+# (R for Data Science mentions two further commands.)
+mincc <- mean(Dat$incc)
+```
+
+Das durchschnittliche Einkommen im Sample beträgt `{r} mincc`. 
+
+## Quick and dirty tables
+
+```{r}
+table(Dat$eastwest)
+```
+
+```{r}
+table(Dat$eastwest, Dat$id03)
+```
+
+## Komplexere Textumgebungen
+
+Mit mindestens drei aufeinander folgenden Doppelpunkten schaffen Sie Textumgebungen, die unterschiedliche Funktionen erledigen können - hier: Zweispaltigkeit. Um einen besseren Überblick über solche Umgebungen zu haben, können Sie verschiedene Anzahlen von Doppelpunkten pro Umgebung nutzen. In diesem Beispiel werden fünf Doppelpunkte für die "Spaltenumgebung" und drei Doppelpunkte pro Spalte genutzt. 
+
+::::: {.columns}
+::: {.column}
+```{r}
+#| echo: false
+
+prop.table(table(Dat$eastwest, Dat$sex))
+```
+:::
+
+::: {.column}
+Das ist eine Tabelle mit relativen Häufigkeiten.
+:::
+
+:::::
+
+## Einbindung von Quellen
+
+In Zukunft dürfen Sie auch zitieren. Dazu braucht Quarto eine "bib" Datei, die Sie anlegen müssen. Die können Sie so nennen, wie Sie wollen. Im Beispiel wird "introR.bib" genutzt. Wenn Ihre Bibliothek anders heißt, müssen Sie das im Kopf ändern. Wir sagen danke an @wickhamDataScienceImport2023. 
