@@ -8,9 +8,6 @@ execute:                        # Was soll bei den R-Blocks passieren
   output: true                  # Der Output wird bei *true* im Dokument gezeigt
   cache: true                   # Die Berechnung/Operation wird nur dann wiederholt, wenn der Code verändert wurde. 
   warning: false                # Warnungen werden im Dokument nicht angezeigt. 
-resources:                      # Das ist für den Anhang.
-  - 00-example-document.qmd
-  - introR.bib
 ---
 
 # Das ist unser Beispieldokument
@@ -21,7 +18,7 @@ Kommentare außerhalb des Kopfes und von Codeumgebungen sind leider etwas umstä
 Dafür lassen Sie sich aber über mehrere Zeilen schreiben. Alles, was zwischen den "Pfeilsymbolen" geschrieben wird, wird bei der Erstellung des Dokuments ignoriert. 
 -->
 
-Das ist ein [Quarto HTML](https://quarto.org/docs/output-formats/all-formats.html) Dokument ([herunterladen](00-example-document.qmd){download="00-example-document.qmd"}).  Es lässt sich nach Ihren Wünschen sehr flexibel verändern und erweitern ([u.a. mit Stil Themen](https://quarto.org/docs/output-formats/html-themes.html)). 
+Das ist ein [Quarto HTML](https://quarto.org/docs/output-formats/all-formats.html) Dokument {{< downloadthis 00-example-document.qmd dname="00-example-document" label="Originaldokument (.qmd) herunterladen" >}}.  Es lässt sich nach Ihren Wünschen sehr flexibel verändern und erweitern ([u.a. mit Stil Themen](https://quarto.org/docs/output-formats/html-themes.html)). 
 
 Nutzen Sie das Dokument gern als Vorlage und erweitern Sie es nach Ihren Bedürfnissen. Das geht auch mit Glamour der [R-Ladies](https://rladies.r-universe.dev/packages): 
 
