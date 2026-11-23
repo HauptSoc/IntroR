@@ -10,6 +10,7 @@ execute:                        # Was soll bei den R-Blocks passieren
   warning: false                # Warnungen werden im Dokument nicht angezeigt. 
 resources:                      # Das ist für den Anhang.
   - 00-example-document.qmd
+  - introR.bib
 ---
 
 # Das ist unser Beispieldokument
@@ -135,4 +136,4 @@ Das ist eine Tabelle mit relativen Häufigkeiten.
 
 ## Einbindung von Quellen
 
-In Zukunft dürfen Sie auch zitieren. Dazu braucht Quarto eine "bib" Datei, die Sie anlegen müssen. Die können Sie so nennen, wie Sie wollen. Im Beispiel wird "introR.bib" genutzt. Wenn Ihre Bibliothek anders heißt, müssen Sie das im Kopf ändern. Wir sagen danke an @wickhamDataScienceImport2023. 
+In Zukunft dürfen Sie auch zitieren. Dazu braucht Quarto eine "bib" Datei, die Sie anlegen müssen. Die können Sie so nennen, wie Sie wollen. Im Beispiel wird [introR.bib](introR.bib){download="introR.bib"} genutzt. Wenn Ihre Bibliothek anders heißt, müssen Sie das im Kopf ändern. Wir sagen danke an @wickhamDataScienceImport2023. 
