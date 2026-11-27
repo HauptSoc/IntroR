@@ -46,7 +46,7 @@
   </url>
   <url>
     <loc>https://introR.andreas-haupt.com/slides/03-Data-Frames.html</loc>
-    <lastmod>2026-11-16T15:03:17.265Z</lastmod>
+    <lastmod>2026-11-27T13:22:56.477Z</lastmod>
   </url>
   <url>
     <loc>https://introR.andreas-haupt.com/slides/02-slides.html</loc>
@@ -54,7 +54,7 @@
   </url>
   <url>
     <loc>https://introR.andreas-haupt.com/slides/01-Hello-R.html</loc>
-    <lastmod>2026-10-30T07:50:36.247Z</lastmod>
+    <lastmod>2026-11-12T12:08:37.543Z</lastmod>
   </url>
   <url>
     <loc>https://introR.andreas-haupt.com/shownotes.html</loc>
@@ -62,15 +62,15 @@
   </url>
   <url>
     <loc>https://introR.andreas-haupt.com/index.html</loc>
-    <lastmod>2026-11-23T10:05:38.635Z</lastmod>
+    <lastmod>2026-11-27T13:22:56.408Z</lastmod>
   </url>
   <url>
     <loc>https://introR.andreas-haupt.com/excercises/01-gender.html</loc>
-    <lastmod>2026-10-30T10:20:20.139Z</lastmod>
+    <lastmod>2026-11-12T12:08:37.511Z</lastmod>
   </url>
   <url>
     <loc>https://introR.andreas-haupt.com/excercises/02-data.html</loc>
-    <lastmod>2026-11-20T11:00:29.180Z</lastmod>
+    <lastmod>2026-11-27T13:22:56.390Z</lastmod>
   </url>
   <url>
     <loc>https://introR.andreas-haupt.com/materialien.html</loc>
@@ -78,7 +78,7 @@
   </url>
   <url>
     <loc>https://introR.andreas-haupt.com/slides/00-example-document.html</loc>
-    <lastmod>2026-11-23T10:44:44.045Z</lastmod>
+    <lastmod>2026-11-27T13:22:56.408Z</lastmod>
   </url>
   <url>
     <loc>https://introR.andreas-haupt.com/slides/01-slides.html</loc>
@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://introR.andreas-haupt.com/slides/02-Vectors.html</loc>
-    <lastmod>2026-10-30T10:21:16.072Z</lastmod>
+    <lastmod>2026-11-12T12:08:37.544Z</lastmod>
   </url>
   <url>
     <loc>https://introR.andreas-haupt.com/slides/03-slides.html</loc>
@@ -131,5 +131,9 @@
   <url>
     <loc>https://introR.andreas-haupt.com/slides/13-slides.html</loc>
     <lastmod>2026-09-24T09:49:46.505Z</lastmod>
+  </url>
+  <url>
+    <loc>https://introR.andreas-haupt.com/slides/14-Gender-Analysis.html</loc>
+    <lastmod>2026-11-27T14:14:07.526Z</lastmod>
   </url>
 </urlset>

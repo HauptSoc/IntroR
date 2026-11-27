@@ -1396,8 +1396,8 @@
     "objectID": "slides/03-Data-Frames.html#some-vectors",
     "href": "slides/03-Data-Frames.html#some-vectors",
     "title": "Einführung in R und Quarto",
-    "section": "Some vectors",
-    "text": "Some vectors\n\n# Import the ALLBUS 2025 data on gender attitudes,\n# which you have downloaded into your data folder.\ngenderdata &lt;- read_rds(\"../data/genderdata.rds\")\n\n# Now create a couple of vectors, similar to\n# the variables in the ALLBUS gender data.\n(age &lt;- c(52, 51, 32, 60, 76))\n(sex &lt;- factor(x = c(\"Mann\", \"Frau\", \"Frau\", \"Frau\", \"Frau\"),\n               levels = c(\"Mann\", \"Frau\", \"Divers\")))\n(eastwest &lt;- factor(x = c(\"West\", \"West\", \"Ost\", \"West\", \"West\"),\n                    levels = c(\"West\", \"Ost\")))\n(incc &lt;- c(2000, 1800, 950, 1300, 1300))\n(id03 &lt;- c(6, 6, 6, 5, 8))\n\n\nage\n\n[1] 52 51 32 60 76\n\nsex\n\n[1] Mann Frau Frau Frau Frau\nLevels: Mann Frau Divers\n\neastwest\n\n[1] West West Ost  West West\nLevels: West Ost\n\nincc\n\n[1] 2000 1800  950 1300 1300\n\nid03\n\n[1] 6 6 6 5 8"
+    "section": "",
+    "text": "# Import the ALLBUS 2025 data on gender attitudes,\n# which you have downloaded into your data folder.\ngenderdata &lt;- read_rds(\"../data/genderdata.rds\")\n\n# Now create a couple of vectors, similar to\n# the variables in the ALLBUS gender data.\n(age &lt;- c(52, 51, 32, 60, 76))\n(sex &lt;- factor(x = c(\"Mann\", \"Frau\", \"Frau\", \"Frau\", \"Frau\"),\n               levels = c(\"Mann\", \"Frau\", \"Divers\")))\n(eastwest &lt;- factor(x = c(\"West\", \"West\", \"Ost\", \"West\", \"West\"),\n                    levels = c(\"West\", \"Ost\")))\n(incc &lt;- c(2000, 1800, 950, 1300, 1300))\n(id03 &lt;- c(6, 6, 6, 5, 8))\n\n\nage\n\n[1] 52 51 32 60 76\n\nsex\n\n[1] Mann Frau Frau Frau Frau\nLevels: Mann Frau Divers\n\neastwest\n\n[1] West West Ost  West West\nLevels: West Ost\n\nincc\n\n[1] 2000 1800  950 1300 1300\n\nid03\n\n[1] 6 6 6 5 8"
   },
   {
     "objectID": "slides/03-Data-Frames.html#data-frames",
@@ -1439,7 +1439,7 @@
     "href": "slides/03-Data-Frames.html#filter-cases-based-on-values-in-certain-variables",
     "title": "Einführung in R und Quarto",
     "section": "filter() cases (Based on values in certain variables)",
-    "text": "filter() cases (Based on values in certain variables)\n# Either, use dplyr's (part of tidyverse) filter() function,\n# to return all cases contained in Dat living in Ost.\n(Dat_small &lt;- dplyr::filter(Dat, eastwest == \"Ost\"))\n\n\nDat_small\n\n# A tibble: 1 × 5\n  sex     age eastwest  incc  id03\n  &lt;fct&gt; &lt;dbl&gt; &lt;fct&gt;    &lt;dbl&gt; &lt;dbl&gt;\n1 Frau     32 Ost        950     6\n\n\n\n\n# Or use the index, to achieve the same.\n(Dat_small &lt;- Dat[Dat$eastwest == \"Ost\", ])\n\n\nDat_small\n\n# A tibble: 1 × 5\n  sex     age eastwest  incc  id03\n  &lt;fct&gt; &lt;dbl&gt; &lt;fct&gt;    &lt;dbl&gt; &lt;dbl&gt;\n1 Frau     32 Ost        950     6\n\n\n\n\nWhy is there a , after \"Ost\"?"
+    "text": "filter() cases (Based on values in certain variables)\n# Either, use dplyr's (part of tidyverse) filter() function,\n# to return all cases contained in Dat living in Ost.\n(Dat_small &lt;- dplyr::filter(Dat, eastwest == \"Ost\"))\n\n\nDat_small\n\n# A tibble: 1 × 5\n  sex     age eastwest  incc  id03\n  &lt;fct&gt; &lt;dbl&gt; &lt;fct&gt;    &lt;dbl&gt; &lt;dbl&gt;\n1 Frau     32 Ost        950     6\n\n\n\n. . .\n# Or use the index, to achieve the same.\n(Dat_small &lt;- Dat[Dat$eastwest == \"Ost\", ])\n\n\nDat_small\n\n# A tibble: 1 × 5\n  sex     age eastwest  incc  id03\n  &lt;fct&gt; &lt;dbl&gt; &lt;fct&gt;    &lt;dbl&gt; &lt;dbl&gt;\n1 Frau     32 Ost        950     6\n\n\n\n\nWhy is there a , after \"Ost\"?"
   },
   {
     "objectID": "slides/03-Data-Frames.html#index-rows-and-columns",
@@ -1495,7 +1495,7 @@
     "href": "slides/03-Data-Frames.html#import-downloaded-data",
     "title": "Einführung in R und Quarto",
     "section": "Import downloaded data",
-    "text": "Import downloaded data\nThe classic way to work with actual data, is to download them to some folder and to then import them to your software environment. The tidyverse contains the following three packages:\n\n\n\n\nThe “haven” package allows you to import Stata, SPSS, and SAS files. ::: {.note} See the respective Haven Website.\n\n\n# Create an object genderdata and assign the\n# imported ALLBUS.dta to it, if you have\n# downloaded it into your data folder\ngenderdata &lt;- read_dta(\"genderdata.dta\")\n\n\n\n\n\n\n\n\n\n\nThe “readr” package allows you to import csv, tsv and fwf files. ::: {.note} See the respective Readr Website and Cheat Sheet.\n\n\nThe readxl package allows you to read in Excel’s xlsx files. ::: {.note} See the respective Readxl Website. ::: ::: :::"
+    "text": "Import downloaded data\nThe classic way to work with actual data, is to download them to some folder and to then import them to your software environment. The tidyverse contains the following three packages:\n\n\n\n\nThe “haven” package allows you to import Stata, SPSS, and SAS files. ::: {.note} See the respective Haven Website.\n\n\n# Create an object genderdata and assign the\n# imported ALLBUS.dta to it, if you have\n# downloaded it into your data folder\ngenderdata &lt;- read_dta(\"genderdata.dta\")\n\n\n\n\n\n\n\n\n\n\n\nThe “readr” package allows you to import csv, tsv and fwf files. ::: {.note} See the respective Readr Website and Cheat Sheet.\n\n\n\nThe readxl package allows you to read in Excel’s xlsx files. ::: {.note} See the respective Readxl Website. ::: ::: :::"
   },
   {
     "objectID": "slides/03-Data-Frames.html#first-steps-with-the-genderdata",
@@ -1564,8 +1564,8 @@
     "objectID": "slides/01-Hello-R.html#what-you-will-learn",
     "href": "slides/01-Hello-R.html#what-you-will-learn",
     "title": "Einführung in R und Quarto",
-    "section": "What you will learn",
-    "text": "What you will learn\n\nSource: Saskia Otto, Uni Hamburg"
+    "section": "",
+    "text": "Source: Saskia Otto, Uni Hamburg"
   },
   {
     "objectID": "slides/01-Hello-R.html#workflow",
@@ -1586,7 +1586,7 @@
     "href": "slides/01-Hello-R.html#first-steps-with-r-creating-objects",
     "title": "Einführung in R und Quarto",
     "section": "First steps with R — Creating objects",
-    "text": "First steps with R — Creating objects\n\n# I am a comment; the hashtag \"#\" makes me one.\n# It is good programming style to use me a lot ;).\n\n\nR is an object-oriented programming language. We create objects with the assignment operator &lt;-.\n\nThe names you give objects need to start with a letter.\n\n\n# Create a new object \"test_object\" and assign to it the result of 5 + 2\ntest_object &lt;- 5 + 2\n\n\n\nThe assignment operator may be used in both directions: &lt;-, or -&gt;.\n\nThis can help you write more legible code.\n\n\n5 + 3 -&gt; another_test_object # Create another object"
+    "text": "First steps with R — Creating objects\n\n# I am a comment; the hashtag \"#\" makes me one.\n# It is good programming style to use me a lot ;).\n\n. . .\nR is an object-oriented programming language. We create objects with the assignment operator &lt;-.\n\nThe names you give objects need to start with a letter.\n\n\n# Create a new object \"test_object\" and assign to it the result of 5 + 2\ntest_object &lt;- 5 + 2\n\n. . .\nThe assignment operator may be used in both directions: &lt;-, or -&gt;.\n\nThis can help you write more legible code.\n\n\n5 + 3 -&gt; another_test_object # Create another object"
   },
   {
     "objectID": "slides/01-Hello-R.html#first-steps-with-r-creating-objects-1",
@@ -1600,7 +1600,7 @@
     "href": "slides/01-Hello-R.html#first-steps-with-r-printing-objects",
     "title": "Einführung in R und Quarto",
     "section": "First steps with R — Printing objects",
-    "text": "First steps with R — Printing objects\nYou can make R print the content of an object by typing its name.\n\ntest_object # Print object\n\n[1] 7\n\n\n\n\nanother_test_object\n\n[1] 8\n\ntext_object\n\n[1] \"Yes, you can also assign text\""
+    "text": "First steps with R — Printing objects\nYou can make R print the content of an object by typing its name.\n\ntest_object # Print object\n\n[1] 7\n\n\n. . .\n\nanother_test_object\n\n[1] 8\n\ntext_object\n\n[1] \"Yes, you can also assign text\""
   },
   {
     "objectID": "slides/01-Hello-R.html#printing-neq-assigning",
@@ -1642,14 +1642,14 @@
     "href": "slides/01-Hello-R.html#first-steps-with-r-object-classes-1",
     "title": "Einführung in R und Quarto",
     "section": "First steps with R — Object classes",
-    "text": "First steps with R — Object classes\nFunctions will throw an error message, if you feed them with an object of a class it cannot handle:\n\nalphabet &lt;- seq(from = \"a\", to = \"z\")\n\nError in `seq.default()`:\n! 'from' must be a finite number\n\n\n\nAlthough functions do stuff with objects we feed to them, they are also objects themselves:\n\nclass(seq)\n\n[1] \"function\""
+    "text": "First steps with R — Object classes\nFunctions will throw an error message, if you feed them with an object of a class it cannot handle:\n\nalphabet &lt;- seq(from = \"a\", to = \"z\")\n\nError in `seq.default()`:\n! 'from' must be a finite number\n\n\n. . .\nAlthough functions do stuff with objects we feed to them, they are also objects themselves:\n\nclass(seq)\n\n[1] \"function\""
   },
   {
     "objectID": "slides/01-Hello-R.html#arithmetic-operators",
     "href": "slides/01-Hello-R.html#arithmetic-operators",
     "title": "Einführung in R und Quarto",
     "section": "Arithmetic operators",
-    "text": "Arithmetic operators\nLike any decent calculator, R knows how to handle basic arithmetic:\n\n2 + 3 # Plus\n\n[1] 5\n\n2 - 3 # Minus\n\n[1] -1\n\n2 * 3 # Multiplication\n\n[1] 6\n\n2 / 3 # Devision\n\n[1] 0.6666667\n\n2^3   # Power\n\n[1] 8\n\n\n\nOther mathematical operations are implemented as functions:\n\nyet_another_object # Print another_object.\n\n[1] 1 2 3 4 5\n\nsqrt(yet_another_object) # Print square root of every element contained in another_object.\n\n[1] 1.000000 1.414214 1.732051 2.000000 2.236068"
+    "text": "Arithmetic operators\nLike any decent calculator, R knows how to handle basic arithmetic:\n\n2 + 3 # Plus\n\n[1] 5\n\n2 - 3 # Minus\n\n[1] -1\n\n2 * 3 # Multiplication\n\n[1] 6\n\n2 / 3 # Devision\n\n[1] 0.6666667\n\n2^3   # Power\n\n[1] 8\n\n\n. . .\nOther mathematical operations are implemented as functions:\n\nyet_another_object # Print another_object.\n\n[1] 1 2 3 4 5\n\nsqrt(yet_another_object) # Print square root of every element contained in another_object.\n\n[1] 1.000000 1.414214 1.732051 2.000000 2.236068"
   },
   {
     "objectID": "slides/01-Hello-R.html#logical-boolean-operators",
@@ -1893,8 +1893,8 @@
     "objectID": "slides/02-Vectors.html#atomic-vector",
     "href": "slides/02-Vectors.html#atomic-vector",
     "title": "Einführung in R und Quarto",
-    "section": "(atomic) Vector",
-    "text": "(atomic) Vector\nThe most fundamental data type in R is a (atomic) vector: a sequence/chain/series of information. You can “concatenate” information into a vector by using c():\n\n# Concatenate the sequence 5 4 3 2 1 to a vector, assign it to object x1, and print it.\n(x1 &lt;- c(5, 4, 3, 2, 4))\n\n[1] 5 4 3 2 4\n\n\n\nYou can access a specific element of a vector via it’s vector[index]:\n\n# Print the second element of x1.\nx1[2]\n\n[1] 4\n\n\n\n\nIf you want to access several elements, you need to supply another vector to the vector’s index:\n\n# Print the second and fourth element of x1.\nx1[c(2, 4)]\n\n[1] 4 2"
+    "section": "",
+    "text": "The most fundamental data type in R is a (atomic) vector: a sequence/chain/series of information. You can “concatenate” information into a vector by using c():\n\n# Concatenate the sequence 5 4 3 2 1 to a vector, assign it to object x1, and print it.\n(x1 &lt;- c(5, 4, 3, 2, 4))\n\n[1] 5 4 3 2 4\n\n\n. . .\nYou can access a specific element of a vector via it’s vector[index]:\n\n# Print the second element of x1.\nx1[2]\n\n[1] 4\n\n\n. . .\nIf you want to access several elements, you need to supply another vector to the vector’s index:\n\n# Print the second and fourth element of x1.\nx1[c(2, 4)]\n\n[1] 4 2"
   },
   {
     "objectID": "slides/02-Vectors.html#numeric-vectors",
@@ -1908,7 +1908,7 @@
     "href": "slides/02-Vectors.html#transform-numeric-vectors",
     "title": "Einführung in R und Quarto",
     "section": "Transform numeric vectors",
-    "text": "Transform numeric vectors\nTo transform numeric vectors, you can use …\n… arithmetic operators + - * / ^.\n\n(x1 &lt;- x1 + 5) # Assign the object X1 plus 5 added to each of its elements to x1.\n\n[1] 10  9  8  7  9\n\n\n\n… a myriad of different functions. ::: {.note} See Chapter 5 Data transformation of Grolemund and Wickham (2017) for further examples. :::\n\n(x1 &lt;- log2(x1)) # Assign the logarithm with base 2 of x1 to x1.\n\n[1] 3.321928 3.169925 3.000000 2.807355 3.169925\n\n\n\n\n\n\nWatch out, R simply overrides existing objects without a warning!\n\n\n\n\nBecause R is nested, you can combine arithmetic operators and several functions in one line.\n\n(x1 &lt;- (x1 - mean(x1)) / sd(x1)) # z-standardize x1.\n\n[1]  1.1606991  0.3872282 -0.4774386 -1.4577170  0.3872282"
+    "text": "Transform numeric vectors\nTo transform numeric vectors, you can use …\n… arithmetic operators + - * / ^.\n\n(x1 &lt;- x1 + 5) # Assign the object X1 plus 5 added to each of its elements to x1.\n\n[1] 10  9  8  7  9\n\n\n. . .\n… a myriad of different functions. ::: {.note} See Chapter 5 Data transformation of Grolemund and Wickham (2017) for further examples. :::\n\n(x1 &lt;- log2(x1)) # Assign the logarithm with base 2 of x1 to x1.\n\n[1] 3.321928 3.169925 3.000000 2.807355 3.169925\n\n\n. . .\n\n\nWatch out, R simply overrides existing objects without a warning!\n\n\n. . .\nBecause R is nested, you can combine arithmetic operators and several functions in one line.\n\n(x1 &lt;- (x1 - mean(x1)) / sd(x1)) # z-standardize x1.\n\n[1]  1.1606991  0.3872282 -0.4774386 -1.4577170  0.3872282"
   },
   {
     "objectID": "slides/02-Vectors.html#factor-vectors",
@@ -1929,21 +1929,21 @@
     "href": "slides/02-Vectors.html#recoding-factors",
     "title": "Einführung in R und Quarto",
     "section": "Recoding factors",
-    "text": "Recoding factors\n\nBecause factors are categorical, they cannot be numerically transformed. ::: {.note} What would be Africa devided by half in comparison to Europe devided by half?\n\nIf you nevertheless try to numerically transform a factor, the result is NA (i.e., “not available”).\n\nconti * 2\n\n[1] NA NA NA NA NA\n\n\n\n\nIn R factors need to be handled as fundamentally different from numeric!\n\n\n:::\n\n\nBase R is rather confusing when it comes to factors. We learn to use recode functions from the forcats package, which is part of the tidyverse."
+    "text": "Recoding factors\n\nBecause factors are categorical, they cannot be numerically transformed. ::: {.note} What would be Africa devided by half in comparison to Europe devided by half?\n\n\nIf you nevertheless try to numerically transform a factor, the result is NA (i.e., “not available”).\n\nconti * 2\n\n[1] NA NA NA NA NA\n\n\n\n\nIn R factors need to be handled as fundamentally different from numeric!\n\n\n:::\n. . .\n\nBase R is rather confusing when it comes to factors. We learn to use recode functions from the forcats package, which is part of the tidyverse."
   },
   {
     "objectID": "slides/02-Vectors.html#wait-whats-a-package",
     "href": "slides/02-Vectors.html#wait-whats-a-package",
     "title": "Einführung in R und Quarto",
     "section": "Wait, what’s a package?",
-    "text": "Wait, what’s a package?\n\n\n\n\nA package is a collection of functions and their documentation (sometimes also data). Some packages are pre-installed as sub-packages of R’s Base package. In addition, there are, currently, +17,000 (user-written) packages on the Comprehensive R Archive Network (CRAN). The tidyverse and its forcats package are such user-written packages.\nYou can install any of the +17,000 (user-written) packages using install.packages(\"name_of_the_package\").\nPlease all install the tidyverse package now by typing: install.packages(\"tidyverse\") into the console.\n\nDo not add the install.packages() call to your R Scripts! You will need to install a package only once, and not every time you run your script. If you want to update, use update.packages()."
+    "text": "Wait, what’s a package?\n\n\n\n. . .\n\nA package is a collection of functions and their documentation (sometimes also data). Some packages are pre-installed as sub-packages of R’s Base package. In addition, there are, currently, +17,000 (user-written) packages on the Comprehensive R Archive Network (CRAN). The tidyverse and its forcats package are such user-written packages.\nYou can install any of the +17,000 (user-written) packages using install.packages(\"name_of_the_package\").\nPlease all install the tidyverse package now by typing: install.packages(\"tidyverse\") into the console.\n\nDo not add the install.packages() call to your R Scripts! You will need to install a package only once, and not every time you run your script. If you want to update, use update.packages()."
   },
   {
     "objectID": "slides/02-Vectors.html#the-library",
     "href": "slides/02-Vectors.html#the-library",
     "title": "Einführung in R und Quarto",
     "section": "The library",
-    "text": "The library\n\n\nBecause there are so many user-written packages, they oftentimes contain functions with conflicting names. To avoid conflicts, you need to specify for each R session, which packages you want to work with. You do that, by adding the packages to your current R session’s library.\nIt is good practice to add all packages to the library on the very top of an R script. Please all add the tidyverse to your library by writing the following as the very first line in your R script.\n\n# Add tidyverse package to library\nlibrary(tidyverse) \n\nSome tidyverse functions conflict with Base R’s Stats package. ::: {.note} You can always address a function from a specific package by initiating it with package::function().\n\n\n\n:::"
+    "text": "The library\n\n\nBecause there are so many user-written packages, they oftentimes contain functions with conflicting names. To avoid conflicts, you need to specify for each R session, which packages you want to work with. You do that, by adding the packages to your current R session’s library.\nIt is good practice to add all packages to the library on the very top of an R script. Please all add the tidyverse to your library by writing the following as the very first line in your R script.\n\n# Add tidyverse package to library\nlibrary(tidyverse) \n\nSome tidyverse functions conflict with Base R’s Stats package. ::: {.note} You can always address a function from a specific package by initiating it with package::function().\n\n\n\n\n\n:::"
   },
   {
     "objectID": "slides/02-Vectors.html#back-to-recoding-factors",
@@ -1971,7 +1971,7 @@
     "href": "slides/02-Vectors.html#character-vectors",
     "title": "Einführung in R und Quarto",
     "section": "Character vectors",
-    "text": "Character vectors\n\n\nCharacter/string vectors are sequences of text.\n\n# Concatenate these five strings as one vector \n# and assign it to object \"x2\".\nx2 &lt;- c(\"This is\", \"!\", \"a\", \"good idea\", \"really\")\n\n# Return only the first to third character \n# of each string-element of x2.\n(x2 &lt;- str_sub(x2, start = 1, end = 3))\n\n[1] \"Thi\" \"!\"   \"a\"   \"goo\" \"rea\"\n\n\nYou can manipulate them using string functions and regular expressions \\(\\rightarrow\\) ::: {.alert} advanced R course (taught by Friedolin Merhout ;)\n\n\n\n:::"
+    "text": "Character vectors\n\n\nCharacter/string vectors are sequences of text.\n\n# Concatenate these five strings as one vector \n# and assign it to object \"x2\".\nx2 &lt;- c(\"This is\", \"!\", \"a\", \"good idea\", \"really\")\n\n# Return only the first to third character \n# of each string-element of x2.\n(x2 &lt;- str_sub(x2, start = 1, end = 3))\n\n[1] \"Thi\" \"!\"   \"a\"   \"goo\" \"rea\"\n\n\nYou can manipulate them using string functions and regular expressions \\(\\rightarrow\\) ::: {.alert} advanced R course (taught by Friedolin Merhout ;)\n\n\n\n\n\n:::"
   },
   {
     "objectID": "slides/02-Vectors.html#logical-vectors",
@@ -1992,7 +1992,7 @@
     "href": "slides/02-Vectors.html#na-not-available",
     "title": "Einführung in R und Quarto",
     "section": "NA: Not Available",
-    "text": "NA: Not Available\nIn general, missing values in R are NA, impossible values (devision by 0) are NaN (Not a Number).\n\nx5 &lt;- c(1, 2, 3, NA, 5, NA, 7)\n\n\n\n\nMany functions will not ignore NA by default and thus return NA.\n\n# Estimate mean of x5\nmean(x5)\n\n[1] NA\n\n# Estimate mean of x5 ignoring \n# the NA (i.e., casewise deletion)\nmean(x5, na.rm = TRUE) \n\n[1] 3.6\n\n\n\nis.na() generates logical vectors that identify missing values.\n\n# Which elements are missing?\nis.na(x5) \n\n[1] FALSE FALSE FALSE  TRUE FALSE  TRUE FALSE\n\n# Which elements are not missing?\n!is.na(x5) \n\n[1]  TRUE  TRUE  TRUE FALSE  TRUE FALSE  TRUE\n\n# Print only non-missing values of x5\nx5[!is.na(x5)] \n\n[1] 1 2 3 5 7"
+    "text": "NA: Not Available\nIn general, missing values in R are NA, impossible values (devision by 0) are NaN (Not a Number).\n\nx5 &lt;- c(1, 2, 3, NA, 5, NA, 7)\n\n. . .\n\n\nMany functions will not ignore NA by default and thus return NA.\n\n# Estimate mean of x5\nmean(x5)\n\n[1] NA\n\n# Estimate mean of x5 ignoring \n# the NA (i.e., casewise deletion)\nmean(x5, na.rm = TRUE) \n\n[1] 3.6\n\n\n\nis.na() generates logical vectors that identify missing values.\n\n# Which elements are missing?\nis.na(x5) \n\n[1] FALSE FALSE FALSE  TRUE FALSE  TRUE FALSE\n\n# Which elements are not missing?\n!is.na(x5) \n\n[1]  TRUE  TRUE  TRUE FALSE  TRUE FALSE  TRUE\n\n# Print only non-missing values of x5\nx5[!is.na(x5)] \n\n[1] 1 2 3 5 7"
   },
   {
     "objectID": "slides/02-Vectors.html#todays-general-lessons",
@@ -2441,5 +2441,138 @@
     "title": "Dynamic Documents mit R Markdown",
     "section": "",
     "text": "View slides in full screen"
+  },
+  {
+    "objectID": "slides/14-Gender-Analysis.html",
+    "href": "slides/14-Gender-Analysis.html",
+    "title": "Von der Kommandozeile zur Einblick: Genderdaten in R",
+    "section": "",
+    "text": "Wir arbeiten mit dem Datensatz genderdata.rds aus dem Ordner data/. Wir beantworten drei inhaltliche Fragen:\n\nWie ist die Verteilung von “sich männlich fühlen” (gender_m) und “sich weiblich fühlen” (gender_f)?\nWelche Unterschiede gibt es in diesen Verteilungen nach Geschlecht (sex)?\nVon welchen Eigenschaften hängt die Unterschiedlichkeit der Männlichkeit/Weiblichkeit innerhalb des Geschlechtes ab?\n\nHeute konzentrieren wir uns aber nicht nur auf die Antworten, sondern vor allem auf den Weg dorthin. Wir zerlegen eine Analyse in ihre kleinsten Schritte. So lernen wir, die Kommandozeile wirklich zu verstehen.\nDer Weg sieht so aus:\n\nDaten laden – die .rds-Datei einlesen\nDaten in einen Tibble umwandeln\nDaten bereinigen – insbesondere fehlende Werte (NA) verstehen\nEinfache Tabellen mit relativen Häufigkeiten\nEinfache, vorläufige Grafiken"
+  },
+  {
+    "objectID": "slides/14-Gender-Analysis.html#wo-verstecken-sich-fehlende-werte",
+    "href": "slides/14-Gender-Analysis.html#wo-verstecken-sich-fehlende-werte",
+    "title": "Von der Kommandozeile zur Einblick: Genderdaten in R",
+    "section": "4.1 Wo verstecken sich fehlende Werte?",
+    "text": "4.1 Wo verstecken sich fehlende Werte?\nDas Problem: Unsere Daten kommen aus Stata. Dort werden fehlende Werte oft als Zahlen abgespeichert, z. B. als -9 (keine Angabe) oder -99 (abgebrochen). R weiß das zunächst nicht und behandelt -9 wie eine echte Zahl.\nSchauen wir uns an, welche Labels in gender_m und gender_f definiert sind. attr() (engl. attribute) fragt die Meta-Informationen einer Spalte ab – hier das Attribut labels.\n\n# attr() holt das Attribut \"labels\" aus der Spalte gender_m.\n# Dort steht, welcher Code was bedeutet.\nattr(genderdata$gender_m, \"labels\")\n\n        ABGEBROCHEN    DATENFEHLER: MFN        KEINE ANGABE GAR NICHT MAENNLICH \n                -99                 -42                  -9                   0 \n                 ..                  ..                  ..      SEHR MAENNLICH \n                  1                   2                   3                   4 \n\n\n\nattr(genderdata$gender_f, \"labels\")\n\n       ABGEBROCHEN       KEINE ANGABE GAR NICHT WEIBLICH                 .. \n               -99                 -9                  0                  1 \n                ..                 ..      SEHR WEIBLICH \n                 2                  3                  4 \n\n\nWir sehen: Negative Zahlen sind keine echten Werte, sondern Antwortkodierungen für fehlende Angaben:\n\n\n\nCode\nBedeutung\n\n\n\n\n0 – 4\nechte Antwort “gar nicht” (0) bis “sehr” (4)\n\n\n-9\nkeine Angabe\n\n\n-42\nDatenfehler\n\n\n-99\nInterview abgebrochen"
+  },
+  {
+    "objectID": "slides/14-Gender-Analysis.html#schritt-1-der-bereinigung-negativcodes-zu-na-machen",
+    "href": "slides/14-Gender-Analysis.html#schritt-1-der-bereinigung-negativcodes-zu-na-machen",
+    "title": "Von der Kommandozeile zur Einblick: Genderdaten in R",
+    "section": "4.2 Schritt 1 der Bereinigung: Negativcodes zu NA machen",
+    "text": "4.2 Schritt 1 der Bereinigung: Negativcodes zu NA machen\nRasarm arbeiten am liebsten mit NA für fehlende Werte. Das ist standardisiert. Die Funktion na_if() (aus dplyr) ersetzt alle Vorkommen eines bestimmten Wertes durch NA. Wir müssen den Wert einzeln angeben.\nFür gender_m: Ein fehlender Wert liegt vor, wenn die Zahl negativ ist. Die Bedingung “Wert ist kleiner als 0” schreiben wir in R als gender_m &lt; 0.\n\n# na_if() ersetzt einen bestimmten Wert durch NA.\n# Hier: Jede -9 in gender_m (\"keine Angabe\") wird zu NA.\n# (Vorsicht: -9 ist nur EIN fehlender Code - andere negative Codes\n#  blieben hier stehen. Den sauberen Weg zeigt der nächste Block.)\ngenderdata$gender_m &lt;- na_if(genderdata$gender_m, -9)\n\n\n\n\n\n\n\nWarning\n\n\n\nWarum reicht na_if() allein nicht?\nIn gender_m sind gleich drei negative Codes Fehlwert (-9, -42, -99). Mit na_if() müssten wir jeden einzeln nennen. Schneller und klarer ist es, mit if_else() die Bedingung “negativ” zu formulieren - das machen wir im nächsten Schritt."
+  },
+  {
+    "objectID": "slides/14-Gender-Analysis.html#wie-viele-fehlende-werte-haben-wir",
+    "href": "slides/14-Gender-Analysis.html#wie-viele-fehlende-werte-haben-wir",
+    "title": "Von der Kommandozeile zur Einblick: Genderdaten in R",
+    "section": "4.3 Wie viele fehlende Werte haben wir?",
+    "text": "4.3 Wie viele fehlende Werte haben wir?\nsum(is.na(...)) zählt, wie oft ein Wert fehlt: is.na() prüft für jedes Element ob es NA ist (Ergebnis TRUE/FALSE), sum() zählt die TRUEs (weil TRUE als 1 zählt).\n\n# kombinierte Zählung für alle vier Spalten in einer Zeile.\nc(\n  gender_m = sum(is.na(genderdata$gender_m)),\n  gender_f = sum(is.na(genderdata$gender_f)),\n  sex      = sum(is.na(genderdata$sex)),\n  age      = sum(is.na(genderdata$age))\n)\n\ngender_m gender_f      sex      age \n     188      153       19       54 \n\n\n\n\n\n\n\n\nNote\n\n\n\nWas bedeuten diese Zahlen?\n\ngender_m: 188 Personen haben nicht geantwortet (bzw. Abbruch/Datenfehler).\ngender_f: 153 Personen haben nicht geantwortet.\nsex: 19 Personen machten keine Angabe zum Geschlecht.\nage: 54 Personen haben kein Alterswert.\n\nDiese fehlenden Werte müssen wir bis zur Interpretation im Kopf behalten: Sie können die Ergebnisse verzerren, wenn wir sie nicht beachten."
+  },
+  {
+    "objectID": "slides/14-Gender-Analysis.html#das-gros-problem-negative-codes-in-allen-spalten",
+    "href": "slides/14-Gender-Analysis.html#das-gros-problem-negative-codes-in-allen-spalten",
+    "title": "Von der Kommandozeile zur Einblick: Genderdaten in R",
+    "section": "4.4 Das “Gros-Problem”: negative Codes in ALLEN Spalten",
+    "text": "4.4 Das “Gros-Problem”: negative Codes in ALLEN Spalten\nWir haben nur vier Spalten bereinigt. Aber schauen Sie sich glimpse() an – es gibt 10 Spalten! Ein Großteil hat ebenfalls negative Datenfehler-Codes (z. B. mstat mit -99, incc mit -32). Für unsere heutigen Fragen brauchen wir nur sex, gender_m, gender_f und age. Deshalb reicht unser Schritt oben.\nMerken Sie sich aber für später: Bei einer echten Analyse müssen alle Spalten auf solche Codes geprüft werden."
+  },
+  {
+    "objectID": "slides/14-Gender-Analysis.html#count-plus-anteil",
+    "href": "slides/14-Gender-Analysis.html#count-plus-anteil",
+    "title": "Von der Kommandozeile zur Einblick: Genderdaten in R",
+    "section": "6.1 count() plus Anteil",
+    "text": "6.1 count() plus Anteil\ncount() rechnet schon einen Teil: mutate() ergänzt eine Spalte anteil, berechnet als Häufigkeit n geteilt durch die Summe aller Häufigkeiten n. prop.table() (im Beispiel genutzt) ist eine Alternative.\n\n# 1. count(): zählt je Antwortwert die Häufigkeit\n# 2. mutate(): rechnet den Anteil aus: n / Summe(n)\n# 3. round(x, 2): rundet auf 2 Nachkommastellen\ngenderdata |&gt;\n  count(gender_m) |&gt;\n  mutate(anteil = round(n / sum(n), 2))\n\n# A tibble: 6 × 3\n  gender_m                     n anteil\n  &lt;dbl+lbl&gt;                &lt;int&gt;  &lt;dbl&gt;\n1  0 [GAR NICHT MAENNLICH]  1895   0.34\n2  1 [..]                    553   0.1 \n3  2 [..]                    620   0.11\n4  3 [..]                    970   0.17\n5  4 [SEHR MAENNLICH]       1345   0.24\n6 NA                         188   0.03\n\n\n\n\n\n\n\n\nNote\n\n\n\nLesen wir das Output?\nDer Wert 0 (= “gar nicht männlich”) und der Wert 4 (= “sehr männlich”) haben hohe Anteile. Viele fühlen sich also eindeutig männlich oder eindeutig nicht männlich, wenige in der Mitte."
+  },
+  {
+    "objectID": "slides/14-Gender-Analysis.html#dasselbe-für-gender_f",
+    "href": "slides/14-Gender-Analysis.html#dasselbe-für-gender_f",
+    "title": "Von der Kommandozeile zur Einblick: Genderdaten in R",
+    "section": "6.2 Dasselbe für gender_f",
+    "text": "6.2 Dasselbe für gender_f\nWir wiederholen das Vorgehen für gender_f. Beachten Sie, dass gender_f statt gender_m gezählt wird – alles andere bleibt gleich. Genau weil die Befehle so ähnlich sind, lohnt es sich, die Logik einmal wirklich zu verstehen.\n\n# Analog zu gender_m: Verteilung von gender_f mit Anteilen.\ngenderdata |&gt;\n  count(gender_f) |&gt;\n  mutate(anteil = round(n / sum(n), 2))\n\n# A tibble: 6 × 3\n  gender_f                    n anteil\n  &lt;dbl+lbl&gt;               &lt;int&gt;  &lt;dbl&gt;\n1  0 [GAR NICHT WEIBLICH]  1925   0.35\n2  1 [..]                   513   0.09\n3  2 [..]                   455   0.08\n4  3 [..]                   677   0.12\n5  4 [SEHR WEIBLICH]       1848   0.33\n6 NA                        153   0.03\n\n\n\n\n\n\n\n\nTip\n\n\n\nGrobe Antwort auf Frage 1: Beide Variablen sind stark an den Rändern konzentriert – viele fühlen sich “sehr weiblich” (4) bzw. “sehr männlich” (4). Wir sehen aber auch alltagskritisch: Einige geben mittlere Werte an. Im Kopf behalten wir, dass fehlende Werte (NA) bei count() automatisch weggelassen wurden."
+  },
+  {
+    "objectID": "slides/14-Gender-Analysis.html#kreuztabelle-von-gender_m-und-sex",
+    "href": "slides/14-Gender-Analysis.html#kreuztabelle-von-gender_m-und-sex",
+    "title": "Von der Kommandozeile zur Einblick: Genderdaten in R",
+    "section": "7.1 Kreuztabelle von gender_m und sex",
+    "text": "7.1 Kreuztabelle von gender_m und sex\nWir zählen kombiniert nach zwei Spalten. count(sex, gender_m) liefert eine lange Tabelle (eine Zeile pro Kombination). Mit pivot_wider() (aus tidyr, das wir mit tidyverse geladen haben) machen wir daraus eine übersichtliche kreuztabelle mit sex als Zeilen und gender_m als Spalten.\n\n# 1. count(sex, gender_m): Anzahl je Kombination\n# 2. pivot_wider(names_from = ...): stellt eine Variable als EINZELSPALTEN dar\ngenderdata |&gt;\n  count(sex, gender_m) |&gt;\n  pivot_wider(names_from = gender_m, values_from = n)\n\n# A tibble: 4 × 7\n  sex      `0`   `1`   `2`   `3`   `4`  `NA`\n  &lt;fct&gt;  &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt;\n1 MANN      28    60   387   926  1329    34\n2 FRAU    1859   488   228    39    11   147\n3 DIVERS     3     4     5     3     1    NA\n4 &lt;NA&gt;       5     1    NA     2     4     7\n\n\n\n\n\n\n\n\nNote\n\n\n\nInterpretation: Die Bedingung von Frage 2 — Unterschiede nach Geschlecht — schauen wir uns relativ an, denn die Gruppen sind unterschiedlich groß. Dazu nutzen wir den nächsten Schritt."
+  },
+  {
+    "objectID": "slides/14-Gender-Analysis.html#relative-häufigkeiten-innerhalb-der-geschlechter",
+    "href": "slides/14-Gender-Analysis.html#relative-häufigkeiten-innerhalb-der-geschlechter",
+    "title": "Von der Kommandozeile zur Einblick: Genderdaten in R",
+    "section": "7.2 Relative Häufigkeiten innerhalb der Geschlechter",
+    "text": "7.2 Relative Häufigkeiten innerhalb der Geschlechter\nFür den fairen Vergleich innerhalb der Gruppen rechnen wir die Anteile pro Geschlecht. Dazu gruppieren wir mit group_by(sex) und zählen dann je Gruppe. mutate(anteil = n / sum(n)) rechnet die Anteile innerhalb jeder Gruppe.\n\n# group_by(sex): \"Alle nachfolgenden Berechnungen gelten je Geschlecht separat.\"\ngenderdata |&gt;\n  count(sex, gender_m) |&gt;\n  group_by(sex) |&gt;\n  mutate(anteil = n / sum(n)) |&gt;\n  pivot_wider(names_from = gender_m, values_from = anteil)\n\n# A tibble: 21 × 8\n# Groups:   sex [4]\n   sex       n     `0`     `1`     `2`     `3`    `4`    `NA`\n   &lt;fct&gt; &lt;int&gt;   &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;\n 1 MANN     28  0.0101 NA      NA      NA      NA     NA     \n 2 MANN     60 NA       0.0217 NA      NA      NA     NA     \n 3 MANN    387 NA      NA       0.140  NA      NA     NA     \n 4 MANN    926 NA      NA      NA       0.335  NA     NA     \n 5 MANN   1329 NA      NA      NA      NA       0.481 NA     \n 6 MANN     34 NA      NA      NA      NA      NA      0.0123\n 7 FRAU   1859  0.671  NA      NA      NA      NA     NA     \n 8 FRAU    488 NA       0.176  NA      NA      NA     NA     \n 9 FRAU    228 NA      NA       0.0823 NA      NA     NA     \n10 FRAU     39 NA      NA      NA       0.0141 NA     NA     \n# ℹ 11 more rows\n\n\n\n\n\n\n\n\nNote\n\n\n\nWas heißt das Ergebnis?\nWenn Sie pro Zeile (pro Geschlecht) die Zahlen vergleichen, sehen Sie, wo die Menschen ihre Männlichkeit einordnen. Z. B.: Frauen geben bei gender_m überwiegend 0 (gar nicht) an — Männer eher 4 (sehr). Genau so können Sie für jede Gruppe lesen, wo die Spitze liegt."
+  },
+  {
+    "objectID": "slides/14-Gender-Analysis.html#dasselbe-für-gender_f-1",
+    "href": "slides/14-Gender-Analysis.html#dasselbe-für-gender_f-1",
+    "title": "Von der Kommandozeile zur Einblick: Genderdaten in R",
+    "section": "7.3 Dasselbe für gender_f",
+    "text": "7.3 Dasselbe für gender_f\nWir wiederholen die Prozedur für die Weiblichkeit. Merken Sie sich das Muster: Dieselbe Logik, nur eine andere Spalte. So bauen Sie Routine im “Werkzeugkasten” auf.\n\n# Analog zu gender_m, aber für gender_f.\ngenderdata |&gt;\n  count(sex, gender_f) |&gt;\n  group_by(sex) |&gt;\n  mutate(anteil = n / sum(n)) |&gt;\n  pivot_wider(names_from = gender_f, values_from = anteil)\n\n# A tibble: 21 × 8\n# Groups:   sex [4]\n   sex       n      `0`     `1`     `2`      `3`      `4`    `NA`\n   &lt;fct&gt; &lt;int&gt;    &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;   &lt;dbl&gt;\n 1 MANN   1910  0.691   NA      NA      NA       NA       NA     \n 2 MANN    478 NA        0.173  NA      NA       NA       NA     \n 3 MANN    216 NA       NA       0.0781 NA       NA       NA     \n 4 MANN     25 NA       NA      NA       0.00904 NA       NA     \n 5 MANN     14 NA       NA      NA      NA        0.00507 NA     \n 6 MANN    121 NA       NA      NA      NA       NA        0.0438\n 7 FRAU      8  0.00289 NA      NA      NA       NA       NA     \n 8 FRAU     33 NA        0.0119 NA      NA       NA       NA     \n 9 FRAU    233 NA       NA       0.0841 NA       NA       NA     \n10 FRAU    648 NA       NA      NA       0.234   NA       NA     \n# ℹ 11 more rows"
+  },
+  {
+    "objectID": "slides/14-Gender-Analysis.html#verteilung-von-gender_m-säulen",
+    "href": "slides/14-Gender-Analysis.html#verteilung-von-gender_m-säulen",
+    "title": "Von der Kommandozeile zur Einblick: Genderdaten in R",
+    "section": "9.1 Verteilung von gender_m (Säulen)",
+    "text": "9.1 Verteilung von gender_m (Säulen)\nMit geom_bar() zählen wir die Häufigkeit jeder Stufe von gender_m. aes(x = ...) legt fest, welche Variable auf die x-Achse.\n\n# ggplot(Daten, aes(x = Spalte)): Grundgerüst\n# + geom_bar(): zählt Häufigkeiten als Balken\nggplot(genderdata, aes(x = gender_m)) +\n  geom_bar()"
+  },
+  {
+    "objectID": "slides/14-Gender-Analysis.html#verteilung-von-gender_f",
+    "href": "slides/14-Gender-Analysis.html#verteilung-von-gender_f",
+    "title": "Von der Kommandozeile zur Einblick: Genderdaten in R",
+    "section": "9.2 Verteilung von gender_f",
+    "text": "9.2 Verteilung von gender_f\nGenau dasselbe für gender_f. Bewusst wiederholen wir uns, damit die Daten intuitiv werden.\n\nggplot(genderdata, aes(x = gender_f)) +\n  geom_bar()"
+  },
+  {
+    "objectID": "slides/14-Gender-Analysis.html#unterschied-nach-geschlecht",
+    "href": "slides/14-Gender-Analysis.html#unterschied-nach-geschlecht",
+    "title": "Von der Kommandozeile zur Einblick: Genderdaten in R",
+    "section": "9.3 Unterschied nach Geschlecht",
+    "text": "9.3 Unterschied nach Geschlecht\nUm die Gruppen zu unterschieden, färben wir die Balken nach sex mit fill = sex. fill steuert die Innenfarbe.\n\n# fill = sex: Balken je Geschlecht unterschiedlich färben\n# position = \"dodge\": Balken nebeneinander statt übereinander\nggplot(genderdata, aes(x = gender_m, fill = sex)) +\n  geom_bar(position = \"dodge\")"
+  },
+  {
+    "objectID": "slides/14-Gender-Analysis.html#alter-als-mögliche-erklärung",
+    "href": "slides/14-Gender-Analysis.html#alter-als-mögliche-erklärung",
+    "title": "Von der Kommandozeile zur Einblick: Genderdaten in R",
+    "section": "9.5 Alter als mögliche Erklärung",
+    "text": "9.5 Alter als mögliche Erklärung\nFrage 3 braucht eine zweite Variable. Ein Streudiagramm vergleicht Alter (x) mit “männlich fühlen” (y). na.rm = TRUE im geom_point() ignoriert fehlende Werte für die Grafik.\n\n# geom_point(): Streudiagramm (ein Punkt pro Person)\n# na.rm = TRUE: fehlende Geschlechts-/Männlichkeitswerte nicht einzeichnen\nggplot(genderdata, aes(x = age, y = gender_m)) +\n  geom_point(na.rm = TRUE)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTip\n\n\n\nWarum sehen wir “Linien” statt einzelner Punkte? Weil gender_m nur Werte 0 bis 4 annimmt, liegen viele Punkte exakt übereinander. Das ist normal für eine Skalen-Variable. Wir sehen trotzdem, ob sich die Verteilung mit dem Alter verschiebt."
+  },
+  {
+    "objectID": "slides/14-Gender-Analysis.html#b-die-pipe-verstehen-wichtig",
+    "href": "slides/14-Gender-Analysis.html#b-die-pipe-verstehen-wichtig",
+    "title": "Von der Kommandozeile zur Einblick: Genderdaten in R",
+    "section": "4.2b Die Pipe |> verstehen (Wichtig!)",
+    "text": "4.2b Die Pipe |&gt; verstehen (Wichtig!)\nIm nächsten Code-Block sehen Sie zum ersten Mal das Zeichen |&gt;, die sogenannte Pipe (engl. für “Rohr”). Bevor wir weiterlesen, klären wir, was sie tut, denn sie ist der Dreh- und Angelpunkt des modernen R.\nSo denkt man die Pipe: Die Pipe nimmt das Ergebnis links von |&gt; und reicht es als erstes Argument an die Funktion rechts davon weiter. Man liest sie als “und dann”.\nEin Beispiel in Alltassprache:\ngenderdata |&gt; count(gender_m)\n#   \"Nimm genderdata UND DANN zahle gender_m\"\n# Das ist dasselbe wie:      count(genderdata, gender_m)\nDer Clou: Man kann mehrere Pipes aneinanderreihen. Jede Pipe reicht das Ergebnis der vorherigen an die nächste Funktion weiter:\ngenderdata |&gt; count(gender_m) |&gt; mutate(anteil = ...)\n#   \"Nimm genderdata UND DANN zahle UND DANN rechne Anteil\"\nWarum ist das praktisch? Ohne Pipe müsste man verschachtelt von innen nach außen schreiben, was unübersichtlich wird:\n# VERSCHACHTELT (schwer zu lesen):\nmutate(count(genderdata, gender_m), anteil = ...)\n\n# MIT PIPE (lesbar wie ein Ablaufplan von oben nach unten):\ngenderdata |&gt;\n  count(gender_m) |&gt;\n  mutate(anteil = ...)\nEine Faustregel fürs Lesen: Lesen Sie Pipe-Ketten von oben nach unten – Zeile für Zeile, wie eine Schritt-für-Schritt-Anleitung. Der Datensatz wird dabei von Schritt zu Schritt weitergereicht und verändert.\n\n# mutate() verändert Spalten einer Tabelle.\n# if_else(Bedingung, WertWennWahr, WertWennFalsch) ist eine Wenn-Dann-Sonst-Logik.\n# Wir überschreiben genderdata mit einer bereinigten Version.\ngenderdata &lt;- genderdata |&gt;\n  mutate(\n    # In gender_m: alles &lt; 0 wird NA, sonst bleibt der Wert.\n    gender_m = if_else(gender_m &lt; 0, NA, gender_m),\n    # In gender_f: genauso.\n    gender_f = if_else(gender_f &lt; 0, NA, gender_f),\n    # In sex: Code -9 (keine Angabe) wird NA.\n    sex      = if_else(sex &lt; 0, NA, sex),\n    # In age: Code -32 (nicht generierbar) wird NA.\n    age      = if_else(age &lt; 0, NA, age)\n  )"
+  },
+  {
+    "objectID": "slides/03-Data-Frames.html",
+    "href": "slides/03-Data-Frames.html",
+    "title": "Einführung in R und Quarto",
+    "section": "",
+    "text": "# Import the ALLBUS 2025 data on gender attitudes,\n# which you have downloaded into your data folder.\ngenderdata &lt;- read_rds(\"../data/genderdata.rds\")\n\n# Now create a couple of vectors, similar to\n# the variables in the ALLBUS gender data.\n(age &lt;- c(52, 51, 32, 60, 76))\n(sex &lt;- factor(x = c(\"Mann\", \"Frau\", \"Frau\", \"Frau\", \"Frau\"),\n               levels = c(\"Mann\", \"Frau\", \"Divers\")))\n(eastwest &lt;- factor(x = c(\"West\", \"West\", \"Ost\", \"West\", \"West\"),\n                    levels = c(\"West\", \"Ost\")))\n(incc &lt;- c(2000, 1800, 950, 1300, 1300))\n(id03 &lt;- c(6, 6, 6, 5, 8))\n\n\nage\n\n[1] 52 51 32 60 76\n\nsex\n\n[1] Mann Frau Frau Frau Frau\nLevels: Mann Frau Divers\n\neastwest\n\n[1] West West Ost  West West\nLevels: West Ost\n\nincc\n\n[1] 2000 1800  950 1300 1300\n\nid03\n\n[1] 6 6 6 5 8"
+  },
+  {
+    "objectID": "slides/01-Hello-R.html",
+    "href": "slides/01-Hello-R.html",
+    "title": "Einführung in R und Quarto",
+    "section": "",
+    "text": "Source: Saskia Otto, Uni Hamburg"
+  },
+  {
+    "objectID": "slides/02-Vectors.html",
+    "href": "slides/02-Vectors.html",
+    "title": "Einführung in R und Quarto",
+    "section": "",
+    "text": "The most fundamental data type in R is a (atomic) vector: a sequence/chain/series of information. You can “concatenate” information into a vector by using c():\n\n# Concatenate the sequence 5 4 3 2 1 to a vector, assign it to object x1, and print it.\n(x1 &lt;- c(5, 4, 3, 2, 4))\n\n[1] 5 4 3 2 4\n\n\n. . .\nYou can access a specific element of a vector via it’s vector[index]:\n\n# Print the second element of x1.\nx1[2]\n\n[1] 4\n\n\n. . .\nIf you want to access several elements, you need to supply another vector to the vector’s index:\n\n# Print the second and fourth element of x1.\nx1[c(2, 4)]\n\n[1] 4 2"
+  },
+  {
+    "objectID": "slides/14-Gender-Analysis.html#balkendiagramm-nur-für-ein-geschlecht",
+    "href": "slides/14-Gender-Analysis.html#balkendiagramm-nur-für-ein-geschlecht",
+    "title": "Von der Kommandozeile zur Einblick: Genderdaten in R",
+    "section": "9.4 Balkendiagramm nur für ein Geschlecht",
+    "text": "9.4 Balkendiagramm nur für ein Geschlecht\nBisher zeigen wir alle Gruppen in einer Grafik. Manchmal wollen wir aber nur eine Gruppe betrachten – z. B. nur die Männer. Dafür brauchen wir zwei neue Werkzeuge zur Datenauswahl:\n\nfilter(Bedingung) wählt Zeilen aus (hier: nur ein Geschlecht).\nselect(Spalte, ...) wählt Spalten aus (hier: nur die, die wir brauchen).\n\nWir gehen in zwei kleinen Schritten vor, damit jeder Schritt klar bleibt.\nSchritt 1: Nur die Männer behalten und auf die nötigen Spalten beschränken.\n\n# filter(): Zeilen auswählen, die eine Bedingung erfüllen.\n#   sex == \"MANN\" heißt: Geschlecht ist MÄNNLICH.\n# select(): nur die Spalten behalten, die wir zum Plotten brauchen.\nnur_maenner &lt;- genderdata |&gt;\n  filter(sex == \"MANN\") |&gt;\n  select(sex, gender_m)\n\n\n\n\n\n\n\nNote\n\n\n\nAchtung! Unser Geschlecht ist ein Faktor mit den deutschen Labels MANN, FRAU, DIVERS. Deshalb filtern wir mit == \"MANN\" auf das Label – nicht auf die Zahl 1. Das ist genau der Vorteil, den wir in Schritt 5 durch as_factor() geschaffen haben.\n\n\nSchritt 2: Das Balkendiagramm für nur diese Gruppe zeichnen.\n\n# ggplot(nur_maenner, aes(x = gender_m)): Balken nur für Männer\nggplot(nur_maenner, aes(x = gender_m)) +\n  geom_bar()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTip\n\n\n\nVergleich mit 9.1: Das Balkendiagramm sieht genauso aus wie das von gender_m – aber jetzt haben wir vorher bewusst nur die Männer herausgefiltert. So können wir eine Gruppe isoliert betrachten, ohne die fill-Einfärbung von 9.3. Probieren Sie das Gleiche noch mit sex == \"FRAU\"."
   }
 ]

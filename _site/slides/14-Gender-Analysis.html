@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="R-Kurs">
+
+<title>Von der Kommandozeile zur Einblick: Genderdaten in R – Einführung in R und Quarto</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../favicon.ico" rel="icon">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-49a824ff064150fa59632921ab93e189.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-49a824ff064150fa59632921ab93e189.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-0e27ddfa4f5a1e842fd9fc41818e3f97.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-16a155b2c95cf315c35e587df34a558e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="stylesheet" media="screen" href="https://fonts.googleapis.com/css2?family=Fira+Sans" type="text/css">
+<link rel="stylesheet" media="screen" href="https://fonts.googleapis.com/css2?family=Fira+Code" type="text/css">
+
+
+</head>
+
+<body class="nav-fixed fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Einführung in R und Quarto</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../materialien.html"> 
+<span class="menu-text">Materialien</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-folien" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Folien</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-folien">    
+        <li>
+    <a class="dropdown-item" href="../slides/01-slides.html">
+ <span class="dropdown-text">01 – Int_R_oduction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/02-slides.html">
+ <span class="dropdown-text">02 – Vectors</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/03-slides.html">
+ <span class="dropdown-text">03 – Data Frames &amp; Tibbles</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/04-slides.html">
+ <span class="dropdown-text">04 – Visualization I</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/05-slides.html">
+ <span class="dropdown-text">05 – Piping &amp; Grouped Operations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/06-slides.html">
+ <span class="dropdown-text">06 – Visualization II</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/07-slides.html">
+ <span class="dropdown-text">07 – Pivoting &amp; Joining</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/08-slides.html">
+ <span class="dropdown-text">08 – Principal Component Analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/09-slides.html">
+ <span class="dropdown-text">09 – Linear OLS Regression I</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/10-slides.html">
+ <span class="dropdown-text">10 – Linear OLS Regression II</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/11-slides.html">
+ <span class="dropdown-text">11 – Generalized Linear Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/12-slides.html">
+ <span class="dropdown-text">12 – Mixed Effects Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/13-slides.html">
+ <span class="dropdown-text">13 – R Markdown</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../ueber.html"> 
+<span class="menu-text">Über das Seminar</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Von der Kommandozeile zur Einblick: Genderdaten in R</h1>
+<p class="subtitle lead">Die einzelnen Schritte einer Analyse in R – Schritt für Schritt</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>R-Kurs </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="worum-geht-es-heute" class="level1">
+<h1>Worum geht es heute?</h1>
+<p>Wir arbeiten mit dem Datensatz <code>genderdata.rds</code> aus dem Ordner <code>data/</code>. Wir beantworten <strong>drei</strong> inhaltliche Fragen:</p>
+<ol type="1">
+<li>Wie ist die Verteilung von “sich männlich fühlen” (<code>gender_m</code>) und “sich weiblich fühlen” (<code>gender_f</code>)?</li>
+<li>Welche Unterschiede gibt es in diesen Verteilungen nach Geschlecht (<code>sex</code>)?</li>
+<li>Von welchen Eigenschaften hängt die Unterschiedlichkeit der Männlichkeit/Weiblichkeit innerhalb des Geschlechtes ab?</li>
+</ol>
+<p>Heute konzentrieren wir uns aber nicht nur auf die Antworten, sondern vor allem auf den <strong>Weg</strong> dorthin. Wir zerlegen eine Analyse in ihre kleinsten Schritte. So lernen wir, die Kommandozeile wirklich zu verstehen.</p>
+<p>Der Weg sieht so aus:</p>
+<ol type="1">
+<li><strong>Daten laden</strong> – die <code>.rds</code>-Datei einlesen</li>
+<li><strong>Daten in einen Tibble umwandeln</strong></li>
+<li><strong>Daten bereinigen</strong> – insbesondere fehlende Werte (<code>NA</code>) verstehen</li>
+<li><strong>Einfache Tabellen</strong> mit relativen Häufigkeiten</li>
+<li><strong>Einfache, vorläufige Grafiken</strong></li>
+</ol>
+<hr>
+</section>
+<section id="schritt-1-libraries-laden-setup" class="level1">
+<h1>SCHRITT 1: Libraries laden (Setup)</h1>
+<p>Bevor wir irgendetwas tun, müssen wir R die Werkzeuge geben, die wir brauchen. Diese Werkzeuge sind <strong>Bibliotheken</strong> (engl. <em>libraries</em>) oder <strong>Pakete</strong>.</p>
+<p>Denken Sie an ein Werkzeugregal: R selbst bringt nur Hammerschlag und Schraubenzieher mit = die Basisfunktionen. Für Spezialwerkzeug müssen wir zu einem Regal greifen und ein Paket “herausnehmen”. Das tun wir mit <code>library()</code>. Ohne diesen Schritt kennt R z. B. die Pipe <code>|&gt;</code> oder <code>ggplot()</code> nicht.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#                    Zwei große Pakete laden:</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># tidyverse  = ein "Bündel" von Paketen für Datenanalyse</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">#              (dplyr, tidyr, ggplot2, etc.)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># haven      = lädt Daten aus anderen Programmen (SPSS, Stata, SAS)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(haven)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Warum zwei <code>library</code>-Aufrufe?</strong></p>
+<ul>
+<li><code>tidyverse</code> bringt die Datenanalyse-Werkzeuge (Filtern, Gruppieren, Plotten).</li>
+<li><code>haven</code> ist nötig, weil unser Datensatz die <strong>Labels</strong> eines Statistik-Programms (Stata) mitbringt. <code>haven</code> hilft uns, diese Labels richtig zu verstehen.</li>
+</ul>
+</div>
+</div>
+<hr>
+</section>
+<section id="schritt-2-daten-laden" class="level1">
+<h1>SCHRITT 2: Daten laden</h1>
+<p>Unser Datensatz liegt als <code>.rds</code>-Datei im Ordner <code>data/</code>. Das <code>.rds</code>-Format ist R-eigen: eine einzige Datei, in der ein <strong>einzelnes R-Objekt</strong> gespeichert ist.</p>
+<p><strong>Achtung Pfad:</strong> Dieses Dokument liegt in <code>slides/</code>, der <code>data/</code>-Ordner eine Ebene darüber. Deshalb lautet der Pfad <code>../data/...</code>. Das <code>..</code> bedeutet “eine Verzeichnisebene nach oben”.</p>
+<p>Zum Laden nutzen wir <code>read_rds()</code> (aus dem Paket <code>readr</code>, einem Teil von <code>tidyverse</code>). Das, was wir einlesen, weisen wir mit <code>&lt;-</code> dem Objekt <code>genderdata_raw</code> zu.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Der Pfeil &lt;- weist R an: "Nimm, was rechts steht,</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># und lege es links unter diesem Namen ab."</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Hier: Lade die Datei genderdata.rds aus dem Ordner data/</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># (../ = eine Verzeichnisebene nach oben, da wir hier in slides/ liegen).</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>genderdata_raw <span class="ot">&lt;-</span> <span class="fu">read_rds</span>(<span class="st">"../data/genderdata.rds"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Haben wir überhaupt etwas geladen? Der einfachste Weg, etwas anzusehen, ist, den Namen des Objekts einzutippen und R den Wert ausgeben zu lassen.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Namen eines Objekts tippen = "Zeig mir, was darin steckt."</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>genderdata_raw</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5,571 × 10
+   eastwest        age   sex     gender_m gender_f mstat     incc      hhincc   
+   &lt;dbl+lbl&gt;       &lt;dbl&gt; &lt;dbl+l&gt; &lt;dbl+lb&gt; &lt;dbl+lb&gt; &lt;dbl+lbl&gt; &lt;dbl+lbl&gt; &lt;dbl+lbl&gt;
+ 1 1 [ALTE BUNDES… 52    1 [MAN… 4 [SEHR… 1 [..]     1 [VER…  15 [200…  23 [500…
+ 2 1 [ALTE BUNDES… 51    2 [FRA… 0 [GAR … 4 [SEHR…   1 [VER…  14 [175…  19 [300…
+ 3 2 [NEUE BUNDES… 32    2 [FRA… 0 [GAR … 4 [SEHR… -99 [ABG… -32 [NIC… -32 [NIC…
+ 4 1 [ALTE BUNDES… 60    2 [FRA… 2 [..]   2 [..]     1 [VER…   7 [750…   9 [100…
+ 5 1 [ALTE BUNDES… 76    2 [FRA… 0 [GAR … 4 [SEHR…   1 [VER…   7 [750…  23 [500…
+ 6 1 [ALTE BUNDES… 21    1 [MAN… 4 [SEHR… 0 [GAR …   5 [LED…  -9 [KEI…  -9 [KEI…
+ 7 1 [ALTE BUNDES… 29    2 [FRA… 0 [GAR … 4 [SEHR…   5 [LED…  16 [225…  24 [600…
+ 8 1 [ALTE BUNDES… 50    1 [MAN… 3 [..]   0 [GAR …   5 [LED…  17 [250…  19 [300…
+ 9 1 [ALTE BUNDES… 52    2 [FRA… 0 [GAR … 4 [SEHR… -99 [ABG… -32 [NIC… -32 [NIC…
+10 1 [ALTE BUNDES… 75    2 [FRA… 0 [GAR … 4 [SEHR…   1 [VER…  21 [400…  23 [500…
+# ℹ 5,561 more rows
+# ℹ 2 more variables: id03 &lt;dbl+lbl&gt;, id07 &lt;dbl+lbl&gt;</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Warum der Name <code>..._raw</code>?</strong></p>
+<p>Wir speichern die Daten <strong>unverändert</strong> unter einem Namen mit Zusatz <code>raw</code> (engl. für “roh”). Später arbeiten wir mit einer <strong>bereinigten</strong> Kopie. So verlieren wir nie die ursprünglichen Daten und können jeden Schritt nachvollziehen. Das ist eine wichtige Arbeitsgewohnheit.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="schritt-3-daten-in-einen-tibble-umwandeln" class="level1">
+<h1>SCHRITT 3: Daten in einen Tibble umwandeln</h1>
+<p>Sie sehen im Output oben, dass hinter den Zahlen Codes wie <code>1</code>, <code>2</code> stecken, und dass R von “labelled” spricht. Das ist das Erbe aus Stata.</p>
+<p>Ein <strong>Tibble</strong> ist eine moderne, übersichtliche Tabelle (Data Frame), die uns bei der Arbeit unterstützt. Unsere Daten sind schon “tabelle-artig”, aber es ist bewährte Praxis, sie ausdrücklich in einen Tibble zu überführen – mit <code>as_tibble()</code> (<code>as</code> = “als”, <code>tibble</code> = Tabellenart).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># as_tibble() interpretiert unsere Daten als modernes Tibble.</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>genderdata <span class="ot">&lt;-</span> <span class="fu">as_tibble</span>(genderdata_raw)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Jetzt schauen wir genauer hin. <code>glimpse()</code> (engl. für “einen kurzen Blick”) zeigt uns eine sehr kompakte Übersicht: Zeilen, Spalten, und für jede Spalte die ersten Werte samt Datentyp.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># glimpse() = Spalten mit Datentyp und ersten Werten anzeigen.</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(genderdata)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 5,571
+Columns: 10
+$ eastwest &lt;dbl+lbl&gt; 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2, 1, 1, …
+$ age      &lt;dbl+lbl&gt; 52, 51, 32, 60, 76, 21, 29, 50, 52, 75, 85, 34, 45, 58, 2…
+$ sex      &lt;dbl+lbl&gt; 1, 2, 2, 2, 2, 1, 2, 1, 2, 2, 2, 2, 3, 2, 1, 1, 2, 2, 2, …
+$ gender_m &lt;dbl+lbl&gt;  4,  0,  0,  2,  0,  4,  0,  3,  0,  0,  0,  4,  1,  2,  …
+$ gender_f &lt;dbl+lbl&gt; 1, 4, 4, 2, 4, 0, 4, 0, 4, 4, 4, 4, 3, 3, 0, 0, 4, 2, 3, …
+$ mstat    &lt;dbl+lbl&gt;   1,   1, -99,   1,   1,   5,   5,   5, -99,   1,   3,   …
+$ incc     &lt;dbl+lbl&gt;  15,  14, -32,   7,   7,  -9,  16,  17, -32,  21,  -9,  1…
+$ hhincc   &lt;dbl+lbl&gt;  23,  19, -32,   9,  23,  -9,  24,  19, -32,  23,  -9,  2…
+$ id03     &lt;dbl+lbl&gt;  6,  6,  6,  5,  8,  4,  6,  7, 10,  6, 10,  3,  6,  4,  …
+$ id07     &lt;dbl+lbl&gt; 5, 4, 2, 5, 3, 5, 1, 2, 3, 5, 5, 3, 2, 5, 4, 5, 5, 2, 3, …</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Was sehen wir in der Ausgabe?</strong></p>
+<ul>
+<li><code>Rows: 5,571</code> – wir haben 5.571 Befragte (Zeilen).</li>
+<li><code>Columns: 10</code> – wir haben 10 Merkmale (Spalten).</li>
+<li><code>sex &lt;dbl+lbl&gt;</code> – die Spalte <code>sex</code> ist intern eine Zahl (<code>dbl</code> = double) <strong>mit</strong> Labels (<code>lbl</code>). Die Werte <code>1</code>, <code>2</code>, <code>3</code> stehen also für etwas anderes, nämlich Mann/Frau/Divers.</li>
+</ul>
+<p>Unsere zentralen Variablen sind:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Spalte</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sex</code></td>
+<td>Geschlecht der befragten Person</td>
+</tr>
+<tr class="even">
+<td><code>gender_m</code></td>
+<td>“Wie männlich fühlen Sie sich?” (0–4)</td>
+</tr>
+<tr class="odd">
+<td><code>gender_f</code></td>
+<td>“Wie weiblich fühlen Sie sich?” (0–4)</td>
+</tr>
+<tr class="even">
+<td><code>age</code></td>
+<td>Alter</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<hr>
+</section>
+<section id="schritt-4-daten-bereinigen-der-umgang-mit-fehlenden-werten" class="level1">
+<h1>SCHRITT 4: Daten bereinigen – der Umgang mit fehlenden Werten</h1>
+<p>Jetzt kommen wir zu dem Teil, der vielen schwerfällt: <strong>fehlende Werte</strong> (engl. <em>missing values</em>). In R heißt ein fehlender Wert <code>NA</code> (Not Available).</p>
+<section id="wo-verstecken-sich-fehlende-werte" class="level2">
+<h2 class="anchored" data-anchor-id="wo-verstecken-sich-fehlende-werte">4.1 Wo verstecken sich fehlende Werte?</h2>
+<p>Das Problem: Unsere Daten kommen aus Stata. Dort werden fehlende Werte oft als <strong>Zahlen</strong> abgespeichert, z. B. als <code>-9</code> (keine Angabe) oder <code>-99</code> (abgebrochen). R weiß das zunächst nicht und behandelt <code>-9</code> wie eine echte Zahl.</p>
+<p>Schauen wir uns an, welche Labels in <code>gender_m</code> und <code>gender_f</code> definiert sind. <code>attr()</code> (engl. <em>attribute</em>) fragt die Meta-Informationen einer Spalte ab – hier das Attribut <code>labels</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># attr() holt das Attribut "labels" aus der Spalte gender_m.</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Dort steht, welcher Code was bedeutet.</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(genderdata<span class="sc">$</span>gender_m, <span class="st">"labels"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        ABGEBROCHEN    DATENFEHLER: MFN        KEINE ANGABE GAR NICHT MAENNLICH 
+                -99                 -42                  -9                   0 
+                 ..                  ..                  ..      SEHR MAENNLICH 
+                  1                   2                   3                   4 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(genderdata<span class="sc">$</span>gender_f, <span class="st">"labels"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       ABGEBROCHEN       KEINE ANGABE GAR NICHT WEIBLICH                 .. 
+               -99                 -9                  0                  1 
+                ..                 ..      SEHR WEIBLICH 
+                 2                  3                  4 </code></pre>
+</div>
+</div>
+<p>Wir sehen: Negative Zahlen sind <strong>keine</strong> echten Werte, sondern <strong>Antwortkodierungen für fehlende Angaben</strong>:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>0</code> – <code>4</code></td>
+<td>echte Antwort “gar nicht” (0) bis “sehr” (4)</td>
+</tr>
+<tr class="even">
+<td><code>-9</code></td>
+<td>keine Angabe</td>
+</tr>
+<tr class="odd">
+<td><code>-42</code></td>
+<td>Datenfehler</td>
+</tr>
+<tr class="even">
+<td><code>-99</code></td>
+<td>Interview abgebrochen</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="schritt-1-der-bereinigung-negativcodes-zu-na-machen" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-1-der-bereinigung-negativcodes-zu-na-machen">4.2 Schritt 1 der Bereinigung: Negativcodes zu <code>NA</code> machen</h2>
+<p>Rasarm arbeiten am liebsten mit <code>NA</code> für fehlende Werte. Das ist standardisiert. Die Funktion <code>na_if()</code> (aus <code>dplyr</code>) ersetzt alle Vorkommen eines bestimmten Wertes durch <code>NA</code>. Wir müssen den Wert <strong>einzeln</strong> angeben.</p>
+<p>Für <code>gender_m</code>: Ein fehlender Wert liegt vor, wenn die Zahl <strong>negativ</strong> ist. Die Bedingung “Wert ist kleiner als 0” schreiben wir in R als <code>gender_m &lt; 0</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># na_if() ersetzt einen bestimmten Wert durch NA.</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Hier: Jede -9 in gender_m ("keine Angabe") wird zu NA.</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"># (Vorsicht: -9 ist nur EIN fehlender Code - andere negative Codes</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co">#  blieben hier stehen. Den sauberen Weg zeigt der nächste Block.)</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>genderdata<span class="sc">$</span>gender_m <span class="ot">&lt;-</span> <span class="fu">na_if</span>(genderdata<span class="sc">$</span>gender_m, <span class="sc">-</span><span class="dv">9</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Warum reicht <code>na_if()</code> allein nicht?</strong></p>
+<p>In <code>gender_m</code> sind gleich <strong>drei</strong> negative Codes Fehlwert (<code>-9</code>, <code>-42</code>, <code>-99</code>). Mit <code>na_if()</code> müssten wir jeden einzeln nennen. Schneller und klarer ist es, mit <code>if_else()</code> die Bedingung “negativ” zu formulieren - das machen wir im nächsten Schritt.</p>
+</div>
+</div>
+</section>
+<section id="b-die-pipe-verstehen-wichtig" class="level2">
+<h2 class="anchored" data-anchor-id="b-die-pipe-verstehen-wichtig">4.2b Die Pipe <code>|&gt;</code> verstehen (Wichtig!)</h2>
+<p>Im nächsten Code-Block sehen Sie zum ersten Mal das Zeichen <strong><code>|&gt;</code></strong>, die sogenannte <strong>Pipe</strong> (engl. für “Rohr”). Bevor wir weiterlesen, klären wir, was sie tut, denn sie ist der Dreh- und Angelpunkt des modernen R.</p>
+<p><strong>So denkt man die Pipe:</strong> Die Pipe nimmt das Ergebnis <strong>links</strong> von <code>|&gt;</code> und reicht es als <strong>erstes Argument</strong> an die Funktion <strong>rechts</strong> davon weiter. Man liest sie als “<strong>und dann</strong>”.</p>
+<p>Ein Beispiel in Alltassprache:</p>
+<pre><code>genderdata |&gt; count(gender_m)
+#   "Nimm genderdata UND DANN zahle gender_m"
+# Das ist dasselbe wie:      count(genderdata, gender_m)</code></pre>
+<p>Der Clou: Man kann mehrere Pipes <strong>aneinanderreihen</strong>. Jede Pipe reicht das Ergebnis der vorherigen an die nächste Funktion weiter:</p>
+<pre><code>genderdata |&gt; count(gender_m) |&gt; mutate(anteil = ...)
+#   "Nimm genderdata UND DANN zahle UND DANN rechne Anteil"</code></pre>
+<p><strong>Warum ist das praktisch?</strong> Ohne Pipe müsste man verschachtelt von innen nach außen schreiben, was unübersichtlich wird:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># VERSCHACHTELT (schwer zu lesen):</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mutate</span>(<span class="fu">count</span>(genderdata, gender_m), <span class="at">anteil =</span> ...)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># MIT PIPE (lesbar wie ein Ablaufplan von oben nach unten):</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>genderdata <span class="sc">|&gt;</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(gender_m) <span class="sc">|&gt;</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">anteil =</span> ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Eine Faustregel fürs Lesen: <strong>Lesen Sie Pipe-Ketten von oben nach unten</strong> – Zeile für Zeile, wie eine Schritt-für-Schritt-Anleitung. Der Datensatz wird dabei von Schritt zu Schritt weitergereicht und verändert.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mutate() verändert Spalten einer Tabelle.</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># if_else(Bedingung, WertWennWahr, WertWennFalsch) ist eine Wenn-Dann-Sonst-Logik.</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Wir überschreiben genderdata mit einer bereinigten Version.</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>genderdata <span class="ot">&lt;-</span> genderdata <span class="sc">|&gt;</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># In gender_m: alles &lt; 0 wird NA, sonst bleibt der Wert.</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">gender_m =</span> <span class="fu">if_else</span>(gender_m <span class="sc">&lt;</span> <span class="dv">0</span>, <span class="cn">NA</span>, gender_m),</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># In gender_f: genauso.</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">gender_f =</span> <span class="fu">if_else</span>(gender_f <span class="sc">&lt;</span> <span class="dv">0</span>, <span class="cn">NA</span>, gender_f),</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># In sex: Code -9 (keine Angabe) wird NA.</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">sex      =</span> <span class="fu">if_else</span>(sex <span class="sc">&lt;</span> <span class="dv">0</span>, <span class="cn">NA</span>, sex),</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># In age: Code -32 (nicht generierbar) wird NA.</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">age      =</span> <span class="fu">if_else</span>(age <span class="sc">&lt;</span> <span class="dv">0</span>, <span class="cn">NA</span>, age)</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="wie-viele-fehlende-werte-haben-wir" class="level2">
+<h2 class="anchored" data-anchor-id="wie-viele-fehlende-werte-haben-wir">4.3 Wie viele fehlende Werte haben wir?</h2>
+<p><code>sum(is.na(...))</code> zählt, wie oft ein Wert fehlt: <code>is.na()</code> prüft für jedes Element ob es <code>NA</code> ist (Ergebnis <code>TRUE</code>/<code>FALSE</code>), <code>sum()</code> zählt die <code>TRUE</code>s (weil <code>TRUE</code> als 1 zählt).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># kombinierte Zählung für alle vier Spalten in einer Zeile.</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">gender_m =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(genderdata<span class="sc">$</span>gender_m)),</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">gender_f =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(genderdata<span class="sc">$</span>gender_f)),</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">sex      =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(genderdata<span class="sc">$</span>sex)),</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">age      =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(genderdata<span class="sc">$</span>age))</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>gender_m gender_f      sex      age 
+     188      153       19       54 </code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Was bedeuten diese Zahlen?</strong></p>
+<ul>
+<li><code>gender_m</code>: 188 Personen haben nicht geantwortet (bzw. Abbruch/Datenfehler).</li>
+<li><code>gender_f</code>: 153 Personen haben nicht geantwortet.</li>
+<li><code>sex</code>: 19 Personen machten keine Angabe zum Geschlecht.</li>
+<li><code>age</code>: 54 Personen haben kein Alterswert.</li>
+</ul>
+<p>Diese fehlenden Werte müssen wir bis zur Interpretation im Kopf behalten: Sie können die Ergebnisse verzerren, wenn wir sie nicht beachten.</p>
+</div>
+</div>
+</section>
+<section id="das-gros-problem-negative-codes-in-allen-spalten" class="level2">
+<h2 class="anchored" data-anchor-id="das-gros-problem-negative-codes-in-allen-spalten">4.4 Das “Gros-Problem”: negative Codes in ALLEN Spalten</h2>
+<p>Wir haben nur vier Spalten bereinigt. Aber schauen Sie sich <code>glimpse()</code> an – es gibt 10 Spalten! Ein Großteil hat ebenfalls negative Datenfehler-Codes (z. B. <code>mstat</code> mit <code>-99</code>, <code>incc</code> mit <code>-32</code>). Für unsere heutigen Fragen brauchen wir nur <code>sex</code>, <code>gender_m</code>, <code>gender_f</code> und <code>age</code>. Deshalb reicht unser Schritt oben.</p>
+<p>Merken Sie sich aber für später: Bei einer echten Analyse müssen <strong>alle</strong> Spalten auf solche Codes geprüft werden.</p>
+<hr>
+</section>
+</section>
+<section id="schritt-5-geschlecht-als-faktor-mit-labels-verstehen" class="level1">
+<h1>SCHRITT 5: Geschlecht als Faktor mit Labels verstehen</h1>
+<p>Unsere Spalte <code>sex</code> enthält jetzt die Zahlen <code>1</code>, <code>2</code>, <code>3</code> (und <code>NA</code>). Damit wir in Tabellen und Grafiken die <strong>Beschriftungen</strong> “Mann”, “Frau”, “Divers” sehen, wandeln wir <code>sex</code> in einen <strong>Faktor</strong> (<code>factor</code>) um. Ein Faktor ist ein kategorialer Datentyp mit festen Stufen.</p>
+<p><code>haven</code> bietet mit <code>as_factor()</code> eine bequeme Funktion, die direkt die Labels übernimmt. <code>labelled::</code>-Spalten werden dabei korrekt übersetzt.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># as_factor() wandelt gelabelte Spalten in Faktoren um,</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co"># übernimmt dabei die deutschen Labels aus Stata.</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="co"># die leeren NA bleiben erhalten.</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>genderdata<span class="sc">$</span>sex <span class="ot">&lt;-</span> <span class="fu">as_factor</span>(genderdata<span class="sc">$</span>sex)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Jetzt schauen wir uns die Verteilung an. <code>count()</code> zählt die Häufigkeiten der einzelnen Faktorstufen. Mit <code>sort = TRUE</code> erscheint die häufigste zuerst.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># count() erzeugt eine kleine Häufigkeitstabelle.</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>genderdata <span class="sc">|&gt;</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(sex, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 2
+  sex        n
+  &lt;fct&gt;  &lt;int&gt;
+1 FRAU    2772
+2 MANN    2764
+3 &lt;NA&gt;      19
+4 DIVERS    16</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Zwischenfazit:</strong> Wir haben den Datensatz geladen, in einen Tibble umgewandelt, fehlende Werte als <code>NA</code> markiert und <code>sex</code> als Faktor beschriftet. Nun können wir mit den eigentlichen Fragen beginnen.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="schritt-6-frage-1-verteilung-von-gender_m-und-gender_f" class="level1">
+<h1>SCHRITT 6: Frage 1 – Verteilung von <code>gender_m</code> und <code>gender_f</code></h1>
+<p>Jetzt stellen wir die einfachen Häufigkeitstabellen auf, mit <strong>relativen</strong> Häufigkeiten (Anteilen). Relativ heißt: jede Zelle geteilt durch die Gesamtzahl. So lassen sich Verteilungen einfacher vergleichen.</p>
+<section id="count-plus-anteil" class="level2">
+<h2 class="anchored" data-anchor-id="count-plus-anteil">6.1 <code>count()</code> plus Anteil</h2>
+<p><code>count()</code> rechnet schon einen Teil: <code>mutate()</code> ergänzt eine Spalte <code>anteil</code>, berechnet als Häufigkeit <code>n</code> geteilt durch die Summe aller Häufigkeiten <code>n</code>. <code>prop.table()</code> (im Beispiel genutzt) ist eine Alternative.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. count(): zählt je Antwortwert die Häufigkeit</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. mutate(): rechnet den Anteil aus: n / Summe(n)</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. round(x, 2): rundet auf 2 Nachkommastellen</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>genderdata <span class="sc">|&gt;</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(gender_m) <span class="sc">|&gt;</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">anteil =</span> <span class="fu">round</span>(n <span class="sc">/</span> <span class="fu">sum</span>(n), <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 3
+  gender_m                     n anteil
+  &lt;dbl+lbl&gt;                &lt;int&gt;  &lt;dbl&gt;
+1  0 [GAR NICHT MAENNLICH]  1895   0.34
+2  1 [..]                    553   0.1 
+3  2 [..]                    620   0.11
+4  3 [..]                    970   0.17
+5  4 [SEHR MAENNLICH]       1345   0.24
+6 NA                         188   0.03</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Lesen wir das Output?</strong></p>
+<p>Der Wert <code>0</code> (= “gar nicht männlich”) und der Wert <code>4</code> (= “sehr männlich”) haben hohe Anteile. Viele fühlen sich also eindeutig männlich oder eindeutig nicht männlich, wenige in der Mitte.</p>
+</div>
+</div>
+</section>
+<section id="dasselbe-für-gender_f" class="level2">
+<h2 class="anchored" data-anchor-id="dasselbe-für-gender_f">6.2 Dasselbe für <code>gender_f</code></h2>
+<p>Wir wiederholen das Vorgehen für <code>gender_f</code>. Beachten Sie, dass <code>gender_f</code> statt <code>gender_m</code> gezählt wird – alles andere bleibt gleich. Genau weil die Befehle so ähnlich sind, lohnt es sich, die Logik einmal wirklich zu verstehen.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Analog zu gender_m: Verteilung von gender_f mit Anteilen.</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>genderdata <span class="sc">|&gt;</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(gender_f) <span class="sc">|&gt;</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">anteil =</span> <span class="fu">round</span>(n <span class="sc">/</span> <span class="fu">sum</span>(n), <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 3
+  gender_f                    n anteil
+  &lt;dbl+lbl&gt;               &lt;int&gt;  &lt;dbl&gt;
+1  0 [GAR NICHT WEIBLICH]  1925   0.35
+2  1 [..]                   513   0.09
+3  2 [..]                   455   0.08
+4  3 [..]                   677   0.12
+5  4 [SEHR WEIBLICH]       1848   0.33
+6 NA                        153   0.03</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Grobe Antwort auf Frage 1:</strong> Beide Variablen sind stark an den Rändern konzentriert – viele fühlen sich “sehr weiblich” (4) bzw. “sehr männlich” (4). Wir sehen aber auch alltagskritisch: Einige geben mittlere Werte an. Im Kopf behalten wir, dass fehlende Werte (<code>NA</code>) bei <code>count()</code> automatisch weggelassen wurden.</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="schritt-7-frage-2-unterschiede-nach-geschlecht" class="level1">
+<h1>SCHRITT 7: Frage 2 – Unterschiede nach Geschlecht</h1>
+<p>Jetzt fragen wir: Unterscheidet sich die Verteilung von Männlichkeit/Weiblichkeit zwischen Männern, Frauen und Divers?</p>
+<section id="kreuztabelle-von-gender_m-und-sex" class="level2">
+<h2 class="anchored" data-anchor-id="kreuztabelle-von-gender_m-und-sex">7.1 Kreuztabelle von <code>gender_m</code> und <code>sex</code></h2>
+<p>Wir zählen <strong>kombiniert</strong> nach zwei Spalten. <code>count(sex, gender_m)</code> liefert eine lange Tabelle (eine Zeile pro Kombination). Mit <code>pivot_wider()</code> (aus <code>tidyr</code>, das wir mit <code>tidyverse</code> geladen haben) machen wir daraus eine übersichtliche <strong>kreuztabelle</strong> mit <code>sex</code> als Zeilen und <code>gender_m</code> als Spalten.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. count(sex, gender_m): Anzahl je Kombination</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. pivot_wider(names_from = ...): stellt eine Variable als EINZELSPALTEN dar</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>genderdata <span class="sc">|&gt;</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(sex, gender_m) <span class="sc">|&gt;</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> gender_m, <span class="at">values_from =</span> n)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 7
+  sex      `0`   `1`   `2`   `3`   `4`  `NA`
+  &lt;fct&gt;  &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt;
+1 MANN      28    60   387   926  1329    34
+2 FRAU    1859   488   228    39    11   147
+3 DIVERS     3     4     5     3     1    NA
+4 &lt;NA&gt;       5     1    NA     2     4     7</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Interpretation:</strong> Die Bedingung von Frage 2 — Unterschiede nach Geschlecht — schauen wir uns <strong>relativ</strong> an, denn die Gruppen sind unterschiedlich groß. Dazu nutzen wir den nächsten Schritt.</p>
+</div>
+</div>
+</section>
+<section id="relative-häufigkeiten-innerhalb-der-geschlechter" class="level2">
+<h2 class="anchored" data-anchor-id="relative-häufigkeiten-innerhalb-der-geschlechter">7.2 Relative Häufigkeiten innerhalb der Geschlechter</h2>
+<p>Für den fairen Vergleich innerhalb der Gruppen rechnen wir die Anteile <strong>pro Geschlecht</strong>. Dazu gruppieren wir mit <code>group_by(sex)</code> und zählen dann je Gruppe. <code>mutate(anteil = n / sum(n))</code> rechnet die Anteile <strong>innerhalb jeder Gruppe</strong>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># group_by(sex): "Alle nachfolgenden Berechnungen gelten je Geschlecht separat."</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>genderdata <span class="sc">|&gt;</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(sex, gender_m) <span class="sc">|&gt;</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(sex) <span class="sc">|&gt;</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">anteil =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> gender_m, <span class="at">values_from =</span> anteil)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 21 × 8
+# Groups:   sex [4]
+   sex       n     `0`     `1`     `2`     `3`    `4`    `NA`
+   &lt;fct&gt; &lt;int&gt;   &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;
+ 1 MANN     28  0.0101 NA      NA      NA      NA     NA     
+ 2 MANN     60 NA       0.0217 NA      NA      NA     NA     
+ 3 MANN    387 NA      NA       0.140  NA      NA     NA     
+ 4 MANN    926 NA      NA      NA       0.335  NA     NA     
+ 5 MANN   1329 NA      NA      NA      NA       0.481 NA     
+ 6 MANN     34 NA      NA      NA      NA      NA      0.0123
+ 7 FRAU   1859  0.671  NA      NA      NA      NA     NA     
+ 8 FRAU    488 NA       0.176  NA      NA      NA     NA     
+ 9 FRAU    228 NA      NA       0.0823 NA      NA     NA     
+10 FRAU     39 NA      NA      NA       0.0141 NA     NA     
+# ℹ 11 more rows</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Was heißt das Ergebnis?</strong></p>
+<p>Wenn Sie pro Zeile (pro Geschlecht) die Zahlen vergleichen, sehen Sie, wo die Menschen ihre Männlichkeit einordnen. Z. B.: Frauen geben bei <code>gender_m</code> überwiegend <code>0</code> (gar nicht) an — Männer eher <code>4</code> (sehr). Genau so können Sie für jede Gruppe lesen, wo die Spitze liegt.</p>
+</div>
+</div>
+</section>
+<section id="dasselbe-für-gender_f-1" class="level2">
+<h2 class="anchored" data-anchor-id="dasselbe-für-gender_f-1">7.3 Dasselbe für <code>gender_f</code></h2>
+<p>Wir wiederholen die Prozedur für die Weiblichkeit. Merken Sie sich das Muster: Dieselbe Logik, nur eine andere Spalte. So bauen Sie Routine im “Werkzeugkasten” auf.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Analog zu gender_m, aber für gender_f.</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>genderdata <span class="sc">|&gt;</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(sex, gender_f) <span class="sc">|&gt;</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(sex) <span class="sc">|&gt;</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">anteil =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> gender_f, <span class="at">values_from =</span> anteil)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 21 × 8
+# Groups:   sex [4]
+   sex       n      `0`     `1`     `2`      `3`      `4`    `NA`
+   &lt;fct&gt; &lt;int&gt;    &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;   &lt;dbl&gt;
+ 1 MANN   1910  0.691   NA      NA      NA       NA       NA     
+ 2 MANN    478 NA        0.173  NA      NA       NA       NA     
+ 3 MANN    216 NA       NA       0.0781 NA       NA       NA     
+ 4 MANN     25 NA       NA      NA       0.00904 NA       NA     
+ 5 MANN     14 NA       NA      NA      NA        0.00507 NA     
+ 6 MANN    121 NA       NA      NA      NA       NA        0.0438
+ 7 FRAU      8  0.00289 NA      NA      NA       NA       NA     
+ 8 FRAU     33 NA        0.0119 NA      NA       NA       NA     
+ 9 FRAU    233 NA       NA       0.0841 NA       NA       NA     
+10 FRAU    648 NA       NA      NA       0.234   NA       NA     
+# ℹ 11 more rows</code></pre>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="schritt-8-frage-3-wovon-hängt-die-unterschiedlichkeit-ab" class="level1">
+<h1>SCHRITT 8: Frage 3 – Wovon hängt die Unterschiedlichkeit ab?</h1>
+<p>Frage 3 ist komplexer: Wir wollen wissen, ob <strong>innerhalb</strong> eines Geschlechts Unterschiede in Männlichkeit/Weiblichkeit von anderen Eigenschaften abhängen – z. B. vom <strong>Alter</strong> oder von <strong>Ost/West</strong> (<code>eastwest</code>).</p>
+<p>Einfach und vorläufig beantworten wir das, indem wir den Durchschnittswert von <code>gender_m</code> (bzw. <code>gender_f</code>) je Alter betrachten. <code>mean(x, na.rm = TRUE)</code> berechnet den Mittelwert und lässt fehlende Werte weg (<code>na.rm</code> = <em>NA remove</em>).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># group_by(age): Mittelwert je Altersjahr</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="co"># summarize(): fasst je Gruppe zusammen</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="co"># na.rm = TRUE: ignorere NA beim Mittelwert</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>genderdata <span class="sc">|&gt;</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(age) <span class="sc">|&gt;</span></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_m =</span> <span class="fu">mean</span>(gender_m, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_f =</span> <span class="fu">mean</span>(gender_f, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 81 × 3
+   age       mean_m mean_f
+   &lt;dbl+lbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
+ 1 18          1.86   1.86
+ 2 19          1.97   1.89
+ 3 20          2.14   1.83
+ 4 21          1.65   2.14
+ 5 22          1.95   1.98
+ 6 23          1.89   2.04
+ 7 24          1.74   2.14
+ 8 25          1.66   2.22
+ 9 26          2.01   1.91
+10 27          1.68   2.36
+# ℹ 71 more rows</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Vorläufige Idee:</strong> Je Altersjahr sehen Sie den durchschnittlichen Anteil der Männlichkeits- und Weiblichkeitsskala. Gibt es Altersgruppen, in denen die Werte steigen oder fallen? Das ist unsere allererste, rohe Hypothese.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="schritt-9-einfache-vorläufige-grafiken" class="level1">
+<h1>SCHRITT 9: Einfache, vorläufige Grafiken</h1>
+<p>Zum Schluss übersetzen wir die Tabellen in Grafiken. Vorläufige Grafiken sind schnell gemacht und dienen dem Entdecken – nicht dem Publizieren. Wir nutzen <code>ggplot2</code> (Teil von <code>tidyverse</code>).</p>
+<section id="verteilung-von-gender_m-säulen" class="level2">
+<h2 class="anchored" data-anchor-id="verteilung-von-gender_m-säulen">9.1 Verteilung von <code>gender_m</code> (Säulen)</h2>
+<p>Mit <code>geom_bar()</code> zählen wir die Häufigkeit jeder Stufe von <code>gender_m</code>. <code>aes(x = ...)</code> legt fest, welche Variable auf die x-Achse.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ggplot(Daten, aes(x = Spalte)): Grundgerüst</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="co"># + geom_bar(): zählt Häufigkeiten als Balken</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(genderdata, <span class="fu">aes</span>(<span class="at">x =</span> gender_m)) <span class="sc">+</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="14-Gender-Analysis_files/figure-html/graf gender_m-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="verteilung-von-gender_f" class="level2">
+<h2 class="anchored" data-anchor-id="verteilung-von-gender_f">9.2 Verteilung von <code>gender_f</code></h2>
+<p>Genau dasselbe für <code>gender_f</code>. Bewusst wiederholen wir uns, damit die Daten intuitiv werden.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(genderdata, <span class="fu">aes</span>(<span class="at">x =</span> gender_f)) <span class="sc">+</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="14-Gender-Analysis_files/figure-html/graf gender_f-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="unterschied-nach-geschlecht" class="level2">
+<h2 class="anchored" data-anchor-id="unterschied-nach-geschlecht">9.3 Unterschied nach Geschlecht</h2>
+<p>Um die Gruppen zu unterschieden, färben wir die Balken nach <code>sex</code> mit <code>fill = sex</code>. <code>fill</code> steuert die Innenfarbe.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># fill = sex: Balken je Geschlecht unterschiedlich färben</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="co"># position = "dodge": Balken nebeneinander statt übereinander</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(genderdata, <span class="fu">aes</span>(<span class="at">x =</span> gender_m, <span class="at">fill =</span> sex)) <span class="sc">+</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="st">"dodge"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="14-Gender-Analysis_files/figure-html/graf gender_m nach sex-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="balkendiagramm-nur-für-ein-geschlecht" class="level2">
+<h2 class="anchored" data-anchor-id="balkendiagramm-nur-für-ein-geschlecht">9.4 Balkendiagramm nur für ein Geschlecht</h2>
+<p>Bisher zeigen wir <strong>alle</strong> Gruppen in einer Grafik. Manchmal wollen wir aber <strong>nur eine Gruppe</strong> betrachten – z. B. nur die Männer. Dafür brauchen wir zwei neue Werkzeuge zur <strong>Datenauswahl</strong>:</p>
+<ul>
+<li><code>filter(Bedingung)</code> wählt <strong>Zeilen</strong> aus (hier: nur ein Geschlecht).</li>
+<li><code>select(Spalte, ...)</code> wählt <strong>Spalten</strong> aus (hier: nur die, die wir brauchen).</li>
+</ul>
+<p>Wir gehen in zwei kleinen Schritten vor, damit jeder Schritt klar bleibt.</p>
+<p><strong>Schritt 1:</strong> Nur die Männer behalten und auf die nötigen Spalten beschränken.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># filter(): Zeilen auswählen, die eine Bedingung erfüllen.</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="co">#   sex == "MANN" heißt: Geschlecht ist MÄNNLICH.</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="co"># select(): nur die Spalten behalten, die wir zum Plotten brauchen.</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>nur_maenner <span class="ot">&lt;-</span> genderdata <span class="sc">|&gt;</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(sex <span class="sc">==</span> <span class="st">"MANN"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(sex, gender_m)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Achtung!</strong> Unser Geschlecht ist ein Faktor mit den deutschen Labels <code>MANN</code>, <code>FRAU</code>, <code>DIVERS</code>. Deshalb filtern wir mit <code>== "MANN"</code> auf das Label – nicht auf die Zahl <code>1</code>. Das ist genau der Vorteil, den wir in Schritt 5 durch <code>as_factor()</code> geschaffen haben.</p>
+</div>
+</div>
+<p><strong>Schritt 2:</strong> Das Balkendiagramm für nur diese Gruppe zeichnen.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ggplot(nur_maenner, aes(x = gender_m)): Balken nur für Männer</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(nur_maenner, <span class="fu">aes</span>(<span class="at">x =</span> gender_m)) <span class="sc">+</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="14-Gender-Analysis_files/figure-html/graf nur maenner-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Vergleich mit 9.1:</strong> Das Balkendiagramm sieht genauso aus wie das von <code>gender_m</code> – aber jetzt haben wir vorher <strong>bewusst</strong> nur die Männer herausgefiltert. So können wir eine Gruppe isoliert betrachten, ohne die <code>fill</code>-Einfärbung von 9.3. Probieren Sie das Gleiche noch mit <code>sex == "FRAU"</code>.</p>
+</div>
+</div>
+</section>
+<section id="alter-als-mögliche-erklärung" class="level2">
+<h2 class="anchored" data-anchor-id="alter-als-mögliche-erklärung">9.5 Alter als mögliche Erklärung</h2>
+<p>Frage 3 braucht eine zweite Variable. Ein Streudiagramm vergleicht Alter (x) mit “männlich fühlen” (y). <code>na.rm = TRUE</code> im <code>geom_point()</code> ignoriert fehlende Werte für die Grafik.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># geom_point(): Streudiagramm (ein Punkt pro Person)</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="co"># na.rm = TRUE: fehlende Geschlechts-/Männlichkeitswerte nicht einzeichnen</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(genderdata, <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> gender_m)) <span class="sc">+</span></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="14-Gender-Analysis_files/figure-html/graf alter gender_m-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Warum sehen wir “Linien” statt einzelner Punkte?</strong> Weil <code>gender_m</code> nur Werte <code>0</code> bis <code>4</code> annimmt, liegen viele Punkte exakt übereinander. Das ist normal für eine Skalen-Variable. Wir sehen trotzdem, ob sich die Verteilung mit dem Alter verschiebt.</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="zusammenfassung-nächste-schritte" class="level1">
+<h1>Zusammenfassung &amp; nächste Schritte</h1>
+<p>Wir haben heute eine Analyse vom <strong>rohen Datensatz bis zur Grafik</strong> in überschaubaren Schritten durchlaufen:</p>
+<ol type="1">
+<li>Library laden, Daten laden, Tibble erstellen.</li>
+<li><strong>Fehlende Werte</strong> (negative Codes) in <code>NA</code> umgewandelt.</li>
+<li><code>sex</code> als Faktor mit Labels anzeigen.</li>
+<li>Relative Häufigkeiten als Tabellen berechnet.</li>
+<li>Erste Grafiken erstellt.</li>
+</ol>
+<p>Wichtiges zum Merken:</p>
+<ul>
+<li>Fehlende Werte sind bei <code>count()</code> und <code>mean()</code> automatisch weg – <code>na.rm = TRUE</code> brauchen nur Berechnungen wie <code>mean()</code>.</li>
+<li>Überschrift heißt “vorläufig”: Die Grafiken sind zum Entdecken, nicht zum Veröffentlichen.</li>
+<li>Am Ende einer echten Analyse prüfen wir <strong>alle</strong> Spalten auf Datenfehler-Codes (nicht nur unsere vier).</li>
+</ul>
+<p><strong>Zum Weiterspielen:</strong> Versuchen Sie, dieselbe Logik für <code>eastwest</code> (Ost/West) zu wiederholen und so eine dritte Eigenschaft für Frage 3 zu prüfen.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/introR\.andreas-haupt\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Andreas Haupt</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

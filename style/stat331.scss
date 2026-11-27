@@ -5,8 +5,24 @@
 $font-family: "Atkinson Hyperlegible", sans-serif;
 $my-font-size: 10px;
 
+// Farben für Inline-Code im hellen Modus.
+// Standard ist ein schwer lesbares Lila-Pink (#d63384) auf hellem Grund.
+// Wir setzen ein kräftiges, gut kontrastierendes Dunkelrot auf sehr hellem Grau.
+$code-color: #b02a37;
+$code-bg:    #f8f9fa;
+
 /*-- scss:rules --*/
 
 .sidebar-navigation .quarto-navigation-tool {
   color: #FFFFFF;
+}
+
+// Inline-Code im hellen Modus gut lesbar machen.
+// Quarto/Bootstrap nutzt sonst das schwer lesbare Lila-Pink (#d63384)
+// bzw. erbt die Textfarbe - das ist auf hellem Grund kaum kontrastreich.
+// Wir erzwingen ein kräftiges Dunkelrot auf sehr hellem Grau.
+// (Nur Inline-Code, nicht die Code-Blöcke: .sourceCode bleibt unangetastet.)
+code:not(.sourceCode) {
+  color: #b02a37;
+  background-color: #f8f9fa;
 }
