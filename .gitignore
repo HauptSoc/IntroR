@@ -8,6 +8,5 @@
 **/*.quarto_ipynb
 
 # generierte Quarto-Ausgabe, nicht versionieren
-_site/
 _freeze/
 *_cache/
