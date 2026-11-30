@@ -28,7 +28,7 @@ Das ist ein Link zu einem Bild. Bilder werden mit ![Bildbeschreibung]("Pfad zum 
 Bilder haben auch Optionen, die in geschweiften Klammer gesetzt werden. Hier: die Breite des Bildes auf 50% herunterskalieren. 
 -->
 
-![](https://rladies.org/spellbind/logo.svg){width="50%"}
+![Eine süße kleine R-Hexe](https://rladies.org/spellbind/logo.svg){width="50%"}
 
 ## Libraries first!
 
@@ -38,7 +38,7 @@ Wir können Label für Code Zellen vergeben - hier: "#| label: setup". Das erlei
 
 ```{r}
 #| label: setup
-#| echo: true
+#| echo: false
 
 library(tidyverse) 
 library(haven)
