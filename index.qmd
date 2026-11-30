@@ -20,3 +20,5 @@ from: markdown+emoji
 | 2  | Warum wir erst aufräumen müssen, damit es schön werden kann.  | [📖](https://r4ds.hadley.nz/data-visualize.html) | [:scroll:](slides/02-Vectors.html) | [:bar_chart:](excercises/01-gender.html) |  | |
 | 3  | Was sind eigentlich data frames?  | [📖](https://r4ds.hadley.nz/workflow-basics.html) | [:scroll:](slides/03-Data-Frames.html) | [:bar_chart:](excercises/02-data.html) |  | |
 | 4  | Ein Schritt zurück, zwei Schritt nach vorn  |  | [:scroll:](slides/00-example-document.html) |  |  | |
+| 5  | Lasst die Analyse beginnen!  |  | [:scroll:](excercises/03-first-analysis.html) |  |  | |
+

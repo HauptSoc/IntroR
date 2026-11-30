@@ -1,0 +1,654 @@
+---
+title: "Von der Kommandozeile zur Einblick: Genderdaten in R"
+subtitle: "Die einzelnen Schritte einer Analyse in R – Schritt für Schritt"
+author: R-Kurs
+from: markdown+emoji
+bibliography: introR.bib
+execute:
+  echo: true
+  output: true
+  cache: true
+  warning: false
+---
+
+{{< downloadthis 03-first-analysis.qmd dname="03-first-analysis" label="Download" >}}. 
+
+# Worum geht es heute?
+
+Wir arbeiten mit dem Datensatz `genderdata.rds` aus dem Ordner `data/`. Wir
+beantworten **drei** inhaltliche Fragen:
+
+1. Wie ist die Verteilung von "sich männlich fühlen" (`gender_m`) und
+   "sich weiblich fühlen" (`gender_f`)?
+2. Welche Unterschiede gibt es in diesen Verteilungen nach Geschlecht (`sex`)?
+3. Von welchen Eigenschaften hängt die Unterschiedlichkeit der
+   Männlichkeit/Weiblichkeit innerhalb des Geschlechtes ab?
+
+Heute konzentrieren wir uns aber nicht nur auf die Antworten, sondern vor allem
+auf den **Weg** dorthin. Wir zerlegen eine Analyse in ihre kleinsten Schritte.
+So lernen wir, die Kommandozeile wirklich zu verstehen.
+
+Der Weg sieht so aus:
+
+1. **Daten laden** – die `.rds`-Datei einlesen
+2. **Daten in einen Tibble umwandeln**
+3. **Daten bereinigen** – insbesondere fehlende Werte (`NA`) verstehen
+4. **Einfache Tabellen** mit relativen Häufigkeiten
+5. **Einfache, vorläufige Grafiken**
+
+---
+
+# SCHRITT 1: Libraries laden (Setup)
+
+Bevor wir irgendetwas tun, müssen wir R die Werkzeuge geben, die wir brauchen.
+Diese Werkzeuge sind **Bibliotheken** (engl. *libraries*) oder **Pakete**.
+
+Denken Sie an ein Werkzeugregal: R selbst bringt nur Hammerschlag und
+Schraubenzieher mit = die Basisfunktionen. Für Spezialwerkzeug müssen wir zu
+einem Regal greifen und ein Paket "herausnehmen". Das tun wir mit
+`library()`. Ohne diesen Schritt kennt R z. B. die Pipe `|>` oder
+`ggplot()` nicht.
+
+```{r}
+#| label: setup
+#| echo: true
+#                    Zwei große Pakete laden:
+# tidyverse  = ein "Bündel" von Paketen für Datenanalyse
+#              (dplyr, tidyr, ggplot2, etc.)
+# haven      = lädt Daten aus anderen Programmen (SPSS, Stata, SAS)
+library(tidyverse)
+library(haven)
+```
+
+::: {.callout-note}
+**Warum zwei `library`-Aufrufe?**
+
+- `tidyverse` bringt die Datenanalyse-Werkzeuge (Filtern, Gruppieren, Plotten).
+- `haven` ist nötig, weil unser Datensatz die **Labels** eines Statistik-Programms
+  (Stata) mitbringt. `haven` hilft uns, diese Labels richtig zu verstehen.
+:::
+
+---
+
+# SCHRITT 2: Daten laden
+
+Unser Datensatz liegt als `.rds`-Datei im Ordner `data/`. Das `.rds`-Format ist
+R-eigen: eine einzige Datei, in der ein **einzelnes R-Objekt** gespeichert ist.
+
+**Achtung Pfad:** Dieses Dokument liegt in `slides/`, der `data/`-Ordner eine Ebene
+darüber. Deshalb lautet der Pfad `../data/...`. Das `..` bedeutet "eine
+Verzeichnisebene nach oben".
+
+
+Zum Laden nutzen wir `read_rds()` (aus dem Paket `readr`, einem Teil von
+`tidyverse`). Das, was wir einlesen, weisen wir mit `<-` dem Objekt
+`genderdata_raw` zu.
+
+```{r}
+#| label: daten laden
+# Der Pfeil <- weist R an: "Nimm, was rechts steht,
+# und lege es links unter diesem Namen ab."
+# Hier: Lade die Datei genderdata.rds aus dem Ordner data/
+# (../ = eine Verzeichnisebene nach oben, da wir hier in slides/ liegen).
+genderdata_raw <- read_rds("../data/genderdata.rds")
+```
+
+Haben wir überhaupt etwas geladen? Der einfachste Weg, etwas anzusehen, ist,
+den Namen des Objekts einzutippen und R den Wert ausgeben zu lassen.
+
+```{r}
+#| label: daten ansehen roh
+# Namen eines Objekts tippen = "Zeig mir, was darin steckt."
+genderdata_raw
+```
+
+::: {.callout-tip}
+**Warum der Name `..._raw`?**
+
+Wir speichern die Daten **unverändert** unter einem Namen mit Zusatz `raw`
+(engl. für "roh"). Später arbeiten wir mit einer **bereinigten** Kopie.
+So verlieren wir nie die ursprünglichen Daten und können jeden Schritt
+nachvollziehen. Das ist eine wichtige Arbeitsgewohnheit.
+:::
+
+---
+
+# SCHRITT 3: Daten in einen Tibble umwandeln
+
+Sie sehen im Output oben, dass hinter den Zahlen Codes wie `1`, `2` stecken,
+und dass R von "labelled" spricht. Das ist das Erbe aus Stata.
+
+Ein **Tibble** ist eine moderne, übersichtliche Tabelle (Data Frame), die uns
+bei der Arbeit unterstützt. Unsere Daten sind schon "tabelle-artig", aber es ist
+bewährte Praxis, sie ausdrücklich in einen Tibble zu überführen – mit
+`as_tibble()` (`as` = "als", `tibble` = Tabellenart).
+
+```{r}
+#| label: tibble umwandeln
+# as_tibble() interpretiert unsere Daten als modernes Tibble.
+genderdata <- as_tibble(genderdata_raw)
+```
+
+Jetzt schauen wir genauer hin. `glimpse()` (engl. für "einen kurzen Blick")
+zeigt uns eine sehr kompakte Übersicht: Zeilen, Spalten, und für jede Spalte die
+ersten Werte samt Datentyp.
+
+```{r}
+#| label: tibble ansehen glimpse
+# glimpse() = Spalten mit Datentyp und ersten Werten anzeigen.
+glimpse(genderdata)
+```
+
+::: {.callout-note}
+**Was sehen wir in der Ausgabe?**
+
+- `Rows: 5,571` – wir haben 5.571 Befragte (Zeilen).
+- `Columns: 10` – wir haben 10 Merkmale (Spalten).
+- `sex <dbl+lbl>` – die Spalte `sex` ist intern eine Zahl (`dbl` = double)
+  **mit** Labels (`lbl`). Die Werte `1`, `2`, `3` stehen also für etwas
+  anderes, nämlich Mann/Frau/Divers.
+
+Unsere zentralen Variablen sind:
+
+| Spalte | Bedeutung |
+|---|---|
+| `sex` | Geschlecht der befragten Person |
+| `gender_m` | "Wie männlich fühlen Sie sich?" (0–4) |
+| `gender_f` | "Wie weiblich fühlen Sie sich?" (0–4) |
+| `age` | Alter |
+:::
+
+---
+
+# SCHRITT 4: Daten bereinigen – der Umgang mit fehlenden Werten
+
+Jetzt kommen wir zu dem Teil, der vielen schwerfällt: **fehlende Werte**
+(engl. *missing values*). In R heißt ein fehlender Wert `NA` (Not Available).
+
+## 4.1 Wo verstecken sich fehlende Werte?
+
+Das Problem: Unsere Daten kommen aus Stata. Dort werden fehlende Werte oft als
+**Zahlen** abgespeichert, z. B. als `-9` (keine Angabe) oder `-99`
+(abgebrochen). R weiß das zunächst nicht und behandelt `-9` wie eine echte Zahl.
+
+Schauen wir uns an, welche Labels in `gender_m` und `gender_f` definiert sind.
+`attr()` (engl. *attribute*) fragt die Meta-Informationen einer Spalte ab – hier
+das Attribut `labels`.
+
+```{r}
+#| label: missings labels
+# attr() holt das Attribut "labels" aus der Spalte gender_m.
+# Dort steht, welcher Code was bedeutet.
+attr(genderdata$gender_m, "labels")
+```
+
+```{r}
+#| label: missings labels f
+attr(genderdata$gender_f, "labels")
+```
+
+Wir sehen: Negative Zahlen sind **keine** echten Werte, sondern
+**Antwortkodierungen für fehlende Angaben**:
+
+| Code | Bedeutung |
+|---|---|
+| `0` – `4` | echte Antwort "gar nicht" (0) bis "sehr" (4) |
+| `-9` | keine Angabe |
+| `-42` | Datenfehler |
+| `-99` | Interview abgebrochen |
+
+## 4.2 Schritt 1 der Bereinigung: Negativcodes zu `NA` machen
+
+Rasarm arbeiten am liebsten mit `NA` für fehlende Werte. Das ist standardisiert.
+Die Funktion `na_if()` (aus `dplyr`) ersetzt alle Vorkommen eines bestimmten
+Wertes durch `NA`. Wir müssen den Wert **einzeln** angeben.
+
+Für `gender_m`: Ein fehlender Wert liegt vor, wenn die Zahl **negativ** ist.
+Die Bedingung "Wert ist kleiner als 0" schreiben wir in R als `gender_m < 0`.
+
+```{r}
+#| label: bereinigen gender_m
+# na_if() ersetzt einen bestimmten Wert durch NA.
+# Hier: Jede -9 in gender_m ("keine Angabe") wird zu NA.
+# (Vorsicht: -9 ist nur EIN fehlender Code - andere negative Codes
+#  blieben hier stehen. Den sauberen Weg zeigt der nächste Block.)
+genderdata$gender_m <- na_if(genderdata$gender_m, -9)
+```
+
+::: {.callout-warning}
+**Warum reicht `na_if()` allein nicht?**
+
+In `gender_m` sind gleich **drei** negative Codes Fehlwert (`-9`, `-42`, `-99`).
+Mit `na_if()` müssten wir jeden einzeln nennen. Schneller und klarer ist es,
+mit `if_else()` die Bedingung "negativ" zu formulieren - das machen wir im
+nächsten Schritt.
+:::
+
+## 4.2b Die Pipe `|>` verstehen (Wichtig!)
+
+Im nächsten Code-Block sehen Sie zum ersten Mal das Zeichen **`|>`**, die sogenannte
+**Pipe** (engl. für "Rohr"). Bevor wir weiterlesen, klären wir, was sie tut, denn
+sie ist der Dreh- und Angelpunkt des modernen R.
+
+**So denkt man die Pipe:** Die Pipe nimmt das Ergebnis **links** von `|>` und
+reicht es als **erstes Argument** an die Funktion **rechts** davon weiter. Man
+liest sie als "**und dann**".
+
+Ein Beispiel in Alltassprache:
+
+```
+genderdata |> count(gender_m)
+#   "Nimm genderdata UND DANN zahle gender_m"
+# Das ist dasselbe wie:      count(genderdata, gender_m)
+```
+
+Der Clou: Man kann mehrere Pipes **aneinanderreihen**. Jede Pipe reicht das
+Ergebnis der vorherigen an die nächste Funktion weiter:
+
+```
+genderdata |> count(gender_m) |> mutate(anteil = ...)
+#   "Nimm genderdata UND DANN zahle UND DANN rechne Anteil"
+```
+
+**Warum ist das praktisch?** Ohne Pipe müsste man verschachtelt von innen nach
+außen schreiben, was unübersichtlich wird:
+
+```r
+# VERSCHACHTELT (schwer zu lesen):
+mutate(count(genderdata, gender_m), anteil = ...)
+
+# MIT PIPE (lesbar wie ein Ablaufplan von oben nach unten):
+genderdata |>
+  count(gender_m) |>
+  mutate(anteil = ...)
+```
+
+Eine Faustregel fürs Lesen: **Lesen Sie Pipe-Ketten von oben nach unten** – Zeile
+für Zeile, wie eine Schritt-für-Schritt-Anleitung. Der Datensatz wird dabei von
+Schritt zu Schritt weitergereicht und verändert.
+
+```{r}
+#| label: bereinigen gender_beide
+# mutate() verändert Spalten einer Tabelle.
+# if_else(Bedingung, WertWennWahr, WertWennFalsch) ist eine Wenn-Dann-Sonst-Logik.
+# Wir überschreiben genderdata mit einer bereinigten Version.
+genderdata <- genderdata |>
+  mutate(
+    # In gender_m: alles < 0 wird NA, sonst bleibt der Wert.
+    gender_m = if_else(gender_m < 0, NA, gender_m),
+    # In gender_f: genauso.
+    gender_f = if_else(gender_f < 0, NA, gender_f),
+    # In sex: Code -9 (keine Angabe) wird NA.
+    sex      = if_else(sex < 0, NA, sex),
+    # In age: Code -32 (nicht generierbar) wird NA.
+    age      = if_else(age < 0, NA, age)
+  )
+```
+
+## 4.3 Wie viele fehlende Werte haben wir?
+
+`sum(is.na(...))` zählt, wie oft ein Wert fehlt: `is.na()` prüft für jedes Element
+ob es `NA` ist (Ergebnis `TRUE`/`FALSE`), `sum()` zählt die `TRUE`s
+(weil `TRUE` als 1 zählt).
+
+```{r}
+#| label: missings zaehlen
+# kombinierte Zählung für alle vier Spalten in einer Zeile.
+c(
+  gender_m = sum(is.na(genderdata$gender_m)),
+  gender_f = sum(is.na(genderdata$gender_f)),
+  sex      = sum(is.na(genderdata$sex)),
+  age      = sum(is.na(genderdata$age))
+)
+```
+
+::: {.callout-note}
+**Was bedeuten diese Zahlen?**
+
+- `gender_m`: 188 Personen haben nicht geantwortet (bzw. Abbruch/Datenfehler).
+- `gender_f`: 153 Personen haben nicht geantwortet.
+- `sex`: 19 Personen machten keine Angabe zum Geschlecht.
+- `age`: 54 Personen haben kein Alterswert.
+
+Diese fehlenden Werte müssen wir bis zur Interpretation im Kopf behalten: Sie
+können die Ergebnisse verzerren, wenn wir sie nicht beachten.
+:::
+
+## 4.4 Das "Gros-Problem": negative Codes in ALLEN Spalten
+
+Wir haben nur vier Spalten bereinigt. Aber schauen Sie sich `glimpse()` an – es
+gibt 10 Spalten! Ein Großteil hat ebenfalls negative Datenfehler-Codes (z. B. `mstat`
+mit `-99`, `incc` mit `-32`). Für unsere heutigen Fragen brauchen wir nur
+`sex`, `gender_m`, `gender_f` und `age`. Deshalb reicht unser Schritt oben.
+
+Merken Sie sich aber für später: Bei einer echten Analyse müssen **alle**
+Spalten auf solche Codes geprüft werden.
+
+---
+
+# SCHRITT 5: Geschlecht als Faktor mit Labels verstehen
+
+Unsere Spalte `sex` enthält jetzt die Zahlen `1`, `2`, `3` (und `NA`). Damit wir
+in Tabellen und Grafiken die **Beschriftungen** "Mann", "Frau", "Divers" sehen,
+wandeln wir `sex` in einen **Faktor** (`factor`) um. Ein Faktor ist ein
+kategorialer Datentyp mit festen Stufen.
+
+`haven` bietet mit `as_factor()` eine bequeme Funktion, die direkt die Labels
+übernimmt. `labelled::`-Spalten werden dabei korrekt übersetzt.
+
+```{r}
+#| label: sex faktor
+# as_factor() wandelt gelabelte Spalten in Faktoren um,
+# übernimmt dabei die deutschen Labels aus Stata.
+# die leeren NA bleiben erhalten.
+genderdata$sex <- as_factor(genderdata$sex)
+```
+
+Jetzt schauen wir uns die Verteilung an. `count()` zählt die Häufigkeiten
+der einzelnen Faktorstufen. Mit `sort = TRUE` erscheint die häufigste zuerst.
+
+```{r}
+#| label: sex verteilung
+# count() erzeugt eine kleine Häufigkeitstabelle.
+genderdata |>
+  count(sex, sort = TRUE)
+```
+
+::: {.callout-tip}
+**Zwischenfazit:** Wir haben den Datensatz geladen, in einen Tibble
+umgewandelt, fehlende Werte als `NA` markiert und `sex` als Faktor
+beschriftet. Nun können wir mit den eigentlichen Fragen beginnen.
+:::
+
+---
+
+# SCHRITT 6: Frage 1 – Verteilung von `gender_m` und `gender_f`
+
+Jetzt stellen wir die einfachen Häufigkeitstabellen auf, mit **relativen**
+Häufigkeiten (Anteilen). Relativ heißt: jede Zelle geteilt durch die Gesamtzahl.
+So lassen sich Verteilungen einfacher vergleichen.
+
+## 6.1 `count()` plus Anteil
+
+`count()` rechnet schon einen Teil: `mutate()` ergänzt eine Spalte `anteil`,
+berechnet als Häufigkeit `n` geteilt durch die Summe aller Häufigkeiten `n`.
+`prop.table()` (im Beispiel genutzt) ist eine Alternative.
+
+```{r}
+#| label: gender_m verteilung
+# 1. count(): zählt je Antwortwert die Häufigkeit
+# 2. mutate(): rechnet den Anteil aus: n / Summe(n)
+# 3. round(x, 2): rundet auf 2 Nachkommastellen
+genderdata |>
+  count(gender_m) |>
+  mutate(anteil = round(n / sum(n), 2))
+```
+
+::: {.callout-note}
+**Lesen wir das Output?**
+
+Der Wert `0` (= "gar nicht männlich") und der Wert `4` (= "sehr männlich")
+haben hohe Anteile. Viele fühlen sich also eindeutig männlich oder eindeutig
+nicht männlich, wenige in der Mitte.
+:::
+
+## 6.2 Dasselbe für `gender_f`
+
+Wir wiederholen das Vorgehen für `gender_f`. Beachten Sie, dass `gender_f`
+statt `gender_m` gezählt wird – alles andere bleibt gleich. Genau weil die
+Befehle so ähnlich sind, lohnt es sich, die Logik einmal wirklich zu
+verstehen.
+
+```{r}
+#| label: gender_f verteilung
+# Analog zu gender_m: Verteilung von gender_f mit Anteilen.
+genderdata |>
+  count(gender_f) |>
+  mutate(anteil = round(n / sum(n), 2))
+```
+
+::: {.callout-tip}
+**Grobe Antwort auf Frage 1:** Beide Variablen sind stark an den Rändern
+konzentriert – viele fühlen sich "sehr weiblich" (4) bzw. "sehr männlich" (4).
+Wir sehen aber auch alltagskritisch: Einige geben mittlere Werte an. Im Kopf
+behalten wir, dass fehlende Werte (`NA`) bei `count()` automatisch weggelassen
+wurden.
+:::
+
+---
+
+# SCHRITT 7: Frage 2 – Unterschiede nach Geschlecht
+
+Jetzt fragen wir: Unterscheidet sich die Verteilung von Männlichkeit/Weiblichkeit
+zwischen Männern, Frauen und Divers?
+
+## 7.1 Kreuztabelle von `gender_m` und `sex`
+
+Wir zählen **kombiniert** nach zwei Spalten. `count(sex, gender_m)` liefert eine
+lange Tabelle (eine Zeile pro Kombination). Mit `pivot_wider()` (aus `tidyr`,
+das wir mit `tidyverse` geladen haben) machen wir daraus eine übersichtliche
+**kreuztabelle** mit `sex` als Zeilen und `gender_m` als Spalten.
+
+```{r}
+#| label: kreuztabelle gender_m
+# 1. count(sex, gender_m): Anzahl je Kombination
+# 2. pivot_wider(names_from = ...): stellt eine Variable als EINZELSPALTEN dar
+genderdata |>
+  count(sex, gender_m) |>
+  pivot_wider(names_from = gender_m, values_from = n)
+```
+
+::: {.callout-note}
+**Interpretation:** Die Bedingung von Frage 2 — Unterschiede nach Geschlecht —
+schauen wir uns **relativ** an, denn die Gruppen sind unterschiedlich groß.
+Dazu nutzen wir den nächsten Schritt.
+:::
+
+## 7.2 Relative Häufigkeiten innerhalb der Geschlechter
+
+Für den fairen Vergleich innerhalb der Gruppen rechnen wir die Anteile **pro
+Geschlecht**. Dazu gruppieren wir mit `group_by(sex)` und zählen dann je Gruppe.
+`mutate(anteil = n / sum(n))` rechnet die Anteile **innerhalb jeder Gruppe**.
+
+```{r}
+#| label: kreuztabelle gender_m prozent
+# group_by(sex): "Alle nachfolgenden Berechnungen gelten je Geschlecht separat."
+genderdata |>
+  count(sex, gender_m) |>
+  group_by(sex) |>
+  mutate(anteil = n / sum(n)) |>
+  pivot_wider(names_from = gender_m, values_from = anteil)
+```
+
+:::{.callout-note}
+**Was heißt das Ergebnis?**
+
+Wenn Sie pro Zeile (pro Geschlecht) die Zahlen vergleichen, sehen Sie, wo die
+Menschen ihre Männlichkeit einordnen. Z. B.: Frauen geben bei `gender_m`
+überwiegend `0` (gar nicht) an — Männer eher `4` (sehr). Genau so können Sie
+für jede Gruppe lesen, wo die Spitze liegt.
+:::
+
+## 7.3 Dasselbe für `gender_f`
+
+Wir wiederholen die Prozedur für die Weiblichkeit. Merken Sie sich das Muster:
+Dieselbe Logik, nur eine andere Spalte. So bauen Sie Routine im
+"Werkzeugkasten" auf.
+
+```{r}
+#| label: kreuztabelle gender_f prozent
+# Analog zu gender_m, aber für gender_f.
+genderdata |>
+  count(sex, gender_f) |>
+  group_by(sex) |>
+  mutate(anteil = n / sum(n)) |>
+  pivot_wider(names_from = gender_f, values_from = anteil)
+```
+
+---
+
+# SCHRITT 8: Frage 3 – Wovon hängt die Unterschiedlichkeit ab?
+
+Frage 3 ist komplexer: Wir wollen wissen, ob **innerhalb** eines Geschlechts
+Unterschiede in Männlichkeit/Weiblichkeit von anderen Eigenschaften abhängen –
+z. B. vom **Alter** oder von **Ost/West** (`eastwest`).
+
+Einfach und vorläufig beantworten wir das, indem wir den Durchschnittswert von
+`gender_m` (bzw. `gender_f`) je Alter betrachten. `mean(x, na.rm = TRUE)`
+berechnet den Mittelwert und lässt fehlende Werte weg (`na.rm` = *NA remove*).
+
+```{r}
+#| label: mittel nach alter
+# group_by(age): Mittelwert je Altersjahr
+# summarize(): fasst je Gruppe zusammen
+# na.rm = TRUE: ignorere NA beim Mittelwert
+genderdata |>
+  group_by(age) |>
+  summarize(
+    mean_m = mean(gender_m, na.rm = TRUE),
+    mean_f = mean(gender_f, na.rm = TRUE)
+  )
+```
+
+::: {.callout-note}
+**Vorläufige Idee:** Je Altersjahr sehen Sie den durchschnittlichen Anteil der
+Männlichkeits- und Weiblichkeitsskala. Gibt es Altersgruppen, in denen die
+Werte steigen oder fallen? Das ist unsere allererste, rohe Hypothese.
+:::
+
+---
+
+# SCHRITT 9: Einfache, vorläufige Grafiken
+
+Zum Schluss übersetzen wir die Tabellen in Grafiken. Vorläufige Grafiken sind
+schnell gemacht und dienen dem Entdecken – nicht dem Publizieren. Wir nutzen
+`ggplot2` (Teil von `tidyverse`).
+
+## 9.1 Verteilung von `gender_m` (Säulen)
+
+Mit `geom_bar()` zählen wir die Häufigkeit jeder Stufe von `gender_m`.
+`aes(x = ...)` legt fest, welche Variable auf die x-Achse.
+
+```{r}
+#| label: graf gender_m
+# ggplot(Daten, aes(x = Spalte)): Grundgerüst
+# + geom_bar(): zählt Häufigkeiten als Balken
+ggplot(genderdata, aes(x = gender_m)) +
+  geom_bar()
+```
+
+## 9.2 Verteilung von `gender_f`
+
+Genau dasselbe für `gender_f`. Bewusst wiederholen wir uns, damit die Daten
+intuitiv werden.
+
+```{r}
+#| label: graf gender_f
+ggplot(genderdata, aes(x = gender_f)) +
+  geom_bar()
+```
+
+## 9.3 Unterschied nach Geschlecht
+
+Um die Gruppen zu unterschieden, färben wir die Balken nach `sex` mit `fill = sex`.
+`fill` steuert die Innenfarbe.
+
+```{r}
+#| label: graf gender_m nach sex
+# fill = sex: Balken je Geschlecht unterschiedlich färben
+# position = "dodge": Balken nebeneinander statt übereinander
+ggplot(genderdata, aes(x = gender_m, fill = sex)) +
+  geom_bar(position = "dodge")
+```
+
+## 9.4 Balkendiagramm nur für ein Geschlecht
+
+Bisher zeigen wir **alle** Gruppen in einer Grafik. Manchmal wollen wir aber
+**nur eine Gruppe** betrachten – z. B. nur die Männer. Dafür brauchen wir zwei
+neue Werkzeuge zur **Datenauswahl**:
+
+- `filter(Bedingung)` wählt **Zeilen** aus (hier: nur ein Geschlecht).
+- `select(Spalte, ...)` wählt **Spalten** aus (hier: nur die, die wir brauchen).
+
+Wir gehen in zwei kleinen Schritten vor, damit jeder Schritt klar bleibt.
+
+**Schritt 1:** Nur die Männer behalten und auf die nötigen Spalten beschränken.
+
+```{r}
+#| label: nur maenner auswaehlen
+# filter(): Zeilen auswählen, die eine Bedingung erfüllen.
+#   sex == "MANN" heißt: Geschlecht ist MÄNNLICH.
+# select(): nur die Spalten behalten, die wir zum Plotten brauchen.
+nur_maenner <- genderdata |>
+  filter(sex == "MANN") |>
+  select(sex, gender_m)
+```
+
+::: {.callout-note}
+**Achtung!** Unser Geschlecht ist ein Faktor mit den deutschen Labels
+`MANN`, `FRAU`, `DIVERS`. Deshalb filtern wir mit `== "MANN"` auf das Label –
+nicht auf die Zahl `1`. Das ist genau der Vorteil, den wir in Schritt 5
+durch `as_factor()` geschaffen haben.
+:::
+
+**Schritt 2:** Das Balkendiagramm für nur diese Gruppe zeichnen.
+
+```{r}
+#| label: graf nur maenner
+# ggplot(nur_maenner, aes(x = gender_m)): Balken nur für Männer
+ggplot(nur_maenner, aes(x = gender_m)) +
+  geom_bar()
+```
+
+::: {.callout-tip}
+**Vergleich mit 9.1:** Das Balkendiagramm sieht genauso aus wie das von
+`gender_m` – aber jetzt haben wir vorher **bewusst** nur die Männer
+herausgefiltert. So können wir eine Gruppe isoliert betrachten, ohne die
+`fill`-Einfärbung von 9.3. Probieren Sie das Gleiche noch mit `sex == "FRAU"`.
+:::
+
+## 9.5 Alter als mögliche Erklärung
+
+Frage 3 braucht eine zweite Variable. Ein Streudiagramm vergleicht Alter (x) mit
+"männlich fühlen" (y). `na.rm = TRUE` im `geom_point()` ignoriert fehlende Werte
+für die Grafik.
+
+```{r}
+#| label: graf alter gender_m
+# geom_point(): Streudiagramm (ein Punkt pro Person)
+# na.rm = TRUE: fehlende Geschlechts-/Männlichkeitswerte nicht einzeichnen
+ggplot(genderdata, aes(x = age, y = gender_m)) +
+  geom_point(na.rm = TRUE)
+```
+
+::: {.callout-tip}
+**Warum sehen wir "Linien" statt einzelner Punkte?** Weil `gender_m` nur Werte
+`0` bis `4` annimmt, liegen viele Punkte exakt übereinander. Das ist normal für
+eine Skalen-Variable. Wir sehen trotzdem, ob sich die Verteilung mit dem Alter
+verschiebt.
+:::
+
+---
+
+# Zusammenfassung & nächste Schritte
+
+Wir haben heute eine Analyse vom **rohen Datensatz bis zur Grafik** in
+überschaubaren Schritten durchlaufen:
+
+1. Library laden, Daten laden, Tibble erstellen.
+2. **Fehlende Werte** (negative Codes) in `NA` umgewandelt.
+3. `sex` als Faktor mit Labels anzeigen.
+4. Relative Häufigkeiten als Tabellen berechnet.
+5. Erste Grafiken erstellt.
+
+Wichtiges zum Merken:
+
+- Fehlende Werte sind bei `count()` und `mean()` automatisch weg – `na.rm = TRUE`
+  brauchen nur Berechnungen wie `mean()`.
+- Überschrift heißt "vorläufig": Die Grafiken sind zum Entdecken, nicht zum
+  Veröffentlichen.
+- Am Ende einer echten Analyse prüfen wir **alle** Spalten auf Datenfehler-Codes
+  (nicht nur unsere vier).
+
+**Zum Weiterspielen:** Versuchen Sie, dieselbe Logik für `eastwest` (Ost/West)
+zu wiederholen und so eine dritte Eigenschaft für Frage 3 zu prüfen.
