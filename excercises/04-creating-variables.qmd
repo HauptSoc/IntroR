@@ -1,0 +1,127 @@
+---
+title: "Pfade im Griff & Erstellung von Variablen"
+author: Andreas Haupt
+from: markdown+emoji
+bibliography: introR.bib
+execute:
+  echo: false
+  output: true
+  cache: true
+  warning: false
+---
+
+## Für jedes Problem gibt es eine Lösung: 'here()'
+
+```{r}
+#| label: setup
+#| echo: true
+library(tidyverse)
+library(haven)
+
+# Das Paket "here" sucht automatisch den Projektordner (erkennbar an Dateien
+# wie .git, einer .Rproj-Datei oder einer DESCRIPTION-Datei) und baut Pfade
+# von dort aus. here("data", "genderdata.rds") ergibt so immer den gleichen
+# Pfad, egal von wo aus der Code läuft.
+#
+# Warum ist das nützlich?
+# - Relative Pfade wie "./data/..." hängen vom Arbeitsverzeichnis ab. Das
+#   ändert sich: Beim Ausführen einzelner Chunks im Editor ist es der
+#   Projektordner, beim Rendern mit Quarto aber der Ordner der .qmd-Datei.
+#   Dann würde der Pfad ins Leere zeigen und der Code wäre fehlerhaft.
+# - Mit here() funktionieren Ihre Skripte auch dann, wenn Sie Dateien in
+#   Unterordner verschieben oder das Projekt auf einem anderen Computer öffnen.
+# - Sie müssen nicht mehr zählen, wie viele Ebenen ("../") nötig sind.
+library(here)
+```
+
+```{r}
+#| label: daten laden
+# Warum "data" und "genderdata.rds" getrennt? Jedes Argument ist ein Teil des
+# Pfads: "data" ist der Ordner, "genderdata.rds" die Datei. R setzt die Teile
+# selbst mit dem richtigen Trenner für Ihr Betriebssystem zusammen.
+# Liegt eine Datei in einem Unterordner, kommt für jede Ebene ein weiteres
+# Argument hinzu, z. B. here("data", "rohdaten", "allbus.dta").
+genderdata_raw <- read_rds(here("data", "genderdata.rds"))
+```
+
+
+## Workflow optimieren
+
+Manchmal können Sie verschiedene Analysen mit dem gleichen Datensatz durchführen wollen. Damit das Dokument nicht zu komplex wird, können Sie einzelne Schritte (Laden der Daten; Datenbereinigung; Datentransformationen; Modellschätzungen; Visualisierungen) auslagern. 
+
+
+::: {.callout-assign}
+## Ordner anlegen
+1. Legen Sie sich *innerhalb* des Projektordners einen Unterordner *scripts* an. 
+2. Erstellen Sie in diesem Ordner eine Datei "01-datenbereinigung.R". 
+3. Kopieren Sie in diese Datei alle R-Blöcke ohne die "```{r} ```" Umgebung. 
+:::
+
+Sie können dann im aktuellen Quarto-Dokument das Skript mit `source()` einbinden. Mit `here()` findet R die Datei unabhängig davon, wo das Dokument gerade liegt:
+
+```{r}
+#| label: datenbereinigung
+source(here("scripts", "01-datenbereinigung.R"))
+```
+
+
+## Eigene Variablen definieren 
+
+Ein Großteil der kreativen Arbeit mit Daten besteht daraus, vorhandene Daten so zu kombinieren, dass diese für Sie sinnvoll und leicht analysierbar sind. Dazu können Sie u.a. durch Kombination von Werten Typen bilden, innerhalb einer Spalte Grenzwerte / Schwellen einziehen oder Differenzen zu spezifischen Werten, wie einem Mittelwert, erstellen. 
+
+### Beispiel: case_when() mit der Variable discrim
+
+`case_when()` erstellt eine neue Variable aus mehreren Bedingungen. Die Bedingungen werden von oben nach unten geprüft. Links vom `~` steht die Bedingung, rechts das Ergebnis, das ausgegeben wird, wenn die Bedingung zutrifft. Der Ausdruck `.default = 0` vergibt die 0 für alle Personen, auf die keine der vorherigen Bedingungen zutrifft.
+
+Als Beispiel bilden wir `discrim`: Die Variable ist 1, wenn eine Person bei `id07` („Wie oft fühlen Sie sich aufgrund Ihres Geschlechts diskriminiert?“) „Manchmal“, „Oft“ oder „Sehr oft“ angibt, sonst 0.
+
+```r
+genderdata <- genderdata |>
+  mutate(
+    discrim = case_when(
+      is.na(id07)                                  ~ NA,
+      id07 %in% c("MANCHMAL", "OFT", "SEHR OFT")   ~ 1,
+      .default = 0
+    )
+  )
+```
+
+Der Befehl `%in%` prüft, ob ein Wert in einer Liste vorkommt. Wir schreiben die Antworten als Text (Strings) in Anführungszeichen, weil `id07` durch den Bereinigungsschritt als **Faktor** definiert ist. Ein Faktor speichert seine Antworten als Beschriftungen, und genau diese vergleichen wir hier. Die Schreibweise muss den Labels in den Daten entsprechen, also in Großbuchstaben.
+
+**Umgang mit fehlenden Werten:** Die erste Zeile ist wichtig. Ohne sie würde eine Person mit fehlender Angabe bei `id07` keine der Bedingungen erfüllen und landete über `.default = 0` fälschlich bei 0. Mit `is.na(id07) ~ NA` bleibt ihr Wert fehlend. Das ist sinnvoll, weil wir nicht wissen, ob diese Person diskriminiert wurde. Die Reihenfolge der Zeilen zählt deshalb: Die Prüfung auf `NA` steht immer vor den übrigen Bedingungen.
+
+### Beispiel 2: discrimV2 mit as.numeric()
+
+Für die zweite Variante wandeln wir `id07` mit `as.numeric()` in Zahlen um. Ein Faktor wird dabei nicht zu seinen ursprünglichen Codes, sondern zu seiner Position in der Stufenreihenfolge: „SEHR OFT“ wird 1, „OFT“ wird 2, „MANCHMAL“ wird 3 usw. Das passt hier, weil die Stufen in der Reihenfolge der Skala gespeichert sind. Wir prüfen mit `<=`, ob die Antwort einer der beiden höchsten Stufen entspricht.
+
+`discrimV2` ist nur dann 1, wenn die Person „Sehr oft“ oder „Oft“ angibt, sonst 0. Fehlende Werte bleiben auch hier NA.
+
+```r
+genderdata <- genderdata |>
+  mutate(
+    discrimV2 = case_when(
+      is.na(id07)            ~ NA,
+      as.numeric(id07) <= 2  ~ 1,
+      .default = 0
+    )
+  )
+```
+
+Der Unterschied zu `discrim` liegt inhaltlich in der Auswahl: `discrim` zählt auch „Manchmal“ mit, `discrimV2` nur die beiden höchsten Stufen. Technisch vergleicht `discrim` Text, `discrimV2` Zahlen. Bei Zahlen muss man die Reihenfolge der Stufen im Blick behalten, denn eine andere Sortierung würde das Ergebnis verändern. Mit `levels(genderdata$id07)` lassen Sie sich die Stufen in ihrer Reihenfolge anzeigen. Die erste Stufe ist 1, die zweite ist 2 usw.
+
+::: {.callout-assign}
+### Sehr männliche Männer, sehr weibliche Frauen
+
+1. Erstellen Sie eine Variable "hypercis", die den Wert 1 annimmt, wenn Personen sagen, dass Sie sich in Bezug auf das eigene Geschlecht extrem fühlen (definieren Sie selbst, ab welchem Wert das gilt) und auf das andere Geschlecht extrem gering ausgeprägt fühlen. Kurz: Ein Mann fühlt sich extrem männlich und extrem unweiblich. Vergessen Sie nicht, allen Personen, die dies **nicht** erfüllen, eine 0 als Wert zuzuweisen. 
+2. Definieren Sie diese Variable als Faktor und weißen Sie ihr Label zu. 
+3. Erstellen Sie deskriptive Graphen, die die Verteilung ihrer Variable nach Geschlecht verdeutlicht. 
+4. Fühlen sich diese "hypercis"-Personen öfter oder weniger oft aufgrund ihres Geschlechts diskriminiert als andere Personen?
+5. Zusatz: Steigt die Wahrscheinlichkeit zu "hypercis" mit dem Alter und mit dem persönlichen Einkommen (Variable: incc) - oder ist Einkommen vielleicht nur bei Männern dafür relevant; bei Frauen ist es aber das Alter? Wie können wir diese Frage sinnvoll und methodisch adäquat erfassen?  
+:::
+
+
+
+
+
+
+

@@ -7,27 +7,21 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bfab7a599fae98b034a63943fa64fa68.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-2ff81c2e5dfd9e56c4f590b9591e1eb8.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.8.27">
 
   <meta name="author" content="Andreas Haupt">
   <title>Einführung in R und Quarto</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
+    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: 1.5em;}
-    div.column{flex: auto;}
-    @media screen {
-    div.columns{gap: min(4vw, 1.5em);}
-    div.column{overflow-x: auto;}
-    }
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -105,6 +99,7 @@
     div.csl-bib-body { }
     div.csl-entry {
       clear: both;
+      margin-bottom: 0em;
     }
     .hanging-indent div.csl-entry {
       margin-left:2em;
@@ -121,7 +116,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-51f72b87a0309f15c8c43ed94a5714f4.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-82f5a0aee5db2a77883d216d89dc2470.css">
   <link rel="stylesheet" href="global.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -226,7 +221,7 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Andreas Haupt
+Andreas Haupt 
 </div>
 </div>
 </div>
@@ -236,8 +231,8 @@ Andreas Haupt
 <h2>(atomic) Vector</h2>
 <p>The most fundamental data type in R is a (atomic) <strong>vector</strong>: a sequence/chain/series of information. You can “concatenate” information into a vector by using <code>c()</code>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co"># Concatenate the sequence 5 4 3 2 1 to a vector, assign it to object x1, and print it.</span></span>
-<span id="cb1-2"><a aria-label="2"></a>(x1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a><span class="co"># Concatenate the sequence 5 4 3 2 1 to a vector, assign it to object x1, and print it.</span></span>
+<span id="cb1-2"><a></a>(x1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 5 4 3 2 4</code></pre>
 </div>
@@ -245,8 +240,8 @@ Andreas Haupt
 <div class="fragment">
 <p>You can access a specific <em>element</em> of a vector via it’s vector[<strong>index</strong>]:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># Print the second element of x1.</span></span>
-<span id="cb3-2"><a aria-label="2"></a>x1[<span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a></a><span class="co"># Print the second element of x1.</span></span>
+<span id="cb3-2"><a></a>x1[<span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 4</code></pre>
 </div>
@@ -255,8 +250,8 @@ Andreas Haupt
 <div class="fragment">
 <p>If you want to access several elements, you need to supply another vector to the vector’s index:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="co"># Print the second and fourth element of x1.</span></span>
-<span id="cb5-2"><a aria-label="2"></a>x1[<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a></a><span class="co"># Print the second and fourth element of x1.</span></span>
+<span id="cb5-2"><a></a>x1[<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 4 2</code></pre>
 </div>
@@ -272,11 +267,11 @@ Andreas Haupt
 <div class="column" style="width:50%;">
 <p><strong>Numeric</strong> vectors are sequences of numbers.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>x1 <span class="co"># Print x1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a></a>x1 <span class="co"># Print x1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 5 4 3 2 4</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">class</span>(x1) <span class="co"># What class of object is x1?</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a></a><span class="fu">class</span>(x1) <span class="co"># What class of object is x1?</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "numeric"</code></pre>
 </div>
@@ -290,7 +285,7 @@ Andreas Haupt
 <p>To transform numeric vectors, you can use …</p>
 <p>… <em>arithmetic operators</em> <code>+ - * / ^</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>(x1 <span class="ot">&lt;-</span> x1 <span class="sc">+</span> <span class="dv">5</span>) <span class="co"># Assign the object X1 plus 5 added to each of its elements to x1.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a></a>(x1 <span class="ot">&lt;-</span> x1 <span class="sc">+</span> <span class="dv">5</span>) <span class="co"># Assign the object X1 plus 5 added to each of its elements to x1.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 10  9  8  7  9</code></pre>
 </div>
@@ -298,7 +293,7 @@ Andreas Haupt
 <div class="fragment">
 <p>… a myriad of different <em>functions</em>.<br> ::: {.note} See Chapter <a href="http://r4ds.had.co.nz/transform.html">5 Data transformation</a> of <span class="citation" data-cites="grolemundDataScience2017">Grolemund and Wickham (<a href="#/literatur" role="doc-biblioref" onclick="">2017</a>)</span> for further examples. :::</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>(x1 <span class="ot">&lt;-</span> <span class="fu">log2</span>(x1)) <span class="co"># Assign the logarithm with base 2 of x1 to x1.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a></a>(x1 <span class="ot">&lt;-</span> <span class="fu">log2</span>(x1)) <span class="co"># Assign the logarithm with base 2 of x1 to x1.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 3.321928 3.169925 3.000000 2.807355 3.169925</code></pre>
 </div>
@@ -314,7 +309,7 @@ Andreas Haupt
 <div class="fragment">
 <p>Because R is <strong>nested</strong>, you can combine arithmetic operators and several functions in one line.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>(x1 <span class="ot">&lt;-</span> (x1 <span class="sc">-</span> <span class="fu">mean</span>(x1)) <span class="sc">/</span> <span class="fu">sd</span>(x1)) <span class="co"># z-standardize x1.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a></a>(x1 <span class="ot">&lt;-</span> (x1 <span class="sc">-</span> <span class="fu">mean</span>(x1)) <span class="sc">/</span> <span class="fu">sd</span>(x1)) <span class="co"># z-standardize x1.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1]  1.1606991  0.3872282 -0.4774386 -1.4577170  0.3872282</code></pre>
 </div>
@@ -332,16 +327,16 @@ Andreas Haupt
 </div><div class="column" style="width:50%;">
 <p><strong>Factors</strong> are for categorical variables that make a distinction but whose values cannot be compared on a common scale. They are composed of a sequence of categorical <em>values</em> (i.e., argument x), and a (ideally comprehensive) list of potential <em>levels</em> (i.e., theoretically-possible values).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a><span class="co"># Concatenate argument "x" to a factor and give it a</span></span>
-<span id="cb17-2"><a aria-label="2"></a><span class="co"># comprehensive list "levels" of all potential categories.</span></span>
-<span id="cb17-3"><a aria-label="3"></a>conti <span class="ot">&lt;-</span> <span class="fu">factor</span>(</span>
-<span id="cb17-4"><a aria-label="4"></a>  <span class="at">x =</span> <span class="fu">c</span>(<span class="st">"Europe"</span>, <span class="st">"Africa"</span>, <span class="st">"Africa"</span>, <span class="st">"Asia"</span>, <span class="st">"S.America"</span>),</span>
-<span id="cb17-5"><a aria-label="5"></a>  <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Africa"</span>, <span class="st">"Asia"</span>, <span class="st">"Australia"</span>,</span>
-<span id="cb17-6"><a aria-label="6"></a>             <span class="st">"Europe"</span>, <span class="st">"N.America"</span>, <span class="st">"S.America"</span>)</span>
-<span id="cb17-7"><a aria-label="7"></a>)</span>
-<span id="cb17-8"><a aria-label="8"></a></span>
-<span id="cb17-9"><a aria-label="9"></a><span class="co"># Print a frequency table of our new factor vector.</span></span>
-<span id="cb17-10"><a aria-label="10"></a><span class="fu">table</span>(conti)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a></a><span class="co"># Concatenate argument "x" to a factor and give it a</span></span>
+<span id="cb17-2"><a></a><span class="co"># comprehensive list "levels" of all potential categories.</span></span>
+<span id="cb17-3"><a></a>conti <span class="ot">&lt;-</span> <span class="fu">factor</span>(</span>
+<span id="cb17-4"><a></a>  <span class="at">x =</span> <span class="fu">c</span>(<span class="st">"Europe"</span>, <span class="st">"Africa"</span>, <span class="st">"Africa"</span>, <span class="st">"Asia"</span>, <span class="st">"S.America"</span>),</span>
+<span id="cb17-5"><a></a>  <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Africa"</span>, <span class="st">"Asia"</span>, <span class="st">"Australia"</span>,</span>
+<span id="cb17-6"><a></a>             <span class="st">"Europe"</span>, <span class="st">"N.America"</span>, <span class="st">"S.America"</span>)</span>
+<span id="cb17-7"><a></a>)</span>
+<span id="cb17-8"><a></a></span>
+<span id="cb17-9"><a></a><span class="co"># Print a frequency table of our new factor vector.</span></span>
+<span id="cb17-10"><a></a><span class="fu">table</span>(conti)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>conti
    Africa      Asia Australia    Europe N.America S.America 
@@ -374,7 +369,7 @@ Andreas Haupt
 </div><p><br></p>
 <p>If you nevertheless try to numerically transform a factor,<br> the result is <code>NA</code> (i.e., “not available”).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>conti <span class="sc">*</span> <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a></a>conti <span class="sc">*</span> <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] NA NA NA NA NA</code></pre>
 </div>
@@ -411,8 +406,8 @@ Andreas Haupt
 <p>Because there are so many user-written packages, they oftentimes contain functions with <em>conflicting names</em>. To avoid conflicts, you need to specify for each R session, which packages you want to work with. You do that, by adding the packages to your current R session’s <strong>library</strong>.</p>
 <p>It is good practice to add all packages to the library on the very top of an R script. Please all add the tidyverse to your library by writing the following as the very first line in your R script.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a><span class="co"># Add tidyverse package to library</span></span>
-<span id="cb21-2"><a aria-label="2"></a><span class="fu">library</span>(tidyverse) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a></a><span class="co"># Add tidyverse package to library</span></span>
+<span id="cb21-2"><a></a><span class="fu">library</span>(tidyverse) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Some tidyverse functions conflict with Base R’s Stats package. ::: {.note} You can always address a function from a specific package by initiating it with <code>package::function()</code>.</p>
 </div></div>
@@ -428,17 +423,17 @@ Andreas Haupt
 </div><div class="column" style="width:50%;">
 <p>Factors can best be <strong>recoded</strong> with <code>forcats::fct_recode()</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a><span class="co"># Recode conti to Danish. Watch out: first the new, then the old value...</span></span>
-<span id="cb22-2"><a aria-label="2"></a>conti <span class="ot">&lt;-</span> <span class="fu">fct_recode</span>(conti,</span>
-<span id="cb22-3"><a aria-label="3"></a>                    <span class="st">"Europa"</span> <span class="ot">=</span> <span class="st">"Europe"</span>,</span>
-<span id="cb22-4"><a aria-label="4"></a>                    <span class="st">"Afrika"</span> <span class="ot">=</span> <span class="st">"Africa"</span>,</span>
-<span id="cb22-5"><a aria-label="5"></a>                    <span class="st">"Asien"</span> <span class="ot">=</span> <span class="st">"Asia"</span>,</span>
-<span id="cb22-6"><a aria-label="6"></a>                    <span class="st">"Suedamerika"</span> <span class="ot">=</span> <span class="st">"S. America"</span>,</span>
-<span id="cb22-7"><a aria-label="7"></a>                    <span class="st">"Nordamerika"</span> <span class="ot">=</span> <span class="st">"N. America"</span>,</span>
-<span id="cb22-8"><a aria-label="8"></a>                    <span class="st">"Australien"</span> <span class="ot">=</span> <span class="st">"Australia"</span>)</span>
-<span id="cb22-9"><a aria-label="9"></a></span>
-<span id="cb22-10"><a aria-label="10"></a><span class="co"># Frequency table of conti.</span></span>
-<span id="cb22-11"><a aria-label="11"></a><span class="fu">table</span>(conti) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a></a><span class="co"># Recode conti to Danish. Watch out: first the new, then the old value...</span></span>
+<span id="cb22-2"><a></a>conti <span class="ot">&lt;-</span> <span class="fu">fct_recode</span>(conti,</span>
+<span id="cb22-3"><a></a>                    <span class="st">"Europa"</span> <span class="ot">=</span> <span class="st">"Europe"</span>,</span>
+<span id="cb22-4"><a></a>                    <span class="st">"Afrika"</span> <span class="ot">=</span> <span class="st">"Africa"</span>,</span>
+<span id="cb22-5"><a></a>                    <span class="st">"Asien"</span> <span class="ot">=</span> <span class="st">"Asia"</span>,</span>
+<span id="cb22-6"><a></a>                    <span class="st">"Suedamerika"</span> <span class="ot">=</span> <span class="st">"S. America"</span>,</span>
+<span id="cb22-7"><a></a>                    <span class="st">"Nordamerika"</span> <span class="ot">=</span> <span class="st">"N. America"</span>,</span>
+<span id="cb22-8"><a></a>                    <span class="st">"Australien"</span> <span class="ot">=</span> <span class="st">"Australia"</span>)</span>
+<span id="cb22-9"><a></a></span>
+<span id="cb22-10"><a></a><span class="co"># Frequency table of conti.</span></span>
+<span id="cb22-11"><a></a><span class="fu">table</span>(conti) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>conti
     Afrika      Asien Australien     Europa  N.America  S.America 
@@ -455,21 +450,21 @@ Andreas Haupt
 </div><div class="column" style="width:50%;">
 <p>forcats contains <a href="https://forcats.tidyverse.org/reference/index.html">many more useful functions</a> to handle factors!<br> ::: {.note} Also check out <a href="https://r4ds.had.co.nz/factors.html">Chapter 15 Factors</a> of <span class="citation" data-cites="grolemundDataScience2017">Grolemund and Wickham (<a href="#/literatur" role="doc-biblioref" onclick="">2017</a>)</span>.</p>
 </div><div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a>conti <span class="ot">&lt;-</span> <span class="fu">fct_drop</span>(conti) <span class="co"># Drop unused levels.</span></span>
-<span id="cb24-2"><a aria-label="2"></a></span>
-<span id="cb24-3"><a aria-label="3"></a><span class="co"># Frequency table of conti.</span></span>
-<span id="cb24-4"><a aria-label="4"></a><span class="fu">table</span>(conti) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a></a>conti <span class="ot">&lt;-</span> <span class="fu">fct_drop</span>(conti) <span class="co"># Drop unused levels.</span></span>
+<span id="cb24-2"><a></a></span>
+<span id="cb24-3"><a></a><span class="co"># Frequency table of conti.</span></span>
+<span id="cb24-4"><a></a><span class="fu">table</span>(conti) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>conti
    Afrika     Asien    Europa S.America 
         2         1         1         1 </code></pre>
 </div>
 </div><div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a><span class="co"># Reorder factor levels by hand</span></span>
-<span id="cb26-2"><a aria-label="2"></a>conti <span class="ot">&lt;-</span> <span class="fu">fct_relevel</span>(conti, <span class="st">"Europa"</span>, <span class="st">"Afrika"</span>, <span class="st">"Suedamerika"</span>, <span class="st">"Asien"</span>)</span>
-<span id="cb26-3"><a aria-label="3"></a></span>
-<span id="cb26-4"><a aria-label="4"></a><span class="co"># Frequency table of conti.</span></span>
-<span id="cb26-5"><a aria-label="5"></a><span class="fu">table</span>(conti) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a></a><span class="co"># Reorder factor levels by hand</span></span>
+<span id="cb26-2"><a></a>conti <span class="ot">&lt;-</span> <span class="fu">fct_relevel</span>(conti, <span class="st">"Europa"</span>, <span class="st">"Afrika"</span>, <span class="st">"Suedamerika"</span>, <span class="st">"Asien"</span>)</span>
+<span id="cb26-3"><a></a></span>
+<span id="cb26-4"><a></a><span class="co"># Frequency table of conti.</span></span>
+<span id="cb26-5"><a></a><span class="fu">table</span>(conti) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>conti
    Europa    Afrika     Asien S.America 
@@ -485,16 +480,16 @@ Andreas Haupt
 <div class="column" style="width:50%;">
 <p><strong>Dates</strong> are vectors of the Year-Month-Day (and sometimes -Time) format.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a><span class="fu">Sys.Date</span>() <span class="co"># Tell me the date</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a></a><span class="fu">Sys.Date</span>() <span class="co"># Tell me the date</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "2026-10-30"</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a><span class="co"># Evaluate the logical statement that</span></span>
-<span id="cb30-2"><a aria-label="2"></a><span class="co"># today is smaller (i.e., before) </span></span>
-<span id="cb30-3"><a aria-label="3"></a><span class="co"># than the deadline for the exam.</span></span>
-<span id="cb30-4"><a aria-label="4"></a><span class="fu">Sys.Date</span>() <span class="sc">&lt;</span> <span class="st">"2020-05-25"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a></a><span class="co"># Evaluate the logical statement that</span></span>
+<span id="cb30-2"><a></a><span class="co"># today is smaller (i.e., before) </span></span>
+<span id="cb30-3"><a></a><span class="co"># than the deadline for the exam.</span></span>
+<span id="cb30-4"><a></a><span class="fu">Sys.Date</span>() <span class="sc">&lt;</span> <span class="st">"2020-05-25"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] FALSE</code></pre>
 </div>
@@ -510,13 +505,13 @@ Andreas Haupt
 <div class="column" style="width:50%;">
 <p><strong>Character</strong>/string vectors are sequences of text.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a><span class="co"># Concatenate these five strings as one vector </span></span>
-<span id="cb32-2"><a aria-label="2"></a><span class="co"># and assign it to object "x2".</span></span>
-<span id="cb32-3"><a aria-label="3"></a>x2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"This is"</span>, <span class="st">"!"</span>, <span class="st">"a"</span>, <span class="st">"good idea"</span>, <span class="st">"really"</span>)</span>
-<span id="cb32-4"><a aria-label="4"></a></span>
-<span id="cb32-5"><a aria-label="5"></a><span class="co"># Return only the first to third character </span></span>
-<span id="cb32-6"><a aria-label="6"></a><span class="co"># of each string-element of x2.</span></span>
-<span id="cb32-7"><a aria-label="7"></a>(x2 <span class="ot">&lt;-</span> <span class="fu">str_sub</span>(x2, <span class="at">start =</span> <span class="dv">1</span>, <span class="at">end =</span> <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a></a><span class="co"># Concatenate these five strings as one vector </span></span>
+<span id="cb32-2"><a></a><span class="co"># and assign it to object "x2".</span></span>
+<span id="cb32-3"><a></a>x2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"This is"</span>, <span class="st">"!"</span>, <span class="st">"a"</span>, <span class="st">"good idea"</span>, <span class="st">"really"</span>)</span>
+<span id="cb32-4"><a></a></span>
+<span id="cb32-5"><a></a><span class="co"># Return only the first to third character </span></span>
+<span id="cb32-6"><a></a><span class="co"># of each string-element of x2.</span></span>
+<span id="cb32-7"><a></a>(x2 <span class="ot">&lt;-</span> <span class="fu">str_sub</span>(x2, <span class="at">start =</span> <span class="dv">1</span>, <span class="at">end =</span> <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "Thi" "!"   "a"   "goo" "rea"</code></pre>
 </div>
@@ -533,17 +528,17 @@ Andreas Haupt
 <div class="column" style="width:50%;">
 <p><strong>Logical</strong> vectors are sequences of <code>TRUE</code> and <code>FALSE</code> statements:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>x3 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a></a>x3 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Internally, R uses <em>logical vectors for case selection</em>. They are thus very important!</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a>x2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a></a>x2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "Thi" "!"   "a"   "goo" "rea"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a><span class="co"># Print those elements that x3 identifies as TRUE, </span></span>
-<span id="cb37-2"><a aria-label="2"></a><span class="co"># but not the FALSE ones.</span></span>
-<span id="cb37-3"><a aria-label="3"></a>x2[x3]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a></a><span class="co"># Print those elements that x3 identifies as TRUE, </span></span>
+<span id="cb37-2"><a></a><span class="co"># but not the FALSE ones.</span></span>
+<span id="cb37-3"><a></a>x2[x3]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "Thi" "a"   "goo"</code></pre>
 </div>
@@ -557,24 +552,24 @@ Andreas Haupt
 <div class="columns">
 <div class="column" style="width:50%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a><span class="co"># Concacenate the sequence 1-4 to a numeric vector</span></span>
-<span id="cb39-2"><a aria-label="2"></a>(x4 <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">4</span>)) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a></a><span class="co"># Concacenate the sequence 1-4 to a numeric vector</span></span>
+<span id="cb39-2"><a></a>(x4 <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">4</span>)) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1 2 3 4</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a><span class="co"># Replace the third element with the word "test"</span></span>
-<span id="cb41-2"><a aria-label="2"></a>x4[<span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="st">"test"</span> </span>
-<span id="cb41-3"><a aria-label="3"></a>x4 <span class="co"># print x4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a></a><span class="co"># Replace the third element with the word "test"</span></span>
+<span id="cb41-2"><a></a>x4[<span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="st">"test"</span> </span>
+<span id="cb41-3"><a></a>x4 <span class="co"># print x4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "1"    "2"    "test" "4"   </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a><span class="co"># What type of object is x4?</span></span>
-<span id="cb43-2"><a aria-label="2"></a><span class="fu">class</span>(x4)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a></a><span class="co"># What type of object is x4?</span></span>
+<span id="cb43-2"><a></a><span class="fu">class</span>(x4)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "character"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a><span class="co"># Make x4 a numeric vector again</span></span>
-<span id="cb45-2"><a aria-label="2"></a><span class="fu">as.numeric</span>(x4) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a></a><span class="co"># Make x4 a numeric vector again</span></span>
+<span id="cb45-2"><a></a><span class="fu">as.numeric</span>(x4) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1]  1  2 NA  4</code></pre>
 </div>
@@ -592,21 +587,21 @@ Andreas Haupt
 <h2><strong>NA</strong>: <strong>N</strong>ot <strong>A</strong>vailable</h2>
 <p>In general, missing values in R are <code>NA</code>, impossible values (devision by 0) are <code>NaN</code> (Not a Number).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a aria-label="1"></a>x5 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="cn">NA</span>, <span class="dv">5</span>, <span class="cn">NA</span>, <span class="dv">7</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a></a>x5 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="cn">NA</span>, <span class="dv">5</span>, <span class="cn">NA</span>, <span class="dv">7</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="fragment">
 <div class="columns">
 <div class="column" style="width:50%;">
 <p>Many functions will not ignore <code>NA</code> by default and thus return <code>NA</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a aria-label="1"></a><span class="co"># Estimate mean of x5</span></span>
-<span id="cb48-2"><a aria-label="2"></a><span class="fu">mean</span>(x5)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a></a><span class="co"># Estimate mean of x5</span></span>
+<span id="cb48-2"><a></a><span class="fu">mean</span>(x5)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] NA</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-label="1"></a><span class="co"># Estimate mean of x5 ignoring </span></span>
-<span id="cb50-2"><a aria-label="2"></a><span class="co"># the NA (i.e., casewise deletion)</span></span>
-<span id="cb50-3"><a aria-label="3"></a><span class="fu">mean</span>(x5, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a></a><span class="co"># Estimate mean of x5 ignoring </span></span>
+<span id="cb50-2"><a></a><span class="co"># the NA (i.e., casewise deletion)</span></span>
+<span id="cb50-3"><a></a><span class="fu">mean</span>(x5, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 3.6</code></pre>
 </div>
@@ -614,18 +609,18 @@ Andreas Haupt
 </div><div class="column" style="width:50%;">
 <p><code>is.na()</code> generates logical vectors that identify missing values.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a aria-label="1"></a><span class="co"># Which elements are missing?</span></span>
-<span id="cb52-2"><a aria-label="2"></a><span class="fu">is.na</span>(x5) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a></a><span class="co"># Which elements are missing?</span></span>
+<span id="cb52-2"><a></a><span class="fu">is.na</span>(x5) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] FALSE FALSE FALSE  TRUE FALSE  TRUE FALSE</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a aria-label="1"></a><span class="co"># Which elements are not missing?</span></span>
-<span id="cb54-2"><a aria-label="2"></a><span class="sc">!</span><span class="fu">is.na</span>(x5) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a></a><span class="co"># Which elements are not missing?</span></span>
+<span id="cb54-2"><a></a><span class="sc">!</span><span class="fu">is.na</span>(x5) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1]  TRUE  TRUE  TRUE FALSE  TRUE FALSE  TRUE</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a aria-label="1"></a><span class="co"># Print only non-missing values of x5</span></span>
-<span id="cb56-2"><a aria-label="2"></a>x5[<span class="sc">!</span><span class="fu">is.na</span>(x5)] </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a></a><span class="co"># Print only non-missing values of x5</span></span>
+<span id="cb56-2"><a></a>x5[<span class="sc">!</span><span class="fu">is.na</span>(x5)] </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1 2 3 5 7</code></pre>
 </div>
@@ -665,7 +660,7 @@ Andreas Haupt
 </section>
 <section id="literatur" class="slide level2 smaller scrollable">
 <h2>Literatur</h2>
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-grolemundDataScience2017" class="csl-entry" role="listitem">
 Grolemund, Garrett, and Hadley Wickham. 2017. <em>R for <span>Data</span> <span>Science</span></em>. O’Reilly. <a href="https://r4ds.had.co.nz/">https://r4ds.had.co.nz/</a>.
 </div>
@@ -708,7 +703,7 @@ Grolemund, Garrett, and Hadley Wickham. 2017. <em>R for <span>Data</span> <span>
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -1039,8 +1034,7 @@ Grolemund, Garrett, and Hadley Wickham. 2017. <em>R for <span>Data</span> <span>
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-          window.quartoDecorateExternalLinks = function (root) {
-         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -1049,69 +1043,8 @@ Grolemund, Garrett, and Hadley Wickham. 2017. <em>R for <span>Data</span> <span>
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
-              if (!link.classList.contains('no-external-icon')) {
-              }
             }
           }
-          };
-          window.quartoDecorateExternalLinks(window.document);
-        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-        const hideOnEscAndFocusOut = {
-          name: 'hideOnEscAndFocusOut',
-          defaultValue: true,
-          fn(instance) {
-            const dismiss = () => {
-              // A show scheduled by the trigger delay would otherwise reopen it
-              instance.clearDelayTimeouts();
-              instance.hide();
-            };
-            const onKeyDown = (event) => {
-              if (event.key !== 'Escape') {
-                return;
-              }
-              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-              // except an open reveal.js slide menu, which Esc should close too.
-              // The menu handles keys only when its keyboard option is on.
-              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-                window.Reveal.getConfig().menu?.keyboard !== false;
-              if (!menuHandlesEsc) {
-                event.stopPropagation();
-              }
-              if (instance.popper.contains(window.document.activeElement)) {
-                // Disabled while refocusing so the focus trigger does not reopen it
-                instance.disable();
-                instance.reference.focus();
-                instance.enable();
-              }
-              dismiss();
-            };
-            const onFocusOut = (event) => {
-              const target = event.relatedTarget;
-              if (target && !instance.reference.contains(target) &&
-                  !instance.popper.contains(target)) {
-                dismiss();
-              }
-            };
-            // On the trigger too: a click trigger (code-annotations: select) has no
-            // blur handling. Attached for the instance's lifetime so leaving the
-            // trigger also cancels a show still pending on the trigger delay.
-            instance.reference.addEventListener('focusout', onFocusOut);
-            return {
-              onShow() {
-                window.document.addEventListener('keydown', onKeyDown, true);
-                instance.popper.addEventListener('focusout', onFocusOut);
-              },
-              onHide() {
-                window.document.removeEventListener('keydown', onKeyDown, true);
-                instance.popper.removeEventListener('focusout', onFocusOut);
-              },
-              onDestroy() {
-                instance.reference.removeEventListener('focusout', onFocusOut);
-              },
-            };
-          },
-        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -1125,7 +1058,6 @@ Grolemund, Garrett, and Hadley Wickham. 2017. <em>R for <span>Data</span> <span>
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
-            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;

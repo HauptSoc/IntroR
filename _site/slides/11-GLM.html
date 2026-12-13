@@ -7,27 +7,21 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bfab7a599fae98b034a63943fa64fa68.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-2ff81c2e5dfd9e56c4f590b9591e1eb8.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.8.27">
 
   <meta name="author" content="Andreas Haupt">
   <title>Einführung in R und Quarto</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
+    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: 1.5em;}
-    div.column{flex: auto;}
-    @media screen {
-    div.columns{gap: min(4vw, 1.5em);}
-    div.column{overflow-x: auto;}
-    }
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -105,6 +99,7 @@
     div.csl-bib-body { }
     div.csl-entry {
       clear: both;
+      margin-bottom: 0em;
     }
     .hanging-indent div.csl-entry {
       margin-left:2em;
@@ -121,7 +116,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-51f72b87a0309f15c8c43ed94a5714f4.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-82f5a0aee5db2a77883d216d89dc2470.css">
   <link rel="stylesheet" href="global.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -226,7 +221,7 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Andreas Haupt
+Andreas Haupt 
 </div>
 </div>
 </div>
@@ -255,14 +250,14 @@ Andreas Haupt
 </div>
 <div id="tabset-1-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> ESS) <span class="sc">+</span></span>
-<span id="cb1-2"><a aria-label="2"></a>  <span class="co"># Make a bar chart.</span></span>
-<span id="cb1-3"><a aria-label="3"></a>  <span class="fu">geom_bar</span>(<span class="fu">aes</span>(<span class="at">x =</span> discr,</span>
-<span id="cb1-4"><a aria-label="4"></a>               <span class="co"># Show proportion instead of count.</span></span>
-<span id="cb1-5"><a aria-label="5"></a>               <span class="at">y =</span> ..prop.., <span class="at">group =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
-<span id="cb1-6"><a aria-label="6"></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Probability </span><span class="sc">\n</span><span class="st"> (i.e., proportion or relative frequency)"</span>,</span>
-<span id="cb1-7"><a aria-label="7"></a>         <span class="at">x =</span> <span class="st">"Belonging to a group that is discriminated </span><span class="sc">\n</span><span class="st"> based on race, ethnicity, language, or religion"</span>) <span class="sc">+</span></span>
-<span id="cb1-8"><a aria-label="8"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a><span class="fu">ggplot</span>(<span class="at">data =</span> ESS) <span class="sc">+</span></span>
+<span id="cb1-2"><a></a>  <span class="co"># Make a bar chart.</span></span>
+<span id="cb1-3"><a></a>  <span class="fu">geom_bar</span>(<span class="fu">aes</span>(<span class="at">x =</span> discr,</span>
+<span id="cb1-4"><a></a>               <span class="co"># Show proportion instead of count.</span></span>
+<span id="cb1-5"><a></a>               <span class="at">y =</span> ..prop.., <span class="at">group =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb1-6"><a></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Probability </span><span class="sc">\n</span><span class="st"> (i.e., proportion or relative frequency)"</span>,</span>
+<span id="cb1-7"><a></a>         <span class="at">x =</span> <span class="st">"Belonging to a group that is discriminated </span><span class="sc">\n</span><span class="st"> based on race, ethnicity, language, or religion"</span>) <span class="sc">+</span></span>
+<span id="cb1-8"><a></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -285,17 +280,17 @@ Andreas Haupt
 </div>
 <div id="tabset-2-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> ESS, </span>
-<span id="cb2-2"><a aria-label="2"></a>       <span class="fu">aes</span>(<span class="at">y =</span> (<span class="fu">as.numeric</span>(discr) <span class="sc">-</span> <span class="dv">1</span>), </span>
-<span id="cb2-3"><a aria-label="3"></a>           <span class="at">x =</span> agea)) <span class="sc">+</span></span>
-<span id="cb2-4"><a aria-label="4"></a>  <span class="fu">geom_jitter</span>(<span class="fu">aes</span>(<span class="at">size =</span> pspwght), </span>
-<span id="cb2-5"><a aria-label="5"></a>              <span class="at">alpha =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">5</span>, <span class="at">height =</span> <span class="fl">0.05</span>) <span class="sc">+</span></span>
-<span id="cb2-6"><a aria-label="6"></a>  <span class="fu">geom_smooth</span>(<span class="fu">aes</span>(<span class="at">weight =</span> pspwght), </span>
-<span id="cb2-7"><a aria-label="7"></a>              <span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb2-8"><a aria-label="8"></a>  <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"none"</span>) <span class="sc">+</span></span>
-<span id="cb2-9"><a aria-label="9"></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Probability of belonging to a group discriminated </span><span class="sc">\n</span><span class="st"> based on race, ethnicity, language, or religion"</span>,</span>
-<span id="cb2-10"><a aria-label="10"></a>       <span class="at">x =</span> <span class="st">"Age"</span>) <span class="sc">+</span></span>
-<span id="cb2-11"><a aria-label="11"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a></a><span class="fu">ggplot</span>(<span class="at">data =</span> ESS, </span>
+<span id="cb2-2"><a></a>       <span class="fu">aes</span>(<span class="at">y =</span> (<span class="fu">as.numeric</span>(discr) <span class="sc">-</span> <span class="dv">1</span>), </span>
+<span id="cb2-3"><a></a>           <span class="at">x =</span> agea)) <span class="sc">+</span></span>
+<span id="cb2-4"><a></a>  <span class="fu">geom_jitter</span>(<span class="fu">aes</span>(<span class="at">size =</span> pspwght), </span>
+<span id="cb2-5"><a></a>              <span class="at">alpha =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">5</span>, <span class="at">height =</span> <span class="fl">0.05</span>) <span class="sc">+</span></span>
+<span id="cb2-6"><a></a>  <span class="fu">geom_smooth</span>(<span class="fu">aes</span>(<span class="at">weight =</span> pspwght), </span>
+<span id="cb2-7"><a></a>              <span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb2-8"><a></a>  <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb2-9"><a></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Probability of belonging to a group discriminated </span><span class="sc">\n</span><span class="st"> based on race, ethnicity, language, or religion"</span>,</span>
+<span id="cb2-10"><a></a>       <span class="at">x =</span> <span class="st">"Age"</span>) <span class="sc">+</span></span>
+<span id="cb2-11"><a></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -316,16 +311,16 @@ Andreas Haupt
 <div class="columns">
 <div class="column" style="width:50%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># LPM with heteroscedasticity-robust inference</span></span>
-<span id="cb3-2"><a aria-label="2"></a>lpm2 <span class="ot">&lt;-</span> <span class="fu">lm_robust</span>(</span>
-<span id="cb3-3"><a aria-label="3"></a>  <span class="at">formula =</span> (<span class="fu">as.numeric</span>(discr) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">~</span> </span>
-<span id="cb3-4"><a aria-label="4"></a>    <span class="fu">I</span>(agea <span class="sc">/</span> <span class="dv">10</span>) <span class="sc">+</span> <span class="fu">I</span>(eduyrs <span class="sc">/</span> <span class="dv">10</span>)</span>
-<span id="cb3-5"><a aria-label="5"></a>  <span class="sc">+</span> gndr <span class="sc">+</span> cntry, </span>
-<span id="cb3-6"><a aria-label="6"></a>  <span class="at">data =</span> ESS, </span>
-<span id="cb3-7"><a aria-label="7"></a>  <span class="at">weights =</span> pspwght)</span>
-<span id="cb3-8"><a aria-label="8"></a></span>
-<span id="cb3-9"><a aria-label="9"></a><span class="co"># Give a summary of both LPM models</span></span>
-<span id="cb3-10"><a aria-label="10"></a><span class="fu">screenreg</span>(<span class="fu">list</span>(lpm, lpm2), <span class="at">include.ci =</span> <span class="cn">FALSE</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a></a><span class="co"># LPM with heteroscedasticity-robust inference</span></span>
+<span id="cb3-2"><a></a>lpm2 <span class="ot">&lt;-</span> <span class="fu">lm_robust</span>(</span>
+<span id="cb3-3"><a></a>  <span class="at">formula =</span> (<span class="fu">as.numeric</span>(discr) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">~</span> </span>
+<span id="cb3-4"><a></a>    <span class="fu">I</span>(agea <span class="sc">/</span> <span class="dv">10</span>) <span class="sc">+</span> <span class="fu">I</span>(eduyrs <span class="sc">/</span> <span class="dv">10</span>)</span>
+<span id="cb3-5"><a></a>  <span class="sc">+</span> gndr <span class="sc">+</span> cntry, </span>
+<span id="cb3-6"><a></a>  <span class="at">data =</span> ESS, </span>
+<span id="cb3-7"><a></a>  <span class="at">weights =</span> pspwght)</span>
+<span id="cb3-8"><a></a></span>
+<span id="cb3-9"><a></a><span class="co"># Give a summary of both LPM models</span></span>
+<span id="cb3-10"><a></a><span class="fu">screenreg</span>(<span class="fu">list</span>(lpm, lpm2), <span class="at">include.ci =</span> <span class="cn">FALSE</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:50%;">
 
@@ -345,20 +340,20 @@ Andreas Haupt
 </div>
 <div id="tabset-3-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> ESS, </span>
-<span id="cb4-2"><a aria-label="2"></a>       <span class="fu">aes</span>(<span class="at">y =</span> (<span class="fu">as.numeric</span>(discr) <span class="sc">-</span> <span class="dv">1</span>), </span>
-<span id="cb4-3"><a aria-label="3"></a>           <span class="at">x =</span> agea)) <span class="sc">+</span></span>
-<span id="cb4-4"><a aria-label="4"></a>  <span class="fu">geom_jitter</span>(<span class="fu">aes</span>(<span class="at">size =</span> pspwght), </span>
-<span id="cb4-5"><a aria-label="5"></a>              <span class="at">alpha =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">5</span>, <span class="at">height =</span> <span class="fl">0.05</span>) <span class="sc">+</span></span>
-<span id="cb4-6"><a aria-label="6"></a>  <span class="fu">geom_smooth</span>(<span class="fu">aes</span>(<span class="at">weight =</span> pspwght), </span>
-<span id="cb4-7"><a aria-label="7"></a>              <span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb4-8"><a aria-label="8"></a>              <span class="co"># draw line beyond observed cases.</span></span>
-<span id="cb4-9"><a aria-label="9"></a>              <span class="at">fullrange =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb4-10"><a aria-label="10"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb4-11"><a aria-label="11"></a>  <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"none"</span>) <span class="sc">+</span></span>
-<span id="cb4-12"><a aria-label="12"></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Probability of belonging to a group discriminated </span><span class="sc">\n</span><span class="st"> based on race, ethnicity, language, or religion"</span>,</span>
-<span id="cb4-13"><a aria-label="13"></a>       <span class="at">x =</span> <span class="st">"Age"</span>) <span class="sc">+</span></span>
-<span id="cb4-14"><a aria-label="14"></a>  <span class="fu">xlim</span>(<span class="fu">c</span>(<span class="dv">16</span>, <span class="dv">120</span>)) <span class="co"># Extend range of x-axis.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a></a><span class="fu">ggplot</span>(<span class="at">data =</span> ESS, </span>
+<span id="cb4-2"><a></a>       <span class="fu">aes</span>(<span class="at">y =</span> (<span class="fu">as.numeric</span>(discr) <span class="sc">-</span> <span class="dv">1</span>), </span>
+<span id="cb4-3"><a></a>           <span class="at">x =</span> agea)) <span class="sc">+</span></span>
+<span id="cb4-4"><a></a>  <span class="fu">geom_jitter</span>(<span class="fu">aes</span>(<span class="at">size =</span> pspwght), </span>
+<span id="cb4-5"><a></a>              <span class="at">alpha =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">5</span>, <span class="at">height =</span> <span class="fl">0.05</span>) <span class="sc">+</span></span>
+<span id="cb4-6"><a></a>  <span class="fu">geom_smooth</span>(<span class="fu">aes</span>(<span class="at">weight =</span> pspwght), </span>
+<span id="cb4-7"><a></a>              <span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb4-8"><a></a>              <span class="co"># draw line beyond observed cases.</span></span>
+<span id="cb4-9"><a></a>              <span class="at">fullrange =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb4-10"><a></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb4-11"><a></a>  <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb4-12"><a></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Probability of belonging to a group discriminated </span><span class="sc">\n</span><span class="st"> based on race, ethnicity, language, or religion"</span>,</span>
+<span id="cb4-13"><a></a>       <span class="at">x =</span> <span class="st">"Age"</span>) <span class="sc">+</span></span>
+<span id="cb4-14"><a></a>  <span class="fu">xlim</span>(<span class="fu">c</span>(<span class="dv">16</span>, <span class="dv">120</span>)) <span class="co"># Extend range of x-axis.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -508,17 +503,17 @@ Exponentiated <span class="math inline">\(\beta\)</span> (i.e., <span class="mat
 <div class="columns">
 <div class="column" style="width:50%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="co"># Estimate Generalzed Linear Model </span></span>
-<span id="cb5-2"><a aria-label="2"></a>log_model <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
-<span id="cb5-3"><a aria-label="3"></a>  <span class="at">formula =</span> discr <span class="sc">~</span> <span class="fu">I</span>(agea <span class="sc">/</span> <span class="dv">10</span>) <span class="sc">+</span></span>
-<span id="cb5-4"><a aria-label="4"></a>    <span class="fu">I</span>(eduyrs <span class="sc">/</span> <span class="dv">10</span>) <span class="sc">+</span> gndr <span class="sc">+</span> cntry,</span>
-<span id="cb5-5"><a aria-label="5"></a>  <span class="at">data =</span> ESS,</span>
-<span id="cb5-6"><a aria-label="6"></a>  <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"logit"</span>) <span class="co"># with logit link</span></span>
-<span id="cb5-7"><a aria-label="7"></a>)</span>
-<span id="cb5-8"><a aria-label="8"></a></span>
-<span id="cb5-9"><a aria-label="9"></a><span class="co"># Give a summary of the LPM vs Logistic results.</span></span>
-<span id="cb5-10"><a aria-label="10"></a><span class="fu">screenreg</span>(<span class="fu">list</span>(lpm2, log_model), <span class="at">include.ci =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb5-11"><a aria-label="11"></a>          <span class="at">custom.model.names =</span> <span class="fu">c</span>(<span class="st">"LPM"</span>, <span class="st">"Logistic"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a></a><span class="co"># Estimate Generalzed Linear Model </span></span>
+<span id="cb5-2"><a></a>log_model <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb5-3"><a></a>  <span class="at">formula =</span> discr <span class="sc">~</span> <span class="fu">I</span>(agea <span class="sc">/</span> <span class="dv">10</span>) <span class="sc">+</span></span>
+<span id="cb5-4"><a></a>    <span class="fu">I</span>(eduyrs <span class="sc">/</span> <span class="dv">10</span>) <span class="sc">+</span> gndr <span class="sc">+</span> cntry,</span>
+<span id="cb5-5"><a></a>  <span class="at">data =</span> ESS,</span>
+<span id="cb5-6"><a></a>  <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"logit"</span>) <span class="co"># with logit link</span></span>
+<span id="cb5-7"><a></a>)</span>
+<span id="cb5-8"><a></a></span>
+<span id="cb5-9"><a></a><span class="co"># Give a summary of the LPM vs Logistic results.</span></span>
+<span id="cb5-10"><a></a><span class="fu">screenreg</span>(<span class="fu">list</span>(lpm2, log_model), <span class="at">include.ci =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb5-11"><a></a>          <span class="at">custom.model.names =</span> <span class="fu">c</span>(<span class="st">"LPM"</span>, <span class="st">"Logistic"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Remember, <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span> are now predicting <span class="math inline">\(\text{logit}(\hat{y_{i}})\)</span>. Based on a regression table, we are left with interpreting direction and significance.</p>
 </div><div class="column" style="width:50%;">
@@ -531,25 +526,25 @@ Exponentiated <span class="math inline">\(\beta\)</span> (i.e., <span class="mat
 <div class="columns">
 <div class="column" style="width:50%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="co"># Estimate weighted Generalzed Linear Model</span></span>
-<span id="cb6-2"><a aria-label="2"></a>log_model2 <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
-<span id="cb6-3"><a aria-label="3"></a>  <span class="at">formula =</span> discr <span class="sc">~</span> <span class="fu">I</span>(agea <span class="sc">/</span> <span class="dv">10</span>) <span class="sc">+</span></span>
-<span id="cb6-4"><a aria-label="4"></a>    <span class="fu">I</span>(eduyrs <span class="sc">/</span> <span class="dv">10</span>) <span class="sc">+</span> gndr <span class="sc">+</span> cntry,</span>
-<span id="cb6-5"><a aria-label="5"></a>  <span class="at">data =</span> ESS,</span>
-<span id="cb6-6"><a aria-label="6"></a>  <span class="at">family =</span> <span class="fu">quasibinomial</span>(<span class="at">link =</span> <span class="st">"logit"</span>),</span>
-<span id="cb6-7"><a aria-label="7"></a>  <span class="at">weights =</span> pspwght)</span>
-<span id="cb6-8"><a aria-label="8"></a></span>
-<span id="cb6-9"><a aria-label="9"></a><span class="co"># Create an object that contains coefficients </span></span>
-<span id="cb6-10"><a aria-label="10"></a><span class="co"># and heteroscedasticity-robust inference</span></span>
-<span id="cb6-11"><a aria-label="11"></a>log_model2_rob <span class="ot">&lt;-</span> lmtest<span class="sc">::</span><span class="fu">coeftest</span>(</span>
-<span id="cb6-12"><a aria-label="12"></a>  log_model2,</span>
-<span id="cb6-13"><a aria-label="13"></a>  sandwich<span class="sc">::</span><span class="fu">vcovHC</span>(log_model2))</span>
-<span id="cb6-14"><a aria-label="14"></a></span>
-<span id="cb6-15"><a aria-label="15"></a><span class="co"># Summary of LPMs, plug in SEs by hand</span></span>
-<span id="cb6-16"><a aria-label="16"></a><span class="fu">screenreg</span>(<span class="fu">list</span>(log_model, log_model2, log_model2_rob), </span>
-<span id="cb6-17"><a aria-label="17"></a>          <span class="at">include.ci =</span> <span class="cn">FALSE</span>, </span>
-<span id="cb6-18"><a aria-label="18"></a>          <span class="at">custom.model.names =</span> <span class="fu">c</span>(<span class="st">"Unweighted"</span>, <span class="st">"Weighted"</span>, </span>
-<span id="cb6-19"><a aria-label="19"></a>                                 <span class="st">"Weighted, robust SE"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a></a><span class="co"># Estimate weighted Generalzed Linear Model</span></span>
+<span id="cb6-2"><a></a>log_model2 <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb6-3"><a></a>  <span class="at">formula =</span> discr <span class="sc">~</span> <span class="fu">I</span>(agea <span class="sc">/</span> <span class="dv">10</span>) <span class="sc">+</span></span>
+<span id="cb6-4"><a></a>    <span class="fu">I</span>(eduyrs <span class="sc">/</span> <span class="dv">10</span>) <span class="sc">+</span> gndr <span class="sc">+</span> cntry,</span>
+<span id="cb6-5"><a></a>  <span class="at">data =</span> ESS,</span>
+<span id="cb6-6"><a></a>  <span class="at">family =</span> <span class="fu">quasibinomial</span>(<span class="at">link =</span> <span class="st">"logit"</span>),</span>
+<span id="cb6-7"><a></a>  <span class="at">weights =</span> pspwght)</span>
+<span id="cb6-8"><a></a></span>
+<span id="cb6-9"><a></a><span class="co"># Create an object that contains coefficients </span></span>
+<span id="cb6-10"><a></a><span class="co"># and heteroscedasticity-robust inference</span></span>
+<span id="cb6-11"><a></a>log_model2_rob <span class="ot">&lt;-</span> lmtest<span class="sc">::</span><span class="fu">coeftest</span>(</span>
+<span id="cb6-12"><a></a>  log_model2,</span>
+<span id="cb6-13"><a></a>  sandwich<span class="sc">::</span><span class="fu">vcovHC</span>(log_model2))</span>
+<span id="cb6-14"><a></a></span>
+<span id="cb6-15"><a></a><span class="co"># Summary of LPMs, plug in SEs by hand</span></span>
+<span id="cb6-16"><a></a><span class="fu">screenreg</span>(<span class="fu">list</span>(log_model, log_model2, log_model2_rob), </span>
+<span id="cb6-17"><a></a>          <span class="at">include.ci =</span> <span class="cn">FALSE</span>, </span>
+<span id="cb6-18"><a></a>          <span class="at">custom.model.names =</span> <span class="fu">c</span>(<span class="st">"Unweighted"</span>, <span class="st">"Weighted"</span>, </span>
+<span id="cb6-19"><a></a>                                 <span class="st">"Weighted, robust SE"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:50%;">
 
@@ -579,15 +574,15 @@ Exponentiated <span class="math inline">\(\beta\)</span> (i.e., <span class="mat
 </div>
 <div id="tabset-4-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> ESS, </span>
-<span id="cb7-2"><a aria-label="2"></a>       <span class="fu">aes</span>(<span class="at">y =</span> discr_logistic, <span class="at">x =</span> discr_lpm)) <span class="sc">+</span></span>
-<span id="cb7-3"><a aria-label="3"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">"#901A1E"</span>) <span class="sc">+</span> </span>
-<span id="cb7-4"><a aria-label="4"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">5</span>) <span class="sc">+</span></span>
-<span id="cb7-5"><a aria-label="5"></a>  <span class="fu">geom_smooth</span>(<span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> </span>
-<span id="cb7-6"><a aria-label="6"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb7-7"><a aria-label="7"></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Logistic regression-based </span><span class="sc">\n</span><span class="st"> predicted probability"</span>,</span>
-<span id="cb7-8"><a aria-label="8"></a>       <span class="at">x =</span> <span class="st">"LPM-based </span><span class="sc">\n</span><span class="st"> predicted probability"</span>,</span>
-<span id="cb7-9"><a aria-label="9"></a>       <span class="at">title =</span> <span class="st">"Belonging to a group discriminated </span><span class="sc">\n</span><span class="st"> based on race, ethnicity, language, or religion"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a></a><span class="fu">ggplot</span>(<span class="at">data =</span> ESS, </span>
+<span id="cb7-2"><a></a>       <span class="fu">aes</span>(<span class="at">y =</span> discr_logistic, <span class="at">x =</span> discr_lpm)) <span class="sc">+</span></span>
+<span id="cb7-3"><a></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">"#901A1E"</span>) <span class="sc">+</span> </span>
+<span id="cb7-4"><a></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb7-5"><a></a>  <span class="fu">geom_smooth</span>(<span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> </span>
+<span id="cb7-6"><a></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb7-7"><a></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Logistic regression-based </span><span class="sc">\n</span><span class="st"> predicted probability"</span>,</span>
+<span id="cb7-8"><a></a>       <span class="at">x =</span> <span class="st">"LPM-based </span><span class="sc">\n</span><span class="st"> predicted probability"</span>,</span>
+<span id="cb7-9"><a></a>       <span class="at">title =</span> <span class="st">"Belonging to a group discriminated </span><span class="sc">\n</span><span class="st"> based on race, ethnicity, language, or religion"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -613,30 +608,30 @@ Exponentiated <span class="math inline">\(\beta\)</span> (i.e., <span class="mat
 <div class="columns">
 <div class="column" style="width:50%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="co"># Turn model results into data</span></span>
-<span id="cb8-2"><a aria-label="2"></a>plotdata <span class="ot">&lt;-</span> AME_log_model2 <span class="sc">%&gt;%</span> <span class="co"># Use model object, then</span></span>
-<span id="cb8-3"><a aria-label="3"></a>  <span class="fu">tidy</span>() <span class="sc">%&gt;%</span> <span class="co"># Turn into tibble, then</span></span>
-<span id="cb8-4"><a aria-label="4"></a>  <span class="co"># Keep only some info, then</span></span>
-<span id="cb8-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(term, estimate, std.error) <span class="sc">%&gt;%</span></span>
-<span id="cb8-6"><a aria-label="6"></a>  <span class="fu">mutate</span>( <span class="co"># get 95% CI and recode name of variables</span></span>
-<span id="cb8-7"><a aria-label="7"></a>    <span class="at">min95 =</span> estimate <span class="sc">-</span> std.error<span class="sc">*</span><span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="fu">nrow</span>(ESS)),</span>
-<span id="cb8-8"><a aria-label="8"></a>    <span class="at">max95 =</span> estimate <span class="sc">+</span> std.error<span class="sc">*</span><span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="fu">nrow</span>(ESS)),</span>
-<span id="cb8-9"><a aria-label="9"></a>    <span class="at">term =</span> <span class="fu">fct_recode</span>(<span class="fu">factor</span>(term),</span>
-<span id="cb8-10"><a aria-label="10"></a>                      <span class="st">"Age"</span> <span class="ot">=</span> <span class="st">"agea"</span>,</span>
-<span id="cb8-11"><a aria-label="11"></a>                      <span class="st">"Years of education"</span> <span class="ot">=</span> <span class="st">"eduyrs"</span>,</span>
-<span id="cb8-12"><a aria-label="12"></a>                      <span class="st">"Women"</span> <span class="ot">=</span> <span class="st">"gndrFemale"</span>,</span>
-<span id="cb8-13"><a aria-label="13"></a>                      <span class="st">"Germany"</span> <span class="ot">=</span> <span class="st">"cntryGermany"</span>,</span>
-<span id="cb8-14"><a aria-label="14"></a>                      <span class="st">"Norway"</span> <span class="ot">=</span> <span class="st">"cntryNorway"</span>,</span>
-<span id="cb8-15"><a aria-label="15"></a>                      <span class="st">"Sweden"</span> <span class="ot">=</span> <span class="st">"cntrySweden"</span>))</span>
-<span id="cb8-16"><a aria-label="16"></a></span>
-<span id="cb8-17"><a aria-label="17"></a><span class="fu">ggplot</span>(<span class="at">data =</span> plotdata, </span>
-<span id="cb8-18"><a aria-label="18"></a>       <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(term, estimate), <span class="at">y =</span> estimate, </span>
-<span id="cb8-19"><a aria-label="19"></a>           <span class="at">ymin =</span> min95, <span class="at">ymax =</span> max95)) <span class="sc">+</span></span>
-<span id="cb8-20"><a aria-label="20"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="co"># Null-hypothesis line</span></span>
-<span id="cb8-21"><a aria-label="21"></a>             <span class="at">color =</span> <span class="st">"#901A1E"</span>, <span class="at">lty =</span> <span class="st">"dashed"</span>) <span class="sc">+</span> </span>
-<span id="cb8-22"><a aria-label="22"></a>  <span class="fu">geom_pointrange</span>() <span class="sc">+</span> <span class="co"># Coefs with 95% CI.</span></span>
-<span id="cb8-23"><a aria-label="23"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span> <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb8-24"><a aria-label="24"></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="fu">expression</span>(beta), <span class="at">x =</span> <span class="st">""</span>) <span class="co"># Greek beta.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a></a><span class="co"># Turn model results into data</span></span>
+<span id="cb8-2"><a></a>plotdata <span class="ot">&lt;-</span> AME_log_model2 <span class="sc">%&gt;%</span> <span class="co"># Use model object, then</span></span>
+<span id="cb8-3"><a></a>  <span class="fu">tidy</span>() <span class="sc">%&gt;%</span> <span class="co"># Turn into tibble, then</span></span>
+<span id="cb8-4"><a></a>  <span class="co"># Keep only some info, then</span></span>
+<span id="cb8-5"><a></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(term, estimate, std.error) <span class="sc">%&gt;%</span></span>
+<span id="cb8-6"><a></a>  <span class="fu">mutate</span>( <span class="co"># get 95% CI and recode name of variables</span></span>
+<span id="cb8-7"><a></a>    <span class="at">min95 =</span> estimate <span class="sc">-</span> std.error<span class="sc">*</span><span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="fu">nrow</span>(ESS)),</span>
+<span id="cb8-8"><a></a>    <span class="at">max95 =</span> estimate <span class="sc">+</span> std.error<span class="sc">*</span><span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="fu">nrow</span>(ESS)),</span>
+<span id="cb8-9"><a></a>    <span class="at">term =</span> <span class="fu">fct_recode</span>(<span class="fu">factor</span>(term),</span>
+<span id="cb8-10"><a></a>                      <span class="st">"Age"</span> <span class="ot">=</span> <span class="st">"agea"</span>,</span>
+<span id="cb8-11"><a></a>                      <span class="st">"Years of education"</span> <span class="ot">=</span> <span class="st">"eduyrs"</span>,</span>
+<span id="cb8-12"><a></a>                      <span class="st">"Women"</span> <span class="ot">=</span> <span class="st">"gndrFemale"</span>,</span>
+<span id="cb8-13"><a></a>                      <span class="st">"Germany"</span> <span class="ot">=</span> <span class="st">"cntryGermany"</span>,</span>
+<span id="cb8-14"><a></a>                      <span class="st">"Norway"</span> <span class="ot">=</span> <span class="st">"cntryNorway"</span>,</span>
+<span id="cb8-15"><a></a>                      <span class="st">"Sweden"</span> <span class="ot">=</span> <span class="st">"cntrySweden"</span>))</span>
+<span id="cb8-16"><a></a></span>
+<span id="cb8-17"><a></a><span class="fu">ggplot</span>(<span class="at">data =</span> plotdata, </span>
+<span id="cb8-18"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(term, estimate), <span class="at">y =</span> estimate, </span>
+<span id="cb8-19"><a></a>           <span class="at">ymin =</span> min95, <span class="at">ymax =</span> max95)) <span class="sc">+</span></span>
+<span id="cb8-20"><a></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="co"># Null-hypothesis line</span></span>
+<span id="cb8-21"><a></a>             <span class="at">color =</span> <span class="st">"#901A1E"</span>, <span class="at">lty =</span> <span class="st">"dashed"</span>) <span class="sc">+</span> </span>
+<span id="cb8-22"><a></a>  <span class="fu">geom_pointrange</span>() <span class="sc">+</span> <span class="co"># Coefs with 95% CI.</span></span>
+<span id="cb8-23"><a></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span> <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb8-24"><a></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="fu">expression</span>(beta), <span class="at">x =</span> <span class="st">""</span>) <span class="co"># Greek beta.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:50%;">
 
@@ -648,15 +643,15 @@ Exponentiated <span class="math inline">\(\beta\)</span> (i.e., <span class="mat
 <div class="column" style="width:50%;">
 <p>Step 1: Generate synthetic data.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>(synth_data <span class="ot">&lt;-</span> ESS <span class="sc">%&gt;%</span></span>
-<span id="cb9-2"><a aria-label="2"></a>  <span class="co"># Generate theoretically-informative </span></span>
-<span id="cb9-3"><a aria-label="3"></a>  <span class="co"># and artificial tibble for predictions</span></span>
-<span id="cb9-4"><a aria-label="4"></a>  <span class="fu">data_grid</span>(agea, eduyrs, gndr, cntry) <span class="sc">%&gt;%</span></span>
-<span id="cb9-5"><a aria-label="5"></a>  <span class="fu">mutate</span>( <span class="co"># Set confounders constant at their mean,</span></span>
-<span id="cb9-6"><a aria-label="6"></a>    <span class="at">eduyrs =</span> <span class="fu">mean</span>(ESS<span class="sc">$</span>eduyrs, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb9-7"><a aria-label="7"></a>    <span class="at">cntry =</span> <span class="st">"Denmark"</span>, <span class="co"># Or categories of interest</span></span>
-<span id="cb9-8"><a aria-label="8"></a>    <span class="at">gndr =</span> <span class="st">"Female"</span>) <span class="sc">%&gt;%</span> <span class="co"># then</span></span>
-<span id="cb9-9"><a aria-label="9"></a>  <span class="fu">unique</span>()) <span class="co"># Drop duplicates and missings</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a></a>(synth_data <span class="ot">&lt;-</span> ESS <span class="sc">%&gt;%</span></span>
+<span id="cb9-2"><a></a>  <span class="co"># Generate theoretically-informative </span></span>
+<span id="cb9-3"><a></a>  <span class="co"># and artificial tibble for predictions</span></span>
+<span id="cb9-4"><a></a>  <span class="fu">data_grid</span>(agea, eduyrs, gndr, cntry) <span class="sc">%&gt;%</span></span>
+<span id="cb9-5"><a></a>  <span class="fu">mutate</span>( <span class="co"># Set confounders constant at their mean,</span></span>
+<span id="cb9-6"><a></a>    <span class="at">eduyrs =</span> <span class="fu">mean</span>(ESS<span class="sc">$</span>eduyrs, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb9-7"><a></a>    <span class="at">cntry =</span> <span class="st">"Denmark"</span>, <span class="co"># Or categories of interest</span></span>
+<span id="cb9-8"><a></a>    <span class="at">gndr =</span> <span class="st">"Female"</span>) <span class="sc">%&gt;%</span> <span class="co"># then</span></span>
+<span id="cb9-9"><a></a>  <span class="fu">unique</span>()) <span class="co"># Drop duplicates and missings</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:50%;">
 
@@ -668,17 +663,17 @@ Exponentiated <span class="math inline">\(\beta\)</span> (i.e., <span class="mat
 <div class="column" style="width:50%;">
 <p>Step 2: Predict probabilities and 95% CI based on model.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="co"># Generate predictions and 95% confidence intervals.</span></span>
-<span id="cb10-2"><a aria-label="2"></a>(synth_data <span class="ot">&lt;-</span> synth_data <span class="sc">%&gt;%</span> </span>
-<span id="cb10-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb10-4"><a aria-label="4"></a>    <span class="at">fit =</span> <span class="fu">predict</span>(log_model2, </span>
-<span id="cb10-5"><a aria-label="5"></a>                  <span class="at">type =</span> <span class="st">"response"</span>, <span class="at">newdata =</span> .),</span>
-<span id="cb10-6"><a aria-label="6"></a>    <span class="at">fit_se =</span> <span class="fu">predict</span>(log_model2, </span>
-<span id="cb10-7"><a aria-label="7"></a>                     <span class="at">type =</span> <span class="st">"response"</span>, <span class="at">newdata =</span> .,</span>
-<span id="cb10-8"><a aria-label="8"></a>                     <span class="at">se.fit =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>se.fit,</span>
-<span id="cb10-9"><a aria-label="9"></a>    <span class="at">min95 =</span> fit <span class="sc">-</span> fit_se <span class="sc">*</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="fu">nrow</span>(ESS)),</span>
-<span id="cb10-10"><a aria-label="10"></a>    <span class="at">max95 =</span> fit <span class="sc">+</span> fit_se <span class="sc">*</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="fu">nrow</span>(ESS))</span>
-<span id="cb10-11"><a aria-label="11"></a>  ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a></a><span class="co"># Generate predictions and 95% confidence intervals.</span></span>
+<span id="cb10-2"><a></a>(synth_data <span class="ot">&lt;-</span> synth_data <span class="sc">%&gt;%</span> </span>
+<span id="cb10-3"><a></a>  <span class="fu">mutate</span>(</span>
+<span id="cb10-4"><a></a>    <span class="at">fit =</span> <span class="fu">predict</span>(log_model2, </span>
+<span id="cb10-5"><a></a>                  <span class="at">type =</span> <span class="st">"response"</span>, <span class="at">newdata =</span> .),</span>
+<span id="cb10-6"><a></a>    <span class="at">fit_se =</span> <span class="fu">predict</span>(log_model2, </span>
+<span id="cb10-7"><a></a>                     <span class="at">type =</span> <span class="st">"response"</span>, <span class="at">newdata =</span> .,</span>
+<span id="cb10-8"><a></a>                     <span class="at">se.fit =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>se.fit,</span>
+<span id="cb10-9"><a></a>    <span class="at">min95 =</span> fit <span class="sc">-</span> fit_se <span class="sc">*</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="fu">nrow</span>(ESS)),</span>
+<span id="cb10-10"><a></a>    <span class="at">max95 =</span> fit <span class="sc">+</span> fit_se <span class="sc">*</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="fu">nrow</span>(ESS))</span>
+<span id="cb10-11"><a></a>  ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:50%;">
 
@@ -694,15 +689,15 @@ Exponentiated <span class="math inline">\(\beta\)</span> (i.e., <span class="mat
 </div>
 <div id="tabset-5-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> synth_data, </span>
-<span id="cb11-2"><a aria-label="2"></a>       <span class="fu">aes</span>(<span class="at">y =</span> fit, <span class="at">x =</span> agea)) <span class="sc">+</span></span>
-<span id="cb11-3"><a aria-label="3"></a>  <span class="fu">geom_ribbon</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> min95, <span class="at">ymax =</span> max95), </span>
-<span id="cb11-4"><a aria-label="4"></a>              <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb11-5"><a aria-label="5"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb11-6"><a aria-label="6"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Age"</span>,</span>
-<span id="cb11-7"><a aria-label="7"></a>       <span class="at">y =</span> <span class="st">"Probability of belonging to a group </span><span class="sc">\n</span><span class="st"> discriminated based on </span><span class="sc">\n</span><span class="st"> race, ethnicity, language, or religion"</span>,</span>
-<span id="cb11-8"><a aria-label="8"></a>       <span class="at">caption =</span> <span class="st">"(Covariates set to: German Women with mean education)"</span>) <span class="sc">+</span> </span>
-<span id="cb11-9"><a aria-label="9"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a></a><span class="fu">ggplot</span>(<span class="at">data =</span> synth_data, </span>
+<span id="cb11-2"><a></a>       <span class="fu">aes</span>(<span class="at">y =</span> fit, <span class="at">x =</span> agea)) <span class="sc">+</span></span>
+<span id="cb11-3"><a></a>  <span class="fu">geom_ribbon</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> min95, <span class="at">ymax =</span> max95), </span>
+<span id="cb11-4"><a></a>              <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb11-5"><a></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb11-6"><a></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Age"</span>,</span>
+<span id="cb11-7"><a></a>       <span class="at">y =</span> <span class="st">"Probability of belonging to a group </span><span class="sc">\n</span><span class="st"> discriminated based on </span><span class="sc">\n</span><span class="st"> race, ethnicity, language, or religion"</span>,</span>
+<span id="cb11-8"><a></a>       <span class="at">caption =</span> <span class="st">"(Covariates set to: German Women with mean education)"</span>) <span class="sc">+</span> </span>
+<span id="cb11-9"><a></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -713,20 +708,20 @@ Exponentiated <span class="math inline">\(\beta\)</span> (i.e., <span class="mat
 <div class="columns">
 <div class="column" style="width:50%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a><span class="co"># Estimate Generalzed linear model with logit(y)</span></span>
-<span id="cb12-2"><a aria-label="2"></a>log_model3 <span class="ot">&lt;-</span> <span class="fu">glm</span>(<span class="at">formula =</span> discr <span class="sc">~</span> <span class="fu">I</span>(agea <span class="sc">/</span> <span class="dv">10</span>) <span class="sc">+</span></span>
-<span id="cb12-3"><a aria-label="3"></a>                  <span class="fu">I</span>(eduyrs <span class="sc">/</span> <span class="dv">10</span>)<span class="sc">*</span>cntry <span class="sc">+</span> gndr,</span>
-<span id="cb12-4"><a aria-label="4"></a>                <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"logit"</span>),</span>
-<span id="cb12-5"><a aria-label="5"></a>                <span class="at">data =</span> ESS, <span class="at">weights =</span> pspwght)</span>
-<span id="cb12-6"><a aria-label="6"></a></span>
-<span id="cb12-7"><a aria-label="7"></a><span class="co"># Create an object that contains coefficients </span></span>
-<span id="cb12-8"><a aria-label="8"></a><span class="co"># and heteroscedasticity-robust inference</span></span>
-<span id="cb12-9"><a aria-label="9"></a>log_model3_rob <span class="ot">&lt;-</span>  lmtest<span class="sc">::</span><span class="fu">coeftest</span>(log_model3, </span>
-<span id="cb12-10"><a aria-label="10"></a>                                    <span class="fu">vcovHC</span>(log_model3)) </span>
-<span id="cb12-11"><a aria-label="11"></a> </span>
-<span id="cb12-12"><a aria-label="12"></a><span class="co"># Summary of LPMs, plug in SEs by hand</span></span>
-<span id="cb12-13"><a aria-label="13"></a><span class="fu">screenreg</span>(<span class="fu">list</span>(log_model2_rob, log_model3_rob), </span>
-<span id="cb12-14"><a aria-label="14"></a>          <span class="at">include.ci =</span> <span class="cn">FALSE</span>) <span class="co"># SE for second model</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a></a><span class="co"># Estimate Generalzed linear model with logit(y)</span></span>
+<span id="cb12-2"><a></a>log_model3 <span class="ot">&lt;-</span> <span class="fu">glm</span>(<span class="at">formula =</span> discr <span class="sc">~</span> <span class="fu">I</span>(agea <span class="sc">/</span> <span class="dv">10</span>) <span class="sc">+</span></span>
+<span id="cb12-3"><a></a>                  <span class="fu">I</span>(eduyrs <span class="sc">/</span> <span class="dv">10</span>)<span class="sc">*</span>cntry <span class="sc">+</span> gndr,</span>
+<span id="cb12-4"><a></a>                <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"logit"</span>),</span>
+<span id="cb12-5"><a></a>                <span class="at">data =</span> ESS, <span class="at">weights =</span> pspwght)</span>
+<span id="cb12-6"><a></a></span>
+<span id="cb12-7"><a></a><span class="co"># Create an object that contains coefficients </span></span>
+<span id="cb12-8"><a></a><span class="co"># and heteroscedasticity-robust inference</span></span>
+<span id="cb12-9"><a></a>log_model3_rob <span class="ot">&lt;-</span>  lmtest<span class="sc">::</span><span class="fu">coeftest</span>(log_model3, </span>
+<span id="cb12-10"><a></a>                                    <span class="fu">vcovHC</span>(log_model3)) </span>
+<span id="cb12-11"><a></a> </span>
+<span id="cb12-12"><a></a><span class="co"># Summary of LPMs, plug in SEs by hand</span></span>
+<span id="cb12-13"><a></a><span class="fu">screenreg</span>(<span class="fu">list</span>(log_model2_rob, log_model3_rob), </span>
+<span id="cb12-14"><a></a>          <span class="at">include.ci =</span> <span class="cn">FALSE</span>) <span class="co"># SE for second model</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:50%;">
 
@@ -737,24 +732,24 @@ Exponentiated <span class="math inline">\(\beta\)</span> (i.e., <span class="mat
 <div class="columns">
 <div class="column" style="width:50%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>(synth_data <span class="ot">&lt;-</span> ESS <span class="sc">%&gt;%</span> <span class="co"># Use ESS_minority, then</span></span>
-<span id="cb13-2"><a aria-label="2"></a>   <span class="co"># Create synthetic data, then</span></span>
-<span id="cb13-3"><a aria-label="3"></a>   <span class="fu">data_grid</span>(agea, eduyrs, gndr, cntry) <span class="sc">%&gt;%</span> </span>
-<span id="cb13-4"><a aria-label="4"></a>   <span class="fu">mutate</span>( <span class="co"># Set confounders to a constant value, then</span></span>
-<span id="cb13-5"><a aria-label="5"></a>     <span class="at">agea =</span> <span class="fu">mean</span>(ESS<span class="sc">$</span>agea, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb13-6"><a aria-label="6"></a>     <span class="at">gndr =</span> <span class="st">"Female"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb13-7"><a aria-label="7"></a>   <span class="fu">unique</span>() <span class="sc">%&gt;%</span> <span class="co"># Drop duplicates, then</span></span>
-<span id="cb13-8"><a aria-label="8"></a>   <span class="fu">mutate</span>( <span class="co"># Get the predictions</span></span>
-<span id="cb13-9"><a aria-label="9"></a>     <span class="at">fit =</span> <span class="fu">predict</span>(log_model3, </span>
-<span id="cb13-10"><a aria-label="10"></a>                    <span class="at">type =</span> <span class="st">"response"</span>, </span>
-<span id="cb13-11"><a aria-label="11"></a>                    <span class="at">newdata =</span> .),</span>
-<span id="cb13-12"><a aria-label="12"></a>     <span class="at">fit_se =</span> <span class="fu">predict</span>(log_model3, </span>
-<span id="cb13-13"><a aria-label="13"></a>                       <span class="at">type =</span> <span class="st">"response"</span>, </span>
-<span id="cb13-14"><a aria-label="14"></a>                       <span class="at">newdata =</span> .,</span>
-<span id="cb13-15"><a aria-label="15"></a>                       <span class="at">se.fit =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>se.fit,</span>
-<span id="cb13-16"><a aria-label="16"></a>     <span class="at">min95 =</span> fit <span class="sc">-</span> fit_se<span class="sc">*</span><span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="fu">nrow</span>(ESS)),</span>
-<span id="cb13-17"><a aria-label="17"></a>     <span class="at">max95 =</span> fit <span class="sc">+</span> fit_se<span class="sc">*</span><span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="fu">nrow</span>(ESS))</span>
-<span id="cb13-18"><a aria-label="18"></a>   ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a></a>(synth_data <span class="ot">&lt;-</span> ESS <span class="sc">%&gt;%</span> <span class="co"># Use ESS_minority, then</span></span>
+<span id="cb13-2"><a></a>   <span class="co"># Create synthetic data, then</span></span>
+<span id="cb13-3"><a></a>   <span class="fu">data_grid</span>(agea, eduyrs, gndr, cntry) <span class="sc">%&gt;%</span> </span>
+<span id="cb13-4"><a></a>   <span class="fu">mutate</span>( <span class="co"># Set confounders to a constant value, then</span></span>
+<span id="cb13-5"><a></a>     <span class="at">agea =</span> <span class="fu">mean</span>(ESS<span class="sc">$</span>agea, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb13-6"><a></a>     <span class="at">gndr =</span> <span class="st">"Female"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb13-7"><a></a>   <span class="fu">unique</span>() <span class="sc">%&gt;%</span> <span class="co"># Drop duplicates, then</span></span>
+<span id="cb13-8"><a></a>   <span class="fu">mutate</span>( <span class="co"># Get the predictions</span></span>
+<span id="cb13-9"><a></a>     <span class="at">fit =</span> <span class="fu">predict</span>(log_model3, </span>
+<span id="cb13-10"><a></a>                    <span class="at">type =</span> <span class="st">"response"</span>, </span>
+<span id="cb13-11"><a></a>                    <span class="at">newdata =</span> .),</span>
+<span id="cb13-12"><a></a>     <span class="at">fit_se =</span> <span class="fu">predict</span>(log_model3, </span>
+<span id="cb13-13"><a></a>                       <span class="at">type =</span> <span class="st">"response"</span>, </span>
+<span id="cb13-14"><a></a>                       <span class="at">newdata =</span> .,</span>
+<span id="cb13-15"><a></a>                       <span class="at">se.fit =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>se.fit,</span>
+<span id="cb13-16"><a></a>     <span class="at">min95 =</span> fit <span class="sc">-</span> fit_se<span class="sc">*</span><span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="fu">nrow</span>(ESS)),</span>
+<span id="cb13-17"><a></a>     <span class="at">max95 =</span> fit <span class="sc">+</span> fit_se<span class="sc">*</span><span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="fu">nrow</span>(ESS))</span>
+<span id="cb13-18"><a></a>   ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:50%;">
 
@@ -770,14 +765,14 @@ Exponentiated <span class="math inline">\(\beta\)</span> (i.e., <span class="mat
 </div>
 <div id="tabset-6-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> synth_data, <span class="fu">aes</span>(<span class="at">y =</span> fit, <span class="at">x =</span> eduyrs)) <span class="sc">+</span></span>
-<span id="cb14-2"><a aria-label="2"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">color =</span> cntry)) <span class="sc">+</span></span>
-<span id="cb14-3"><a aria-label="3"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Years of Education"</span>,</span>
-<span id="cb14-4"><a aria-label="4"></a>  <span class="at">y =</span> <span class="st">"Probability of belonging to a group </span><span class="sc">\n</span><span class="st"> discriminated based on </span><span class="sc">\n</span><span class="st"> race, ethnicity, language, or religion"</span>,</span>
-<span id="cb14-5"><a aria-label="5"></a>  <span class="at">caption =</span> <span class="st">"(Covariates set to: Women at mean age)"</span>) <span class="sc">+</span> </span>
-<span id="cb14-6"><a aria-label="6"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb14-7"><a aria-label="7"></a>  <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"bottom"</span>,</span>
-<span id="cb14-8"><a aria-label="8"></a>        <span class="at">legend.title=</span><span class="fu">element_blank</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a></a><span class="fu">ggplot</span>(<span class="at">data =</span> synth_data, <span class="fu">aes</span>(<span class="at">y =</span> fit, <span class="at">x =</span> eduyrs)) <span class="sc">+</span></span>
+<span id="cb14-2"><a></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">color =</span> cntry)) <span class="sc">+</span></span>
+<span id="cb14-3"><a></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Years of Education"</span>,</span>
+<span id="cb14-4"><a></a>  <span class="at">y =</span> <span class="st">"Probability of belonging to a group </span><span class="sc">\n</span><span class="st"> discriminated based on </span><span class="sc">\n</span><span class="st"> race, ethnicity, language, or religion"</span>,</span>
+<span id="cb14-5"><a></a>  <span class="at">caption =</span> <span class="st">"(Covariates set to: Women at mean age)"</span>) <span class="sc">+</span> </span>
+<span id="cb14-6"><a></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb14-7"><a></a>  <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"bottom"</span>,</span>
+<span id="cb14-8"><a></a>        <span class="at">legend.title=</span><span class="fu">element_blank</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -793,15 +788,15 @@ Exponentiated <span class="math inline">\(\beta\)</span> (i.e., <span class="mat
 </div>
 <div id="tabset-7-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> synth_data, <span class="fu">aes</span>(<span class="at">y =</span> fit, <span class="at">x =</span> eduyrs)) <span class="sc">+</span></span>
-<span id="cb15-2"><a aria-label="2"></a>  <span class="fu">geom_ribbon</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> min95, <span class="at">ymax =</span> max95, <span class="at">fill =</span> cntry), <span class="at">alpha =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">10</span>) <span class="sc">+</span></span>
-<span id="cb15-3"><a aria-label="3"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">color =</span> cntry)) <span class="sc">+</span></span>
-<span id="cb15-4"><a aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Years of Education"</span>,</span>
-<span id="cb15-5"><a aria-label="5"></a>  <span class="at">y =</span> <span class="st">"Probability of belonging to a group </span><span class="sc">\n</span><span class="st"> discriminated based on </span><span class="sc">\n</span><span class="st"> race, ethnicity, language, or religion"</span>,</span>
-<span id="cb15-6"><a aria-label="6"></a>  <span class="at">caption =</span> <span class="st">"(Covariates set to: Women at mean age)"</span>) <span class="sc">+</span> </span>
-<span id="cb15-7"><a aria-label="7"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb15-8"><a aria-label="8"></a>  <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"bottom"</span>,</span>
-<span id="cb15-9"><a aria-label="9"></a>        <span class="at">legend.title=</span><span class="fu">element_blank</span>(),)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a></a><span class="fu">ggplot</span>(<span class="at">data =</span> synth_data, <span class="fu">aes</span>(<span class="at">y =</span> fit, <span class="at">x =</span> eduyrs)) <span class="sc">+</span></span>
+<span id="cb15-2"><a></a>  <span class="fu">geom_ribbon</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> min95, <span class="at">ymax =</span> max95, <span class="at">fill =</span> cntry), <span class="at">alpha =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">10</span>) <span class="sc">+</span></span>
+<span id="cb15-3"><a></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">color =</span> cntry)) <span class="sc">+</span></span>
+<span id="cb15-4"><a></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Years of Education"</span>,</span>
+<span id="cb15-5"><a></a>  <span class="at">y =</span> <span class="st">"Probability of belonging to a group </span><span class="sc">\n</span><span class="st"> discriminated based on </span><span class="sc">\n</span><span class="st"> race, ethnicity, language, or religion"</span>,</span>
+<span id="cb15-6"><a></a>  <span class="at">caption =</span> <span class="st">"(Covariates set to: Women at mean age)"</span>) <span class="sc">+</span> </span>
+<span id="cb15-7"><a></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb15-8"><a></a>  <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"bottom"</span>,</span>
+<span id="cb15-9"><a></a>        <span class="at">legend.title=</span><span class="fu">element_blank</span>(),)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -889,9 +884,9 @@ Exponentiated <span class="math inline">\(\beta\)</span> (i.e., <span class="mat
 </section>
 <section id="literatur" class="slide level2 smaller scrollable">
 <h2>Literatur</h2>
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-angristMostlyHarmlessEconometrics2009" class="csl-entry" role="listitem">
-Angrist, Joshua David, and Jörn-Steffen Pischke. 2009. <em>Mostly <span>Harmless</span> <span>Econometrics</span>: <span>An</span> <span>Empiricist</span>’s <span>Companion</span></em>. Princeton University Press.
+Angrist, Joshua David, and Jörn-Steffen Pischke. 2009. <em>Mostly <span>Harmless</span> <span>Econometrics</span>: <span>An</span> <span>Empiricist</span>’s <span>Companion</span></em>. Princeton: Princeton University Press.
 </div>
 </div>
 
@@ -932,7 +927,7 @@ Angrist, Joshua David, and Jörn-Steffen Pischke. 2009. <em>Mostly <span>Harmles
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -1263,8 +1258,7 @@ Angrist, Joshua David, and Jörn-Steffen Pischke. 2009. <em>Mostly <span>Harmles
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-          window.quartoDecorateExternalLinks = function (root) {
-         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -1273,69 +1267,8 @@ Angrist, Joshua David, and Jörn-Steffen Pischke. 2009. <em>Mostly <span>Harmles
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
-              if (!link.classList.contains('no-external-icon')) {
-              }
             }
           }
-          };
-          window.quartoDecorateExternalLinks(window.document);
-        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-        const hideOnEscAndFocusOut = {
-          name: 'hideOnEscAndFocusOut',
-          defaultValue: true,
-          fn(instance) {
-            const dismiss = () => {
-              // A show scheduled by the trigger delay would otherwise reopen it
-              instance.clearDelayTimeouts();
-              instance.hide();
-            };
-            const onKeyDown = (event) => {
-              if (event.key !== 'Escape') {
-                return;
-              }
-              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-              // except an open reveal.js slide menu, which Esc should close too.
-              // The menu handles keys only when its keyboard option is on.
-              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-                window.Reveal.getConfig().menu?.keyboard !== false;
-              if (!menuHandlesEsc) {
-                event.stopPropagation();
-              }
-              if (instance.popper.contains(window.document.activeElement)) {
-                // Disabled while refocusing so the focus trigger does not reopen it
-                instance.disable();
-                instance.reference.focus();
-                instance.enable();
-              }
-              dismiss();
-            };
-            const onFocusOut = (event) => {
-              const target = event.relatedTarget;
-              if (target && !instance.reference.contains(target) &&
-                  !instance.popper.contains(target)) {
-                dismiss();
-              }
-            };
-            // On the trigger too: a click trigger (code-annotations: select) has no
-            // blur handling. Attached for the instance's lifetime so leaving the
-            // trigger also cancels a show still pending on the trigger delay.
-            instance.reference.addEventListener('focusout', onFocusOut);
-            return {
-              onShow() {
-                window.document.addEventListener('keydown', onKeyDown, true);
-                instance.popper.addEventListener('focusout', onFocusOut);
-              },
-              onHide() {
-                window.document.removeEventListener('keydown', onKeyDown, true);
-                instance.popper.removeEventListener('focusout', onFocusOut);
-              },
-              onDestroy() {
-                instance.reference.removeEventListener('focusout', onFocusOut);
-              },
-            };
-          },
-        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -1349,7 +1282,6 @@ Angrist, Joshua David, and Jörn-Steffen Pischke. 2009. <em>Mostly <span>Harmles
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
-            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;

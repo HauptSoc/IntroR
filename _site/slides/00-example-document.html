@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -10,16 +10,10 @@
 
 <title>Mein Notizbuch – Einführung in R und Quarto</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -66,6 +60,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -94,17 +89,17 @@ div.csl-indent {
 <link href="../favicon.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bfab7a599fae98b034a63943fa64fa68.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-bfab7a599fae98b034a63943fa64fa68.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-2ff81c2e5dfd9e56c4f590b9591e1eb8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2ff81c2e5dfd9e56c4f590b9591e1eb8.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-a1f4e6ee1c9b1ca51d2fdb72e723ac2e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-a4b781b236f227418a1c0af52eecb78c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-0e27ddfa4f5a1e842fd9fc41818e3f97.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-16a155b2c95cf315c35e587df34a558e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../site_libs/quarto-contrib/downloadthis-1.9.1/downloadthis.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -139,7 +134,7 @@ div.csl-indent {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -162,7 +157,6 @@ div.csl-indent {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
-          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -192,19 +186,13 @@ div.csl-indent {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-    }
-    // Hack to workaround the fact that safari doesn't
-    // properly recolor the scrollbar when toggling (#1455).
-    // Not run on load: stylesheets are set before first paint there, and
-    // scrolling would undo the scroll to a URL fragment (#14973).
-    // The one pixel nudge keeps the reader where they were.
-    const refreshSafariScrollbar = () => {
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        const scrollY = window.scrollY;
-        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        window.scrollTo(0, 1);
         setTimeout(() => {
-          window.scrollTo(0, scrollY);
+          window.scrollTo(0, 0);
           manageTransitions("body", true);
         }, 40);
       }
@@ -297,7 +285,6 @@ div.csl-indent {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
-      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -307,7 +294,6 @@ div.csl-indent {
         return;
       const alternate = e.matches
       toggleColorMode(alternate);
-      refreshSafariScrollbar();
       localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
       toggleGiscusIfUsed(alternate, darkModeDefault);
     });
@@ -321,14 +307,15 @@ div.csl-indent {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Einführung in R und Quarto</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -414,9 +401,8 @@ div.csl-indent {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -426,7 +412,7 @@ div.csl-indent {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -461,7 +447,7 @@ Kommentare außerhalb des Kopfes und von Codeumgebungen sind leider etwas umstä
 
 Dafür lassen Sie sich aber über mehrere Zeilen schreiben. Alles, was zwischen den "Pfeilsymbolen" geschrieben wird, wird bei der Erstellung des Dokuments ignoriert. 
 -->
-<p>Das ist ein <a href="https://quarto.org/docs/output-formats/all-formats.html">Quarto HTML</a> Dokument <a href="#dnldts39114" onclick="fetch('data:text/plain;base64,LS0tDQp0aXRsZTogIk1laW4gTm90aXpidWNoIiAgICAgICAgICMgVGl0ZWw7IGJlaSBCZWRhcmYgInN1YnRpdGxlOiAiIGVyZ8Okbnplbg0KYXV0aG9yOiBNYXhpIE11c3RlcnBlcnNvbiAgICAgICAjIEF1dG9yDQpmcm9tOiBtYXJrZG93bitlbW9qaSAgICAgICAgICAgICMgRW1vamkgSW50ZWdyYXRpb24gKGJlc29uZGVycyB3aWNodGlnIGbDvHIgZGVuIEJvb21lci1EYXVtZW4pDQpiaWJsaW9ncmFwaHk6IGludHJvUi5iaWIgICAgICAgICMgTGl0ZXJhdHVydmVyd2FsdHVuZyAoTmFtZSBkZXIgQmlibGlvdGhlayBmcmVpIHfDpGhsYmFyKQ0KZXhlY3V0ZTogICAgICAgICAgICAgICAgICAgICAgICAjIFdhcyBzb2xsIGJlaSBkZW4gUi1CbG9ja3MgcGFzc2llcmVuDQogIGVjaG86IHRydWUgICAgICAgICAgICAgICAgICAgICMgRGVyIENvZGUgd2lyZCBiZWkgKmZhbHNlKiBuaWNodCBpbSBEb2t1bWVudCBhdXNnZWdlYmVuLCB3aXIgd29sbGVuIGRhcyBhYmVyIGF1cyDDnGJ1bmdzZ3LDvG5kZW4gbm9jaC4gICAgICAgICANCiAgb3V0cHV0OiB0cnVlICAgICAgICAgICAgICAgICAgIyBEZXIgT3V0cHV0IHdpcmQgYmVpICp0cnVlKiBpbSBEb2t1bWVudCBnZXplaWd0DQogIGNhY2hlOiB0cnVlICAgICAgICAgICAgICAgICAgICMgRGllIEJlcmVjaG51bmcvT3BlcmF0aW9uIHdpcmQgbnVyIGRhbm4gd2llZGVyaG9sdCwgd2VubiBkZXIgQ29kZSB2ZXLDpG5kZXJ0IHd1cmRlLiANCiAgd2FybmluZzogZmFsc2UgICAgICAgICAgICAgICAgIyBXYXJudW5nZW4gd2VyZGVuIGltIERva3VtZW50IG5pY2h0IGFuZ2V6ZWlndC4gDQotLS0NCg0KIyBEYXMgaXN0IHVuc2VyIEJlaXNwaWVsZG9rdW1lbnQNCg0KPCEtLSANCktvbW1lbnRhcmUgYXXDn2VyaGFsYiBkZXMgS29wZmVzIHVuZCB2b24gQ29kZXVtZ2VidW5nZW4gc2luZCBsZWlkZXIgZXR3YXMgdW1zdMOkbmRsaWNoZXIuIA0KDQpEYWbDvHIgbGFzc2VuIFNpZSBzaWNoIGFiZXIgw7xiZXIgbWVocmVyZSBaZWlsZW4gc2NocmVpYmVuLiBBbGxlcywgd2FzIHp3aXNjaGVuIGRlbiAiUGZlaWxzeW1ib2xlbiIgZ2VzY2hyaWViZW4gd2lyZCwgd2lyZCBiZWkgZGVyIEVyc3RlbGx1bmcgZGVzIERva3VtZW50cyBpZ25vcmllcnQuIA0KLS0+DQoNCkRhcyBpc3QgZWluIFtRdWFydG8gSFRNTF0oaHR0cHM6Ly9xdWFydG8ub3JnL2RvY3Mvb3V0cHV0LWZvcm1hdHMvYWxsLWZvcm1hdHMuaHRtbCkgRG9rdW1lbnQge3s8IGRvd25sb2FkdGhpcyAwMC1leGFtcGxlLWRvY3VtZW50LnFtZCBkbmFtZT0iMDAtZXhhbXBsZS1kb2N1bWVudCIgbGFiZWw9Ik9yaWdpbmFsZG9rdW1lbnQgKC5xbWQpIGhlcnVudGVybGFkZW4iID59fS4gIEVzIGzDpHNzdCBzaWNoIG5hY2ggSWhyZW4gV8O8bnNjaGVuIHNlaHIgZmxleGliZWwgdmVyw6RuZGVybiB1bmQgZXJ3ZWl0ZXJuIChbdS5hLiBtaXQgU3RpbCBUaGVtZW5dKGh0dHBzOi8vcXVhcnRvLm9yZy9kb2NzL291dHB1dC1mb3JtYXRzL2h0bWwtdGhlbWVzLmh0bWwpKS4gDQoNCk51dHplbiBTaWUgZGFzIERva3VtZW50IGdlcm4gYWxzIFZvcmxhZ2UgdW5kIGVyd2VpdGVybiBTaWUgZXMgbmFjaCBJaHJlbiBCZWTDvHJmbmlzc2VuLiBEYXMgZ2VodCBhdWNoIG1pdCBHbGFtb3VyIGRlciBbUi1MYWRpZXNdKGh0dHBzOi8vcmxhZGllcy5yLXVuaXZlcnNlLmRldi9wYWNrYWdlcyk6IA0KDQo8IS0tIA0KRGFzIGlzdCBlaW4gTGluayB6dSBlaW5lbSBCaWxkLiBCaWxkZXIgd2VyZGVuIG1pdCAhW0JpbGRiZXNjaHJlaWJ1bmddKCJQZmFkIHp1bSBCaWxkIikgaW1wb3J0aWVydC4gRGVyIFBmYWQga2FubiBlaW5lIEludGVybmV0YWRkcmVzc2Ugb2RlciBlaW4gT3JkbmVyIGF1ZiBJaHJlbSBSZWNobmVyIHNlaW4uDQoNCkJpbGRlciBoYWJlbiBhdWNoIE9wdGlvbmVuLCBkaWUgaW4gZ2VzY2h3ZWlmdGVuIEtsYW1tZXIgZ2VzZXR6dCB3ZXJkZW4uIEhpZXI6IGRpZSBCcmVpdGUgZGVzIEJpbGRlcyBhdWYgNTAlIGhlcnVudGVyc2thbGllcmVuLiANCi0tPg0KDQohW0VpbmUgc8O8w59lIGtsZWluZSBSLUhleGVdKGh0dHBzOi8vcmxhZGllcy5vcmcvc3BlbGxiaW5kL2xvZ28uc3ZnKXt3aWR0aD0iNTAlIn0NCg0KIyMgTGlicmFyaWVzIGZpcnN0IQ0KDQpKZWRlcyBEb2t1bWVudCBzb2xsdGUgYW0gQW5mYW5nIGVpbmVuICJTZXR1cCItQmxvY2sgaGFiZW4uIERvcnQgd2VyZGVuIGFsbGUgQmlibGlvdGhla2VuIGVpbmdldHJhZ2VuLCBkaWUgd2lyIHp1ciBBdXNmw7xocnVuZyBkZXMgRG9rdW1lbnRzIGJlbsO2dGlnZW4uIA0KDQpXaXIga8O2bm5lbiBMYWJlbCBmw7xyIENvZGUgWmVsbGVuIHZlcmdlYmVuIC0gaGllcjogIiN8IGxhYmVsOiBzZXR1cCIuIERhcyBlcmxlaWNodGVydCBlcyB1bnMsIEZlaGxlcm1lbGR1bmdlbiB6dSBlaW5lciBaZWxsZSB6dXp1b3JkbmVuLiBEaWUgWmVsbGVuIHNlbGJzdCBrw7ZubmVuIE9wdGlvbmVuIGhhYmVuLCBkaWUgZGllIE9wdGlvbmVuIGltIEtvcGYgZGVyIERhdGVpIGF1c3NjaGFsdGVuLiBNaXQgIiN8IGVjaG86IGZhbHNlIiBzY2hhbHRlbiBTaWUgei5Cc3AuIGRpZSBBdXNnYWJlIGRlciBCaWJsaW90aGVrZW4gaW0gRG9rdW1lbnQgYXVzLiANCg0KYGBge3J9DQojfCBsYWJlbDogc2V0dXANCiN8IGVjaG86IGZhbHNlDQoNCmxpYnJhcnkodGlkeXZlcnNlKSANCmxpYnJhcnkoaGF2ZW4pDQpgYGANCg0KDQoNCg0KIyMgRWluIHBhYXIgKGF1c2dlZGFjaHRlKSBEYXRlbg0KDQpgYGB7cn0NCiN8IGxhYmVsOiBkYXRlbiBpbnB1dA0KI3wgDQphZ2UgPC0gYyg1MiwgNTEsIDMyLCA2MCwgNzYpDQpzZXggPC0gZmFjdG9yKHggPSBjKCJNYW5uIiwgIkZyYXUiLCAiRnJhdSIsICJGcmF1IiwgIkZyYXUiKSwNCiAgICAgICAgICAgICAgIGxldmVscyA9IGMoIk1hbm4iLCAiRnJhdSIsICJEaXZlcnMiKSkNCmVhc3R3ZXN0IDwtIGZhY3Rvcih4ID0gYygiV2VzdCIsICJXZXN0IiwgIk9zdCIsICJXZXN0IiwgIldlc3QiKSwNCiAgICAgICAgICAgICAgICAgICAgbGV2ZWxzID0gYygiV2VzdCIsICJPc3QiKSkNCmluY2MgPC0gYygyMDAwLCAxODAwLCA5NTAsIDEzMDAsIDEzMDApDQppZDAzIDwtIGMoNiwgNiwgNiwgNSwgOCkNCmBgYA0KDQojIyBEYXRhIEZyYW1lcw0KDQoqRGF0YSBmcmFtZXMqIHNpbmQgInp1c2FtbWVuZ2VidW5kZW5lIiBWZWt0b3JlbiAqKmdsZWljaGVyIEzDpG5nZSoqLg0KDQpgYGB7cn0NCiMgQmluZCBvdXIgNSB2ZWN0b3JzIGFsb25nIHRoZWlyIGluZGV4IGludG8gYSBkYXRhIGZyYW1lLg0KIyBBc3NpZ24gdGhhdCBkYXRhIGZyYW1lIHRvIG9iamVjdCAiRGF0Ii4NCkRhdCA8LSBkYXRhLmZyYW1lKHNleCwgYWdlLCBlYXN0d2VzdCwgaW5jYywgaWQwMykNCkRhdA0KYGBgDQoNCiMjIFRpYmJsZXMgDQoNCipUaWJibGVzKiBzaW5kIGVpbiBpbmZvcm1hdGl2ZXJlIERhdGEgZnJhbWVzLCBkaWUgdW5zIHUuYS4gYXVjaCBkaWUgTGFiZWwgdm9uIFdlcnRlbiB6ZWlnZW4ga8O2bm5lbi4gDQoNCmBgYHtyfQ0KIyBNYWtlIERhdCBhIHRpYmJsZSBhbmQgYXNzaWduIGl0IHRvIG9iamVjdCAiRGF0IiwNCiMgKGVmZmVjdGl2ZWx5IG92ZXJ3cml0aW5nIERhdCBhcyBhIHRpYmJsZSkuDQpEYXQgPC0gYXNfdGliYmxlKERhdCkNCkRhdA0KYGBgDQoNCg0KIyMgQXJiZWl0IG1pdCBlaW5lciBWYXJpYWJsZSDDvGJlciBkZW4gYCRgIE9wZXJhdG9yDQoNCmBgYHtyfQ0KIyBSZXR1cm4gdmFyaWFibGUgImVhc3R3ZXN0IiBjb250YWluZWQgaW4gdGliYmxlIERhdC4NCiMgKFIgZm9yIERhdGEgU2NpZW5jZSBtZW50aW9ucyB0d28gZnVydGhlciBjb21tYW5kcy4pDQpEYXQkZWFzdHdlc3QNCmBgYA0KDQojIyBEaWUgZXJzdGUgRGF0ZW5hbmFseXNlDQoNCmBgYHtyfQ0KIyBSZXR1cm4gdmFyaWFibGUgImVhc3R3ZXN0IiBjb250YWluZWQgaW4gdGliYmxlIERhdC4NCiMgKFIgZm9yIERhdGEgU2NpZW5jZSBtZW50aW9ucyB0d28gZnVydGhlciBjb21tYW5kcy4pDQptaW5jYyA8LSBtZWFuKERhdCRpbmNjKQ0KYGBgDQoNCkRhcyBkdXJjaHNjaG5pdHRsaWNoZSBFaW5rb21tZW4gaW0gU2FtcGxlIGJldHLDpGd0IGB7cn0gbWluY2NgLiANCg0KIyMgUXVpY2sgYW5kIGRpcnR5IHRhYmxlcw0KDQpgYGB7cn0NCnRhYmxlKERhdCRlYXN0d2VzdCkNCmBgYA0KDQpgYGB7cn0NCnRhYmxlKERhdCRlYXN0d2VzdCwgRGF0JGlkMDMpDQpgYGANCg0KIyMgS29tcGxleGVyZSBUZXh0dW1nZWJ1bmdlbg0KDQpNaXQgbWluZGVzdGVucyBkcmVpIGF1ZmVpbmFuZGVyIGZvbGdlbmRlbiBEb3BwZWxwdW5rdGVuIHNjaGFmZmVuIFNpZSBUZXh0dW1nZWJ1bmdlbiwgZGllIHVudGVyc2NoaWVkbGljaGUgRnVua3Rpb25lbiBlcmxlZGlnZW4ga8O2bm5lbiAtIGhpZXI6IFp3ZWlzcGFsdGlna2VpdC4gVW0gZWluZW4gYmVzc2VyZW4gw5xiZXJibGljayDDvGJlciBzb2xjaGUgVW1nZWJ1bmdlbiB6dSBoYWJlbiwga8O2bm5lbiBTaWUgdmVyc2NoaWVkZW5lIEFuemFobGVuIHZvbiBEb3BwZWxwdW5rdGVuIHBybyBVbWdlYnVuZyBudXR6ZW4uIEluIGRpZXNlbSBCZWlzcGllbCB3ZXJkZW4gZsO8bmYgRG9wcGVscHVua3RlIGbDvHIgZGllICJTcGFsdGVudW1nZWJ1bmciIHVuZCBkcmVpIERvcHBlbHB1bmt0ZSBwcm8gU3BhbHRlIGdlbnV0enQuIA0KDQo6Ojo6OiB7LmNvbHVtbnN9DQo6Ojogey5jb2x1bW59DQpgYGB7cn0NCiN8IGVjaG86IGZhbHNlDQoNCnByb3AudGFibGUodGFibGUoRGF0JGVhc3R3ZXN0LCBEYXQkc2V4KSkNCmBgYA0KOjo6DQoNCjo6OiB7LmNvbHVtbn0NCkRhcyBpc3QgZWluZSBUYWJlbGxlIG1pdCByZWxhdGl2ZW4gSMOkdWZpZ2tlaXRlbi4NCjo6Og0KDQo6Ojo6Og0KDQojIyBFaW5iaW5kdW5nIHZvbiBRdWVsbGVuDQoNCkluIFp1a3VuZnQgZMO8cmZlbiBTaWUgYXVjaCB6aXRpZXJlbi4gRGF6dSBicmF1Y2h0IFF1YXJ0byBlaW5lICJiaWIiIERhdGVpLCBkaWUgU2llIGFubGVnZW4gbcO8c3Nlbi4gRGllIGvDtm5uZW4gU2llIHNvIG5lbm5lbiwgd2llIFNpZSB3b2xsZW4uIEltIEJlaXNwaWVsIHdpcmQgW2ludHJvUi5iaWJdKGludHJvUi5iaWIpe2Rvd25sb2FkPSJpbnRyb1IuYmliIn0gZ2VudXR6dC4gV2VubiBJaHJlIEJpYmxpb3RoZWsgYW5kZXJzIGhlacOfdCwgbcO8c3NlbiBTaWUgZGFzIGltIEtvcGYgw6RuZGVybi4gV2lyIHNhZ2VuIGRhbmtlIGFuIEB3aWNraGFtRGF0YVNjaWVuY2VJbXBvcnQyMDIzLiA=').then(res => res.blob()).then(blob => {
+<p>Das ist ein <a href="https://quarto.org/docs/output-formats/all-formats.html">Quarto HTML</a> Dokument <a href="#dnldts39576" onclick="fetch('data:text/plain;base64,LS0tDQp0aXRsZTogIk1laW4gTm90aXpidWNoIiAgICAgICAgICMgVGl0ZWw7IGJlaSBCZWRhcmYgInN1YnRpdGxlOiAiIGVyZ8Okbnplbg0KYXV0aG9yOiBNYXhpIE11c3RlcnBlcnNvbiAgICAgICAjIEF1dG9yDQpmcm9tOiBtYXJrZG93bitlbW9qaSAgICAgICAgICAgICMgRW1vamkgSW50ZWdyYXRpb24gKGJlc29uZGVycyB3aWNodGlnIGbDvHIgZGVuIEJvb21lci1EYXVtZW4pDQpiaWJsaW9ncmFwaHk6IGludHJvUi5iaWIgICAgICAgICMgTGl0ZXJhdHVydmVyd2FsdHVuZyAoTmFtZSBkZXIgQmlibGlvdGhlayBmcmVpIHfDpGhsYmFyKQ0KZXhlY3V0ZTogICAgICAgICAgICAgICAgICAgICAgICAjIFdhcyBzb2xsIGJlaSBkZW4gUi1CbG9ja3MgcGFzc2llcmVuDQogIGVjaG86IHRydWUgICAgICAgICAgICAgICAgICAgICMgRGVyIENvZGUgd2lyZCBiZWkgKmZhbHNlKiBuaWNodCBpbSBEb2t1bWVudCBhdXNnZWdlYmVuLCB3aXIgd29sbGVuIGRhcyBhYmVyIGF1cyDDnGJ1bmdzZ3LDvG5kZW4gbm9jaC4gICAgICAgICANCiAgb3V0cHV0OiB0cnVlICAgICAgICAgICAgICAgICAgIyBEZXIgT3V0cHV0IHdpcmQgYmVpICp0cnVlKiBpbSBEb2t1bWVudCBnZXplaWd0DQogIGNhY2hlOiB0cnVlICAgICAgICAgICAgICAgICAgICMgRGllIEJlcmVjaG51bmcvT3BlcmF0aW9uIHdpcmQgbnVyIGRhbm4gd2llZGVyaG9sdCwgd2VubiBkZXIgQ29kZSB2ZXLDpG5kZXJ0IHd1cmRlLiANCiAgd2FybmluZzogZmFsc2UgICAgICAgICAgICAgICAgIyBXYXJudW5nZW4gd2VyZGVuIGltIERva3VtZW50IG5pY2h0IGFuZ2V6ZWlndC4gDQotLS0NCg0KIyBEYXMgaXN0IHVuc2VyIEJlaXNwaWVsZG9rdW1lbnQNCg0KPCEtLSANCktvbW1lbnRhcmUgYXXDn2VyaGFsYiBkZXMgS29wZmVzIHVuZCB2b24gQ29kZXVtZ2VidW5nZW4gc2luZCBsZWlkZXIgZXR3YXMgdW1zdMOkbmRsaWNoZXIuIA0KDQpEYWbDvHIgbGFzc2VuIFNpZSBzaWNoIGFiZXIgw7xiZXIgbWVocmVyZSBaZWlsZW4gc2NocmVpYmVuLiBBbGxlcywgd2FzIHp3aXNjaGVuIGRlbiAiUGZlaWxzeW1ib2xlbiIgZ2VzY2hyaWViZW4gd2lyZCwgd2lyZCBiZWkgZGVyIEVyc3RlbGx1bmcgZGVzIERva3VtZW50cyBpZ25vcmllcnQuIA0KLS0+DQoNCkRhcyBpc3QgZWluIFtRdWFydG8gSFRNTF0oaHR0cHM6Ly9xdWFydG8ub3JnL2RvY3Mvb3V0cHV0LWZvcm1hdHMvYWxsLWZvcm1hdHMuaHRtbCkgRG9rdW1lbnQge3s8IGRvd25sb2FkdGhpcyAwMC1leGFtcGxlLWRvY3VtZW50LnFtZCBkbmFtZT0iMDAtZXhhbXBsZS1kb2N1bWVudCIgbGFiZWw9Ik9yaWdpbmFsZG9rdW1lbnQgKC5xbWQpIGhlcnVudGVybGFkZW4iID59fS4gIEVzIGzDpHNzdCBzaWNoIG5hY2ggSWhyZW4gV8O8bnNjaGVuIHNlaHIgZmxleGliZWwgdmVyw6RuZGVybiB1bmQgZXJ3ZWl0ZXJuIChbdS5hLiBtaXQgU3RpbCBUaGVtZW5dKGh0dHBzOi8vcXVhcnRvLm9yZy9kb2NzL291dHB1dC1mb3JtYXRzL2h0bWwtdGhlbWVzLmh0bWwpKS4gDQoNCk51dHplbiBTaWUgZGFzIERva3VtZW50IGdlcm4gYWxzIFZvcmxhZ2UgdW5kIGVyd2VpdGVybiBTaWUgZXMgbmFjaCBJaHJlbiBCZWTDvHJmbmlzc2VuLiBEYXMgZ2VodCBhdWNoIG1pdCBHbGFtb3VyIGRlciBbUi1MYWRpZXNdKGh0dHBzOi8vcmxhZGllcy5yLXVuaXZlcnNlLmRldi9wYWNrYWdlcyk6IA0KDQo8IS0tIA0KRGFzIGlzdCBlaW4gTGluayB6dSBlaW5lbSBCaWxkLiBCaWxkZXIgd2VyZGVuIG1pdCAhW0JpbGRiZXNjaHJlaWJ1bmddKCJQZmFkIHp1bSBCaWxkIikgaW1wb3J0aWVydC4gRGVyIFBmYWQga2FubiBlaW5lIEludGVybmV0YWRkcmVzc2Ugb2RlciBlaW4gT3JkbmVyIGF1ZiBJaHJlbSBSZWNobmVyIHNlaW4uDQoNCkJpbGRlciBoYWJlbiBhdWNoIE9wdGlvbmVuLCBkaWUgaW4gZ2VzY2h3ZWlmdGVuIEtsYW1tZXIgZ2VzZXR6dCB3ZXJkZW4uIEhpZXI6IGRpZSBCcmVpdGUgZGVzIEJpbGRlcyBhdWYgNTAlIGhlcnVudGVyc2thbGllcmVuLiANCi0tPg0KDQohW0VpbmUgc8O8w59lIGtsZWluZSBSLUhleGVdKGh0dHBzOi8vcmxhZGllcy5vcmcvc3BlbGxiaW5kL2xvZ28uc3ZnKXt3aWR0aD0iNTAlIn0NCg0KIyMgTGlicmFyaWVzIGZpcnN0IQ0KDQpKZWRlcyBEb2t1bWVudCBzb2xsdGUgYW0gQW5mYW5nIGVpbmVuICJTZXR1cCItQmxvY2sgaGFiZW4uIERvcnQgd2VyZGVuIGFsbGUgQmlibGlvdGhla2VuIGVpbmdldHJhZ2VuLCBkaWUgd2lyIHp1ciBBdXNmw7xocnVuZyBkZXMgRG9rdW1lbnRzIGJlbsO2dGlnZW4uIA0KDQpXaXIga8O2bm5lbiBMYWJlbCBmw7xyIENvZGUgWmVsbGVuIHZlcmdlYmVuIC0gaGllcjogIiN8IGxhYmVsOiBzZXR1cCIuIERhcyBlcmxlaWNodGVydCBlcyB1bnMsIEZlaGxlcm1lbGR1bmdlbiB6dSBlaW5lciBaZWxsZSB6dXp1b3JkbmVuLiBEaWUgWmVsbGVuIHNlbGJzdCBrw7ZubmVuIE9wdGlvbmVuIGhhYmVuLCBkaWUgZGllIE9wdGlvbmVuIGltIEtvcGYgZGVyIERhdGVpIGF1c3NjaGFsdGVuLiBNaXQgIiN8IGVjaG86IGZhbHNlIiBzY2hhbHRlbiBTaWUgei5Cc3AuIGRpZSBBdXNnYWJlIGRlciBCaWJsaW90aGVrZW4gaW0gRG9rdW1lbnQgYXVzLiANCg0KYGBge3J9DQojfCBsYWJlbDogc2V0dXANCiN8IGVjaG86IGZhbHNlDQoNCmxpYnJhcnkodGlkeXZlcnNlKSANCmxpYnJhcnkoaGF2ZW4pDQpgYGANCg0KDQoNCg0KIyMgRWluIHBhYXIgKGF1c2dlZGFjaHRlKSBEYXRlbg0KDQpgYGB7cn0NCiN8IGxhYmVsOiBkYXRlbiBpbnB1dA0KI3wgDQphZ2UgPC0gYyg1MiwgNTEsIDMyLCA2MCwgNzYpDQpzZXggPC0gZmFjdG9yKHggPSBjKCJNYW5uIiwgIkZyYXUiLCAiRnJhdSIsICJGcmF1IiwgIkZyYXUiKSwNCiAgICAgICAgICAgICAgIGxldmVscyA9IGMoIk1hbm4iLCAiRnJhdSIsICJEaXZlcnMiKSkNCmVhc3R3ZXN0IDwtIGZhY3Rvcih4ID0gYygiV2VzdCIsICJXZXN0IiwgIk9zdCIsICJXZXN0IiwgIldlc3QiKSwNCiAgICAgICAgICAgICAgICAgICAgbGV2ZWxzID0gYygiV2VzdCIsICJPc3QiKSkNCmluY2MgPC0gYygyMDAwLCAxODAwLCA5NTAsIDEzMDAsIDEzMDApDQppZDAzIDwtIGMoNiwgNiwgNiwgNSwgOCkNCmBgYA0KDQojIyBEYXRhIEZyYW1lcw0KDQoqRGF0YSBmcmFtZXMqIHNpbmQgInp1c2FtbWVuZ2VidW5kZW5lIiBWZWt0b3JlbiAqKmdsZWljaGVyIEzDpG5nZSoqLg0KDQpgYGB7cn0NCiMgQmluZCBvdXIgNSB2ZWN0b3JzIGFsb25nIHRoZWlyIGluZGV4IGludG8gYSBkYXRhIGZyYW1lLg0KIyBBc3NpZ24gdGhhdCBkYXRhIGZyYW1lIHRvIG9iamVjdCAiRGF0Ii4NCkRhdCA8LSBkYXRhLmZyYW1lKHNleCwgYWdlLCBlYXN0d2VzdCwgaW5jYywgaWQwMykNCkRhdA0KYGBgDQoNCiMjIFRpYmJsZXMgDQoNCipUaWJibGVzKiBzaW5kIGVpbiBpbmZvcm1hdGl2ZXJlIERhdGEgZnJhbWVzLCBkaWUgdW5zIHUuYS4gYXVjaCBkaWUgTGFiZWwgdm9uIFdlcnRlbiB6ZWlnZW4ga8O2bm5lbi4gDQoNCmBgYHtyfQ0KIyBNYWtlIERhdCBhIHRpYmJsZSBhbmQgYXNzaWduIGl0IHRvIG9iamVjdCAiRGF0IiwNCiMgKGVmZmVjdGl2ZWx5IG92ZXJ3cml0aW5nIERhdCBhcyBhIHRpYmJsZSkuDQpEYXQgPC0gYXNfdGliYmxlKERhdCkNCkRhdA0KYGBgDQoNCg0KIyMgQXJiZWl0IG1pdCBlaW5lciBWYXJpYWJsZSDDvGJlciBkZW4gYCRgIE9wZXJhdG9yDQoNCmBgYHtyfQ0KIyBSZXR1cm4gdmFyaWFibGUgImVhc3R3ZXN0IiBjb250YWluZWQgaW4gdGliYmxlIERhdC4NCiMgKFIgZm9yIERhdGEgU2NpZW5jZSBtZW50aW9ucyB0d28gZnVydGhlciBjb21tYW5kcy4pDQpEYXQkZWFzdHdlc3QNCmBgYA0KDQojIyBEaWUgZXJzdGUgRGF0ZW5hbmFseXNlDQoNCmBgYHtyfQ0KIyBSZXR1cm4gdmFyaWFibGUgImVhc3R3ZXN0IiBjb250YWluZWQgaW4gdGliYmxlIERhdC4NCiMgKFIgZm9yIERhdGEgU2NpZW5jZSBtZW50aW9ucyB0d28gZnVydGhlciBjb21tYW5kcy4pDQptaW5jYyA8LSBtZWFuKERhdCRpbmNjKQ0KYGBgDQoNCkRhcyBkdXJjaHNjaG5pdHRsaWNoZSBFaW5rb21tZW4gaW0gU2FtcGxlIGJldHLDpGd0IGB7cn0gbWluY2NgLiANCg0KIyMgUXVpY2sgYW5kIGRpcnR5IHRhYmxlcw0KDQpgYGB7cn0NCnRhYmxlKERhdCRlYXN0d2VzdCkNCmBgYA0KDQpgYGB7cn0NCnRhYmxlKERhdCRlYXN0d2VzdCwgRGF0JGlkMDMpDQpgYGANCg0KIyMgS29tcGxleGVyZSBUZXh0dW1nZWJ1bmdlbg0KDQpNaXQgbWluZGVzdGVucyBkcmVpIGF1ZmVpbmFuZGVyIGZvbGdlbmRlbiBEb3BwZWxwdW5rdGVuIHNjaGFmZmVuIFNpZSBUZXh0dW1nZWJ1bmdlbiwgZGllIHVudGVyc2NoaWVkbGljaGUgRnVua3Rpb25lbiBlcmxlZGlnZW4ga8O2bm5lbiAtIGhpZXI6IFp3ZWlzcGFsdGlna2VpdC4gVW0gZWluZW4gYmVzc2VyZW4gw5xiZXJibGljayDDvGJlciBzb2xjaGUgVW1nZWJ1bmdlbiB6dSBoYWJlbiwga8O2bm5lbiBTaWUgdmVyc2NoaWVkZW5lIEFuemFobGVuIHZvbiBEb3BwZWxwdW5rdGVuIHBybyBVbWdlYnVuZyBudXR6ZW4uIEluIGRpZXNlbSBCZWlzcGllbCB3ZXJkZW4gZsO8bmYgRG9wcGVscHVua3RlIGbDvHIgZGllICJTcGFsdGVudW1nZWJ1bmciIHVuZCBkcmVpIERvcHBlbHB1bmt0ZSBwcm8gU3BhbHRlIGdlbnV0enQuIA0KDQo6Ojo6OiB7LmNvbHVtbnN9DQo6Ojogey5jb2x1bW59DQpgYGB7cn0NCiN8IGVjaG86IGZhbHNlDQoNCnByb3AudGFibGUodGFibGUoRGF0JGVhc3R3ZXN0LCBEYXQkc2V4KSkNCmBgYA0KOjo6DQoNCjo6OiB7LmNvbHVtbn0NCkRhcyBpc3QgZWluZSBUYWJlbGxlIG1pdCByZWxhdGl2ZW4gSMOkdWZpZ2tlaXRlbi4NCjo6Og0KDQo6Ojo6Og0KDQojIyBFaW5iaW5kdW5nIHZvbiBRdWVsbGVuDQoNCkluIFp1a3VuZnQgZMO8cmZlbiBTaWUgYXVjaCB6aXRpZXJlbi4gRGF6dSBicmF1Y2h0IFF1YXJ0byBlaW5lICJiaWIiIERhdGVpLCBkaWUgU2llIGFubGVnZW4gbcO8c3Nlbi4gRGllIGvDtm5uZW4gU2llIHNvIG5lbm5lbiwgd2llIFNpZSB3b2xsZW4uIEltIEJlaXNwaWVsIHdpcmQgW2ludHJvUi5iaWJdKGludHJvUi5iaWIpe2Rvd25sb2FkPSJpbnRyb1IuYmliIn0gZ2VudXR6dC4gV2VubiBJaHJlIEJpYmxpb3RoZWsgYW5kZXJzIGhlacOfdCwgbcO8c3NlbiBTaWUgZGFzIGltIEtvcGYgw6RuZGVybi4gV2lyIHNhZ2VuIGRhbmtlIGFuIEB3aWNraGFtRGF0YVNjaWVuY2VJbXBvcnQyMDIzLiA=').then(res => res.blob()).then(blob => {
       const downloadURL = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       document.body.appendChild(a);
@@ -469,7 +455,7 @@ Dafür lassen Sie sich aber über mehrere Zeilen schreiben. Alles, was zwischen 
       a.download = '00-example-document.qmd'; a.click();
       window.URL.revokeObjectURL(downloadURL);
       document.body.removeChild(a);
-        });"><button class="btn btn-default downloadthis  " id="dnldts39114"><i class="bi bi-download"></i> Originaldokument (.qmd) herunterladen </button></a>. Es lässt sich nach Ihren Wünschen sehr flexibel verändern und erweitern (<a href="https://quarto.org/docs/output-formats/html-themes.html">u.a. mit Stil Themen</a>).</p>
+        });"><button class="btn btn-default downloadthis  " id="dnldts39576"><i class="bi bi-download"></i> Originaldokument (.qmd) herunterladen </button></a>. Es lässt sich nach Ihren Wünschen sehr flexibel verändern und erweitern (<a href="https://quarto.org/docs/output-formats/html-themes.html">u.a. mit Stil Themen</a>).</p>
 <p>Nutzen Sie das Dokument gern als Vorlage und erweitern Sie es nach Ihren Bedürfnissen. Das geht auch mit Glamour der <a href="https://rladies.r-universe.dev/packages">R-Ladies</a>:</p>
 <!-- 
 Das ist ein Link zu einem Bild. Bilder werden mit ![Bildbeschreibung]("Pfad zum Bild") importiert. Der Pfad kann eine Internetaddresse oder ein Ordner auf Ihrem Rechner sein.
@@ -598,66 +584,31 @@ West  Ost
 </section>
 <section id="einbindung-von-quellen" class="level2">
 <h2 class="anchored" data-anchor-id="einbindung-von-quellen">Einbindung von Quellen</h2>
-<p>In Zukunft dürfen Sie auch zitieren. Dazu braucht Quarto eine “bib” Datei, die Sie anlegen müssen. Die können Sie so nennen, wie Sie wollen. Im Beispiel wird <a href="introR.bib" download="introR.bib">introR.bib</a> genutzt. Wenn Ihre Bibliothek anders heißt, müssen Sie das im Kopf ändern. Wir sagen danke an <span class="citation" data-cites="wickhamDataScienceImport2023">Wickham et al. (<a href="#ref-wickhamDataScienceImport2023" role="doc-biblioref">2023</a>)</span>.</p>
+<p>In Zukunft dürfen Sie auch zitieren. Dazu braucht Quarto eine “bib” Datei, die Sie anlegen müssen. Die können Sie so nennen, wie Sie wollen. Im Beispiel wird <a href="introR.bib" download="introR.bib">introR.bib</a> genutzt. Wenn Ihre Bibliothek anders heißt, müssen Sie das im Kopf ändern. Wir sagen danke an <span class="citation" data-cites="wickhamDataScienceImport2023">Wickham, Cetinkaya-Rundel, and Grolemund (<a href="#ref-wickhamDataScienceImport2023" role="doc-biblioref">2023</a>)</span>.</p>
 
 
 
 </section>
 </section>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-wickhamDataScienceImport2023" class="csl-entry" role="listitem">
-Wickham, Hadley, Mine Cetinkaya-Rundel, and Garrett Grolemund. 2023. <em>R for Data Science: Import, Tidy, Transform, Visualize, and Model Data</em>. O’Reilly Media.
+Wickham, Hadley, Mine Cetinkaya-Rundel, and Garrett Grolemund. 2023. <em>R for Data Science: Import, Tidy, Transform, Visualize, and Model Data</em>. Beijing ; Sebastopol, CA: O’Reilly Media.
 </div>
 </div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const toggle = window.document.createElement('button');
-      toggle.type = "button";
-      toggle.setAttribute("role", "switch");
-      toggle.setAttribute("aria-checked", "false");
-      toggle.classList.add('top-right');
-      toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
-      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      toggle.appendChild(i);
-      // Put the toggle in a landmark of its own, so that landmark navigation
-      // can reach it.
-      //
-      // The container is always a fresh direct child of body, and the toggle is
-      // never moved into page furniture that the theme or the author controls.
-      // The toggle is positioned against the page, so any ancestor that
-      // establishes a containing block captures it: a positioned element or a
-      // grid for position: absolute, and transform, filter, will-change or
-      // contain for position: fixed. A direct child of body has none of these
-      // to inherit, and the shift when one appears is silent and visual.
-      //
-      // ARIA says a document should have at most one banner, and axe reports a
-      // duplicate whether or not the banners carry distinct labels. So use a
-      // header when the page has no banner yet, and a named region otherwise.
-      //
-      // A header is a banner wherever it sits, unless it is inside sectioning
-      // content, so this cannot just look at the children of body: a custom
-      // page layout wraps the title block header in a plain div. An explicit
-      // role="banner" always counts.
-      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
-      const hasBanner = Array.from(
-        window.document.querySelectorAll('header:not([role]), [role="banner"]')
-      ).some(function(el) {
-        return el.hasAttribute("role") || el.closest(sectioning) === null;
-      });
-      const container = window.document.createElement(hasBanner ? "div" : "header");
-      if (hasBanner) {
-        container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
-      }
-      container.classList.add('quarto-color-scheme-toggle-container');
-      container.appendChild(toggle);
-      window.document.body.appendChild(container);
+      a.appendChild(i);
+      window.document.body.appendChild(a);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -736,8 +687,7 @@ Wickham, Hadley, Mine Cetinkaya-Rundel, and Garrett Grolemund. 2023. <em>R for D
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -746,69 +696,8 @@ Wickham, Hadley, Mine Cetinkaya-Rundel, and Garrett Grolemund. 2023. <em>R for D
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -822,7 +711,6 @@ Wickham, Hadley, Mine Cetinkaya-Rundel, and Garrett Grolemund. 2023. <em>R for D
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -985,54 +873,44 @@ Wickham, Hadley, Mine Cetinkaya-Rundel, and Garrett Grolemund. 2023. <em>R for D
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1130,9 +1008,6 @@ Wickham, Hadley, Mine Cetinkaya-Rundel, and Garrett Grolemund. 2023. <em>R for D
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">

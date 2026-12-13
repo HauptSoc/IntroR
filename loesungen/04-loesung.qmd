@@ -1,0 +1,31 @@
+---
+title: "Lösung: Männliche Männer, weibliche Frauen"
+author: R-Kurs
+from: markdown+emoji
+format:
+  html:
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+Diese Seite zeigt die Beispiellösung zur Aufgabe „Männliche Männer, weibliche Frauen“ aus dem Kapitel „Erstellung von Variablen“. Der Code steht in der Datei `loesungen/04-hypercis-loesung.R`.
+
+## Code
+
+```{r}
+#| label: code-anzeigen
+#| output: asis
+code <- readLines(here::here("loesungen", "04-hypercis-loesung.R"), encoding = "UTF-8")
+cat("```r\n", paste(code, collapse = "\n"), "\n```\n", sep = "")
+```
+
+## Ergebnisse
+
+```{r}
+#| label: loesung-ausfuehren
+#| results: markup
+source(here::here("loesungen", "04-hypercis-loesung.R"), local = TRUE, print.eval = TRUE)
+```

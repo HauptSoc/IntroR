@@ -1,6 +1,7 @@
 project:
   type: website
   output-dir: _site
+  post-render: loesungen/post-render-verschluesseln.R
 
 website:
   title: "Einführung in R und Quarto"
@@ -70,3 +71,6 @@ highlight-style: Dracula
 
 execute:
   freeze: auto
+
+filters:
+  - filters/callout-assign.lua
