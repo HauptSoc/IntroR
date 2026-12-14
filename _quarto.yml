@@ -1,7 +1,6 @@
 project:
   type: website
   output-dir: _site
-  post-render: loesungen/post-render-verschluesseln.R
 
 website:
   title: "Einführung in R und Quarto"

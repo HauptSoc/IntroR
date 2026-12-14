@@ -440,6 +440,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># - Sie müssen nicht mehr zählen, wie viele Ebenen ("../") nötig sind.</span></span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Warum "data" und "genderdata.rds" getrennt? Jedes Argument ist ein Teil des</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Pfads: "data" ist der Ordner, "genderdata.rds" die Datei. R setzt die Teile</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># selbst mit dem richtigen Trenner für Ihr Betriebssystem zusammen.</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Liegt eine Datei in einem Unterordner, kommt für jede Ebene ein weiteres</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Argument hinzu, z. B. here("data", "rohdaten", "allbus.dta").</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>genderdata_raw <span class="ot">&lt;-</span> <span class="fu">read_rds</span>(<span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"genderdata.rds"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
 <section id="workflow-optimieren" class="level2">
 <h2 class="anchored" data-anchor-id="workflow-optimieren">Workflow optimieren</h2>
@@ -462,6 +470,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Sie können dann im aktuellen Quarto-Dokument das Skript mit <code>source()</code> einbinden. Mit <code>here()</code> findet R die Datei unabhängig davon, wo das Dokument gerade liegt:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">here</span>(<span class="st">"scripts"</span>, <span class="st">"01-datenbereinigung.R"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
 <section id="eigene-variablen-definieren" class="level2">
 <h2 class="anchored" data-anchor-id="eigene-variablen-definieren">Eigene Variablen definieren</h2>
@@ -470,14 +481,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="beispiel-case_when-mit-der-variable-discrim">Beispiel: case_when() mit der Variable discrim</h3>
 <p><code>case_when()</code> erstellt eine neue Variable aus mehreren Bedingungen. Die Bedingungen werden von oben nach unten geprüft. Links vom <code>~</code> steht die Bedingung, rechts das Ergebnis, das ausgegeben wird, wenn die Bedingung zutrifft. Der Ausdruck <code>.default = 0</code> vergibt die 0 für alle Personen, auf die keine der vorherigen Bedingungen zutrifft.</p>
 <p>Als Beispiel bilden wir <code>discrim</code>: Die Variable ist 1, wenn eine Person bei <code>id07</code> („Wie oft fühlen Sie sich aufgrund Ihres Geschlechts diskriminiert?“) „Manchmal“, „Oft“ oder „Sehr oft“ angibt, sonst 0.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>genderdata <span class="ot">&lt;-</span> genderdata <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">discrim =</span> <span class="fu">case_when</span>(</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>      <span class="fu">is.na</span>(id07)                                  <span class="sc">~</span> <span class="cn">NA</span>,</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>      id07 <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"MANCHMAL"</span>, <span class="st">"OFT"</span>, <span class="st">"SEHR OFT"</span>)   <span class="sc">~</span> <span class="dv">1</span>,</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">.default =</span> <span class="dv">0</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>genderdata <span class="ot">&lt;-</span> genderdata <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">discrim =</span> <span class="fu">case_when</span>(</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>      <span class="fu">is.na</span>(id07)                                  <span class="sc">~</span> <span class="cn">NA</span>,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>      id07 <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"MANCHMAL"</span>, <span class="st">"OFT"</span>, <span class="st">"SEHR OFT"</span>)   <span class="sc">~</span> <span class="dv">1</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">.default =</span> <span class="dv">0</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Der Befehl <code>%in%</code> prüft, ob ein Wert in einer Liste vorkommt. Wir schreiben die Antworten als Text (Strings) in Anführungszeichen, weil <code>id07</code> durch den Bereinigungsschritt als <strong>Faktor</strong> definiert ist. Ein Faktor speichert seine Antworten als Beschriftungen, und genau diese vergleichen wir hier. Die Schreibweise muss den Labels in den Daten entsprechen, also in Großbuchstaben.</p>
 <p><strong>Umgang mit fehlenden Werten:</strong> Die erste Zeile ist wichtig. Ohne sie würde eine Person mit fehlender Angabe bei <code>id07</code> keine der Bedingungen erfüllen und landete über <code>.default = 0</code> fälschlich bei 0. Mit <code>is.na(id07) ~ NA</code> bleibt ihr Wert fehlend. Das ist sinnvoll, weil wir nicht wissen, ob diese Person diskriminiert wurde. Die Reihenfolge der Zeilen zählt deshalb: Die Prüfung auf <code>NA</code> steht immer vor den übrigen Bedingungen.</p>
 </section>
@@ -485,14 +496,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="beispiel-2-discrimv2-mit-as.numeric">Beispiel 2: discrimV2 mit as.numeric()</h3>
 <p>Für die zweite Variante wandeln wir <code>id07</code> mit <code>as.numeric()</code> in Zahlen um. Ein Faktor wird dabei nicht zu seinen ursprünglichen Codes, sondern zu seiner Position in der Stufenreihenfolge: „SEHR OFT“ wird 1, „OFT“ wird 2, „MANCHMAL“ wird 3 usw. Das passt hier, weil die Stufen in der Reihenfolge der Skala gespeichert sind. Wir prüfen mit <code>&lt;=</code>, ob die Antwort einer der beiden höchsten Stufen entspricht.</p>
 <p><code>discrimV2</code> ist nur dann 1, wenn die Person „Sehr oft“ oder „Oft“ angibt, sonst 0. Fehlende Werte bleiben auch hier NA.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>genderdata <span class="ot">&lt;-</span> genderdata <span class="sc">|&gt;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">discrimV2 =</span> <span class="fu">case_when</span>(</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>      <span class="fu">is.na</span>(id07)            <span class="sc">~</span> <span class="cn">NA</span>,</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>      <span class="fu">as.numeric</span>(id07) <span class="sc">&lt;=</span> <span class="dv">2</span>  <span class="sc">~</span> <span class="dv">1</span>,</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">.default =</span> <span class="dv">0</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>genderdata <span class="ot">&lt;-</span> genderdata <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">discrimV2 =</span> <span class="fu">case_when</span>(</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>      <span class="fu">is.na</span>(id07)            <span class="sc">~</span> <span class="cn">NA</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>      <span class="fu">as.numeric</span>(id07) <span class="sc">&lt;=</span> <span class="dv">2</span>  <span class="sc">~</span> <span class="dv">1</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">.default =</span> <span class="dv">0</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Der Unterschied zu <code>discrim</code> liegt inhaltlich in der Auswahl: <code>discrim</code> zählt auch „Manchmal“ mit, <code>discrimV2</code> nur die beiden höchsten Stufen. Technisch vergleicht <code>discrim</code> Text, <code>discrimV2</code> Zahlen. Bei Zahlen muss man die Reihenfolge der Stufen im Blick behalten, denn eine andere Sortierung würde das Ergebnis verändern. Mit <code>levels(genderdata$id07)</code> lassen Sie sich die Stufen in ihrer Reihenfolge anzeigen. Die erste Stufe ist 1, die zweite ist 2 usw.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
