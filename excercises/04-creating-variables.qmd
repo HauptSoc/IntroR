@@ -4,7 +4,7 @@ author: Andreas Haupt
 from: markdown+emoji
 bibliography: introR.bib
 execute:
-  echo: false
+  echo: true
   output: true
   cache: true
   warning: false
